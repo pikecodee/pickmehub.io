@@ -28,28 +28,17 @@
         .logo span { color: #00e5ff; text-shadow: 0 0 10px rgba(0, 229, 255, 0.8); }
         .header-right { display: flex; gap: 15px; align-items: center; }
         
-        .btn-nav { 
-            background: transparent; border: none; color: #b0a0c0; font-weight: 700; cursor: pointer; font-size: 14px; text-transform: uppercase; transition: all 0.3s ease; 
-            padding: 5px 10px; border-radius: 4px;
-        }
+        .btn-nav { background: transparent; border: none; color: #b0a0c0; font-weight: 700; cursor: pointer; font-size: 14px; text-transform: uppercase; transition: all 0.3s ease; padding: 5px 10px; border-radius: 4px; }
         .btn-nav:hover { color: #fff; text-shadow: 0 0 8px #bb00ff; background: rgba(187, 0, 255, 0.1); transform: translateY(-2px); }
         .btn-nav:active { transform: translateY(0); }
 
-        /* --- КОЛОКОЛЬЧИК --- */
-        .bell-wrapper { position: relative; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: rgba(30, 30, 50, 0.8); border-radius: 50%; border: 1px solid #444; transition: 0.3s; }
-        .bell-wrapper:hover { border-color: #bb00ff; box-shadow: 0 0 10px rgba(187, 0, 255, 0.3); transform: scale(1.05); }
-        .bell-wrapper:active { transform: scale(0.95); }
-        .bell-icon { font-size: 20px; color: #b0a0c0; }
-        .bell-badge { position: absolute; top: -5px; right: -5px; background: #ff3366; color: white; font-size: 10px; font-weight: bold; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid #0a0a0f; animation: pulse 1.5s infinite; }
-        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
-        
-        /* Меню уведомлений */
-        #notif-menu { display: none; position: absolute; top: 50px; right: 0; width: 300px; background: #1a0b2e; border: 1px solid #bb00ff; border-radius: 8px; box-shadow: 0 0 20px rgba(187, 0, 255, 0.4); z-index: 1000; max-height: 400px; overflow-y: auto; padding: 10px; opacity: 0; transform: translateY(-10px); transition: all 0.3s ease; }
-        #notif-menu.show { display: block; opacity: 1; transform: translateY(0); }
-        .notif-item { padding: 10px; border-bottom: 1px solid #333; font-size: 13px; color: #ddd; }
-        .notif-item:last-child { border-bottom: none; }
-        .notif-item .notif-time { font-size: 10px; color: #888; margin-top: 5px; display: block; }
-        
+        /* --- ИКОНКА СООБЩЕНИЙ В ХЕДЕРЕ --- */
+        .icon-btn { position: relative; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: rgba(30, 30, 50, 0.8); border-radius: 50%; border: 1px solid #444; transition: 0.3s; }
+        .icon-btn:hover { border-color: #bb00ff; box-shadow: 0 0 10px rgba(187, 0, 255, 0.3); transform: scale(1.05); }
+        .icon-btn:active { transform: scale(0.95); }
+        .icon-symbol { font-size: 18px; font-weight: 900; color: #b0a0c0; }
+        .badge { position: absolute; top: -5px; right: -5px; background: #ff3366; color: white; font-size: 10px; font-weight: bold; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid #0a0a0f; }
+
         .profile-widget { display: flex; align-items: center; gap: 10px; cursor: pointer; background: rgba(30, 30, 50, 0.8); padding: 5px 15px; border-radius: 20px; border: 1px solid #444; transition: 0.3s; }
         .profile-widget:hover { border-color: #bb00ff; box-shadow: 0 0 10px rgba(187, 0, 255, 0.3); transform: scale(1.02); }
         .avatar { width: 32px; height: 32px; border-radius: 50%; background: #333; object-fit: cover; border: 1px solid #bb00ff; }
@@ -60,20 +49,19 @@
         .main-wrapper { display: flex; padding-top: 100px; max-width: 1400px; margin: 0 auto; gap: 30px; padding-left: 20px; padding-right: 20px; }
         
         /* --- ЛЕВАЯ ПАНЕЛЬ --- */
-        .sidebar-users {
-            width: 300px; flex-shrink: 0;
-            background: rgba(30, 30, 50, 0.5); border: 1px solid rgba(138, 43, 226, 0.3);
-            border-radius: 8px; padding: 20px; backdrop-filter: blur(10px);
-            max-height: 80vh; overflow-y: auto;
-        }
+        .sidebar-users { width: 300px; flex-shrink: 0; background: rgba(30, 30, 50, 0.5); border: 1px solid rgba(138, 43, 226, 0.3); border-radius: 8px; padding: 20px; backdrop-filter: blur(10px); max-height: 80vh; overflow-y: auto; }
         .sidebar-users h3 { color: #bb00ff; margin-bottom: 15px; text-align: center; text-shadow: 0 0 10px rgba(187, 0, 255, 0.5); }
         
-        .user-card { display: flex; align-items: center; gap: 10px; background: #0a0a0f; padding: 10px; border-radius: 4px; border: 1px solid #333; margin-bottom: 10px; transition: 0.3s; }
-        .user-card:hover { border-color: #00e5ff; box-shadow: 0 0 10px rgba(0, 229, 255, 0.2); transform: translateX(5px); }
+        .user-card { display: flex; align-items: center; justify-content: space-between; background: #0a0a0f; padding: 10px; border-radius: 4px; border: 1px solid #333; margin-bottom: 10px; transition: 0.3s; }
+        .user-card:hover { border-color: #00e5ff; box-shadow: 0 0 10px rgba(0, 229, 255, 0.2); }
+        .user-card-left { display: flex; align-items: center; gap: 10px; }
         .user-card img { width: 40px; height: 40px; border-radius: 4px; border: 1px solid #bb00ff; }
         .user-card-info { display: flex; flex-direction: column; }
         .user-card-name { font-weight: 700; font-size: 14px; }
         .user-card-role { font-size: 10px; color: #00e5ff; font-weight: 700; text-transform: uppercase; }
+        
+        .btn-msg { background: #2a2a3e; color: #fff; border: 1px solid #444; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 700; transition: 0.3s; }
+        .btn-msg:hover { background: #bb00ff; border-color: #bb00ff; }
 
         /* --- ПРАВАЯ ЧАСТЬ --- */
         .hero { text-align: center; padding: 40px 0; display: flex; flex-direction: column; align-items: center; flex-grow: 1; }
@@ -85,12 +73,7 @@
         .snow-counter { font-size: 18px; color: #bb00ff; margin-bottom: 20px; font-weight: 700; text-shadow: 0 0 10px rgba(187, 0, 255, 0.5); }
         #snow-count { font-size: 24px; color: #fff; }
         
-        .btn-main {
-            padding: 15px 40px; font-size: 16px; font-weight: 900; letter-spacing: 1px;
-            color: #fff; background: linear-gradient(90deg, #8a2be2, #00e5ff); border: none; border-radius: 4px;
-            cursor: pointer; transition: all 0.3s ease; box-shadow: 0 0 15px rgba(138, 43, 226, 0.4);
-            margin: 10px; text-decoration: none; display: inline-block;
-        }
+        .btn-main { padding: 15px 40px; font-size: 16px; font-weight: 900; letter-spacing: 1px; color: #fff; background: linear-gradient(90deg, #8a2be2, #00e5ff); border: none; border-radius: 4px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 0 15px rgba(138, 43, 226, 0.4); margin: 10px; text-decoration: none; display: inline-block; }
         .btn-main:hover { box-shadow: 0 0 30px rgba(0, 229, 255, 0.8); transform: scale(1.05); }
         .btn-main:active { transform: scale(0.98); }
 
@@ -98,77 +81,55 @@
         .screenshot { width: 100%; display: block; opacity: 0.8; }
         .screenshot-glow { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, transparent 50%, #0a0a0f 100%); pointer-events: none; }
 
-        /* --- МОДАЛКИ (АНИМАЦИЯ) --- */
-        .modal { 
-            display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; 
-            background-color: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); 
-            align-items: center; justify-content: center;
-            opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease;
-        }
+        /* --- МОДАЛКИ --- */
+        .modal { display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
         .modal.show { display: flex; opacity: 1; visibility: visible; }
         
-        .modal-content { 
-            background: #1a0b2e; padding: 30px; border: 2px solid #bb00ff; border-radius: 10px; 
-            text-align: center; max-width: 600px; width: 90%; box-shadow: 0 0 30px rgba(187, 0, 255, 0.5); 
-            position: relative; transform: scale(0.8); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
+        .modal-content { background: #1a0b2e; padding: 30px; border: 2px solid #bb00ff; border-radius: 10px; text-align: center; max-width: 600px; width: 90%; box-shadow: 0 0 30px rgba(187, 0, 255, 0.5); position: relative; transform: scale(0.8); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .modal.show .modal-content { transform: scale(1); }
         
         .modal-content h2 { color: #bb00ff; font-size: 26px; margin-bottom: 20px; text-shadow: 0 0 10px #bb00ff; }
-        .modal-content input, .modal-content textarea { 
-            width: 100%; padding: 12px; margin: 10px 0; border-radius: 4px; border: 1px solid #444; 
-            background: #0a0a0f; color: #fff; font-size: 14px; font-family: inherit; 
-            transition: border-color 0.3s, box-shadow 0.3s;
-        }
+        .modal-content input, .modal-content textarea { width: 100%; padding: 12px; margin: 10px 0; border-radius: 4px; border: 1px solid #444; background: #0a0a0f; color: #fff; font-size: 14px; font-family: inherit; transition: border-color 0.3s, box-shadow 0.3s; }
         .modal-content input:focus, .modal-content textarea:focus { outline: none; border-color: #bb00ff; box-shadow: 0 0 10px #bb00ff; }
         
-        .btn-action { 
-            padding: 10px 20px; background: linear-gradient(90deg, #8a2be2, #00e5ff); border: none; 
-            color: white; font-weight: 700; cursor: pointer; border-radius: 4px; width: 100%; margin-top: 10px; 
-            transition: all 0.3s ease;
-        }
+        .btn-action { padding: 10px 20px; background: linear-gradient(90deg, #8a2be2, #00e5ff); border: none; color: white; font-weight: 700; cursor: pointer; border-radius: 4px; width: 100%; margin-top: 10px; transition: all 0.3s ease; }
         .btn-action:hover { box-shadow: 0 0 15px rgba(0, 229, 255, 0.8); transform: translateY(-2px); }
         .btn-action:active { transform: translateY(0); }
 
-        .btn-close { 
-            position: absolute; top: 10px; right: 15px; background: transparent; border: none; 
-            color: #bbb; font-size: 24px; cursor: pointer; transition: color 0.3s, transform 0.3s;
-        }
+        .btn-close { position: absolute; top: 10px; right: 15px; background: transparent; border: none; color: #bbb; font-size: 24px; cursor: pointer; transition: color 0.3s, transform 0.3s; }
         .btn-close:hover { color: #ff3366; transform: rotate(90deg); }
+
+        /* --- ЧАТ В ЛС --- */
+        #chat-messages { background: #0a0a0f; border: 1px solid #333; border-radius: 4px; height: 300px; overflow-y: auto; padding: 10px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 10px; }
+        .msg-bubble { max-width: 80%; padding: 8px 12px; border-radius: 8px; font-size: 13px; line-height: 1.4; }
+        .msg-mine { align-self: flex-end; background: #bb00ff; color: white; }
+        .msg-their { align-self: flex-start; background: #2a2a3e; color: #ddd; }
+        .msg-sender { font-size: 10px; color: #888; margin-bottom: 2px; }
 
         /* --- АДМИН-ПАНЕЛЬ --- */
         #admin-panel { display: none; width: 100%; text-align: left; margin-top: 20px; }
-        .admin-tabs { display: flex; gap: 10px; border-bottom: 1px solid #333; margin-bottom: 20px; }
-        .admin-tab { 
-            padding: 10px 20px; cursor: pointer; background: transparent; border: none; color: #888; 
-            font-weight: 700; border-bottom: 2px solid transparent; transition: all 0.3s ease;
-        }
+        .admin-tabs { display: flex; gap: 10px; border-bottom: 1px solid #333; margin-bottom: 20px; flex-wrap: wrap; }
+        .admin-tab { padding: 10px 20px; cursor: pointer; background: transparent; border: none; color: #888; font-weight: 700; border-bottom: 2px solid transparent; transition: all 0.3s ease; }
         .admin-tab:hover { color: #bbb; }
         .admin-tab.active { color: #bb00ff; border-bottom: 2px solid #bb00ff; }
         
         .admin-content { display: none; max-height: 400px; overflow-y: auto; opacity: 0; transition: opacity 0.3s ease; }
         .admin-content.active { display: block; opacity: 1; }
         
-        .user-item { 
-            display: flex; justify-content: space-between; align-items: center; background: #0a0a0f; 
-            padding: 10px; margin-bottom: 10px; border-radius: 4px; border: 1px solid #333; 
-            flex-wrap: wrap; gap: 10px; transition: border-color 0.3s;
-        }
+        .user-item { display: flex; justify-content: space-between; align-items: center; background: #0a0a0f; padding: 10px; margin-bottom: 10px; border-radius: 4px; border: 1px solid #333; flex-wrap: wrap; gap: 10px; transition: border-color 0.3s; }
         .user-item:hover { border-color: #bb00ff; }
         
         .user-info { display: flex; flex-direction: column; gap: 5px; flex-grow: 1; }
         .user-actions { display: flex; gap: 5px; flex-wrap: wrap;}
         
-        .btn-action-sm { 
-            padding: 5px 10px; font-size: 12px; border: none; border-radius: 3px; cursor: pointer; 
-            font-weight: 700; color: white; transition: all 0.2s ease;
-        }
+        .btn-action-sm { padding: 5px 10px; font-size: 12px; border: none; border-radius: 3px; cursor: pointer; font-weight: 700; color: white; transition: all 0.2s ease; }
         .btn-action-sm:hover { filter: brightness(1.2); transform: scale(1.05); }
         .btn-action-sm:active { transform: scale(0.95); }
 
         .bg-red { background: #d32f2f; }
         .bg-green { background: #388e3c; }
         .bg-orange { background: #f57c00; }
+        .bg-blue { background: #1976d2; }
         
         select { padding: 5px; border-radius: 3px; background: #222; color: white; border: 1px solid #444; font-size: 12px; transition: border-color 0.3s;}
         select:focus { outline: none; border-color: #bb00ff; }
@@ -254,6 +215,17 @@
         </div>
     </div>
 
+    <!-- Модалка ЛС -->
+    <div id="chat-modal" class="modal">
+        <div class="modal-content">
+            <button class="btn-close" onclick="closeModal('chat-modal')">×</button>
+            <h2>Чат с <span id="chat-with-name"></span></h2>
+            <div id="chat-messages"></div>
+            <input type="text" id="chat-input" placeholder="Введите сообщение..." onkeypress="if(event.key === 'Enter') sendMessage()">
+            <button class="btn-action" onclick="sendMessage()">Отправить</button>
+        </div>
+    </div>
+
     <!-- Модалка админа -->
     <div id="admin-modal" class="modal">
         <div class="modal-content" style="max-width: 800px;">
@@ -267,9 +239,11 @@
                 <div class="admin-tabs">
                     <button class="admin-tab active" onclick="switchAdminTab('users')">Пользователи</button>
                     <button class="admin-tab" onclick="switchAdminTab('whitelist')">Заявки</button>
+                    <button class="admin-tab" onclick="switchAdminTab('chats')">Личные сообщения</button>
                 </div>
                 <div id="tab-users" class="admin-content active"></div>
                 <div id="tab-whitelist" class="admin-content"></div>
+                <div id="tab-chats" class="admin-content"></div>
             </div>
         </div>
     </div>
@@ -287,9 +261,16 @@
             <div id="user-header-widget" style="display: flex; align-items: center; gap: 15px;">
                 <button class="btn-nav" onclick="openModal('login-modal')" id="btn-login">Войти</button>
                 
-                <div id="notif-bell" class="bell-wrapper" style="display: none;" onclick="toggleNotifMenu()">
-                    <span class="bell-icon">🔔</span>
-                    <span id="notif-badge" class="bell-badge" style="display: none;">0</span>
+                <!-- Иконка ЛС -->
+                <div id="ls-icon" class="icon-btn" style="display: none;" onclick="openChatList()">
+                    <span class="icon-symbol">@</span>
+                    <span id="ls-badge" class="badge" style="display: none;">0</span>
+                </div>
+
+                <!-- Колокольчик уведомлений -->
+                <div id="notif-bell" class="icon-btn" style="display: none;" onclick="toggleNotifMenu()">
+                    <span class="icon-symbol">!</span>
+                    <span id="notif-badge" class="badge" style="display: none;">0</span>
                     <div id="notif-menu">
                         <div id="notif-list"></div>
                     </div>
@@ -343,7 +324,9 @@
         let users = JSON.parse(localStorage.getItem('users')) || [];
         let whitelist = JSON.parse(localStorage.getItem('whitelist')) || [];
         let notifications = JSON.parse(localStorage.getItem('notifications')) || {};
+        let chats = JSON.parse(localStorage.getItem('chats')) || {}; // { "user1|user2": [ {from, text, time} ] }
         let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+        let currentChatWith = null;
 
         const ROLES = ["Владелец", "Разработчик", "Админ", "Хелпер", "Премиум", "Вип", "Пикмуша"];
         const DEFAULT_ROLE = "Пикмуша";
@@ -352,16 +335,16 @@
             localStorage.setItem('users', JSON.stringify(users));
             localStorage.setItem('whitelist', JSON.stringify(whitelist));
             localStorage.setItem('notifications', JSON.stringify(notifications));
+            localStorage.setItem('chats', JSON.stringify(chats));
             localStorage.setItem('currentUser', JSON.stringify(currentUser));
             renderSidebarUsers();
             updateHeader();
         }
 
-        // --- АНИМИРОВАННЫЕ МОДАЛКИ ---
+        // --- МОДАЛКИ ---
         function openModal(id) { 
             const m = document.getElementById(id);
             m.style.display = 'flex';
-            // Небольшая задержка для срабатывания transition
             setTimeout(() => { m.classList.add('show'); }, 10);
         }
         function closeModal(id) { 
@@ -373,7 +356,6 @@
         // --- СНЕЖИНКИ ---
         const snowContainer = document.getElementById('snow-container');
         const snowCountEl = document.getElementById('snow-count');
-        const giftModal = document.getElementById('gift-modal');
         let collected = 0;
         const MAX_SNOW = 30;
 
@@ -410,12 +392,21 @@
             users.forEach(user => {
                 const card = document.createElement('div');
                 card.className = 'user-card';
+                
+                let msgBtn = '';
+                if (currentUser && currentUser.nick !== user.nick) {
+                    msgBtn = `<button class="btn-msg" onclick="openChat('${user.nick}')">Написать</button>`;
+                }
+
                 card.innerHTML = `
-                    <img src="${user.avatar || 'https://mc-heads.net/avatar/Steve/40'}" onerror="this.src='https://mc-heads.net/avatar/Steve/40'">
-                    <div class="user-card-info">
-                        <span class="user-card-name">${user.nick}</span>
-                        <span class="user-card-role">${user.role}</span>
+                    <div class="user-card-left">
+                        <img src="${user.avatar || 'https://mc-heads.net/avatar/Steve/40'}" onerror="this.src='https://mc-heads.net/avatar/Steve/40'">
+                        <div class="user-card-info">
+                            <span class="user-card-name">${user.nick}</span>
+                            <span class="user-card-role">${user.role}</span>
+                        </div>
                     </div>
+                    ${msgBtn}
                 `;
                 container.appendChild(card);
             });
@@ -457,21 +448,108 @@
         function updateHeader() {
             const btnLogin = document.getElementById('btn-login');
             const widget = document.getElementById('profile-widget');
-            const bell = document.getElementById('notif-bell');
+            const lsIcon = document.getElementById('ls-icon');
+            const notifBell = document.getElementById('notif-bell');
             
             if (currentUser) {
                 btnLogin.style.display = 'none';
                 widget.style.display = 'flex';
-                bell.style.display = 'flex';
+                lsIcon.style.display = 'flex';
+                notifBell.style.display = 'flex';
                 document.getElementById('header-name').innerText = currentUser.nick;
                 document.getElementById('header-role').innerText = currentUser.role;
                 document.getElementById('header-avatar').src = currentUser.avatar;
+                
                 updateNotifications();
+                updateChatBadge();
             } else {
                 btnLogin.style.display = 'block';
                 widget.style.display = 'none';
-                bell.style.display = 'none';
+                lsIcon.style.display = 'none';
+                notifBell.style.display = 'none';
                 document.getElementById('notif-menu').classList.remove('show');
+            }
+        }
+
+        // --- ЧАТ (ЛС) ---
+        function getChatKey(u1, u2) {
+            return [u1, u2].sort().join('|');
+        }
+
+        function openChatList() {
+            // Если есть непрочитанные, открываем первый чат
+            const myChats = Object.keys(chats).filter(key => key.includes(currentUser.nick));
+            if (myChats.length > 0) {
+                const partner = myChats[0].split('|').find(n => n !== currentUser.nick);
+                openChat(partner);
+            } else {
+                alert("У вас пока нет сообщений. Напишите кому-нибудь из списка слева!");
+            }
+        }
+
+        function openChat(partner) {
+            if (!currentUser) return;
+            currentChatWith = partner;
+            document.getElementById('chat-with-name').innerText = partner;
+            
+            renderChatMessages();
+            openModal('chat-modal');
+            
+            // Прочитываем сообщения (убираем бейдж)
+            const key = getChatKey(currentUser.nick, partner);
+            if (chats[key]) {
+                chats[key].forEach(m => { if (m.to === currentUser.nick) m.read = true; });
+                saveData();
+            }
+        }
+
+        function renderChatMessages() {
+            const container = document.getElementById('chat-messages');
+            container.innerHTML = '';
+            const key = getChatKey(currentUser.nick, currentChatWith);
+            const msgs = chats[key] || [];
+            
+            msgs.forEach(m => {
+                const div = document.createElement('div');
+                div.className = m.from === currentUser.nick ? 'msg-bubble msg-mine' : 'msg-bubble msg-their';
+                div.innerHTML = `<div class="msg-sender">${m.from} (${m.time})</div>${m.text}`;
+                container.appendChild(div);
+            });
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text || !currentChatWith) return;
+
+            const key = getChatKey(currentUser.nick, currentChatWith);
+            if (!chats[key]) chats[key] = [];
+            
+            const time = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+            chats[key].push({ from: currentUser.nick, to: currentChatWith, text, time, read: false });
+            
+            input.value = '';
+            saveData();
+            renderChatMessages();
+        }
+
+        function updateChatBadge() {
+            if (!currentUser) return;
+            let unread = 0;
+            Object.keys(chats).forEach(key => {
+                if (key.includes(currentUser.nick)) {
+                    chats[key].forEach(m => {
+                        if (m.to === currentUser.nick && !m.read) unread++;
+                    });
+                }
+            });
+            const badge = document.getElementById('ls-badge');
+            if (unread > 0) {
+                badge.style.display = 'flex';
+                badge.innerText = unread;
+            } else {
+                badge.style.display = 'none';
             }
         }
 
@@ -569,9 +647,13 @@
             if (tab === 'users') {
                 document.querySelector('.admin-tab:nth-child(1)').classList.add('active');
                 document.getElementById('tab-users').classList.add('active');
-            } else {
+            } else if (tab === 'whitelist') {
                 document.querySelector('.admin-tab:nth-child(2)').classList.add('active');
                 document.getElementById('tab-whitelist').classList.add('active');
+            } else if (tab === 'chats') {
+                document.querySelector('.admin-tab:nth-child(3)').classList.add('active');
+                document.getElementById('tab-chats').classList.add('active');
+                renderAdminChats();
             }
         }
 
@@ -628,6 +710,26 @@
                     `;
                 });
             }
+        }
+
+        function renderAdminChats() {
+            const div = document.getElementById('tab-chats');
+            div.innerHTML = '';
+            const keys = Object.keys(chats);
+            if (keys.length === 0) {
+                div.innerHTML = '<p>Сообщений нет.</p>';
+                return;
+            }
+            keys.forEach(key => {
+                const participants = key.split('|');
+                let html = `<div class="user-item" style="flex-direction: column; align-items: flex-start;">`;
+                html += `<strong>Диалог: ${participants[0]} &harr; ${participants[1]}</strong>`;
+                chats[key].forEach(m => {
+                    html += `<div style="font-size: 12px; margin-top: 5px; color: #bbb;">[${m.time}] <b>${m.from}:</b> ${m.text}</div>`;
+                });
+                html += `</div>`;
+                div.innerHTML += html;
+            });
         }
 
         let rejectIndex = -1;
