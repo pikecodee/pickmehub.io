@@ -8,11 +8,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Контейнер для снежинок -->
+    <!-- Контейнер для снежинок (должен быть пустым) -->
     <div id="snow-container"></div>
 
-    <!-- Модальное окно для подарка -->
-    <div id="gift-modal" class="modal">
+    <!-- Модальное окно (скрыто по умолчанию) -->
+    <div id="gift-modal" class="modal" style="display: none;">
         <div class="modal-content">
             <h2 class="neon-text">Поздравляем!</h2>
             <p>Вы собрали <strong>100 снежинок</strong>!</p>
@@ -22,7 +22,7 @@
         </div>
     </div>
 
-    <!-- Фоновые частицы/градиенты -->
+    <!-- Фоновые эффекты -->
     <div class="bg-glow"></div>
     <div class="bg-grid"></div>
 
@@ -38,12 +38,10 @@
     </header>
 
     <main>
-        <!-- Герой-блок -->
         <section class="hero">
             <h1 class="neon-text">ДОБРО ПОЖАЛОВАТЬ В <br><span>PICKMEHUB</span></h1>
             <p class="subtitle">Лучший лаунчер для Minecraft с поддержкой Fabric, модов и Discord RPC.</p>
             
-            <!-- Счетчик снежинок -->
             <div class="snow-counter">
                 Снежинок собрано: <span id="snow-count">0</span> / 100
             </div>
@@ -55,14 +53,12 @@
                 <p class="version">Версия 2.3.5 • Windows</p>
             </div>
 
-            <!-- Заглушка для скриншота -->
             <div class="screenshot-container">
                 <img src="banner.png" alt="PickmeHub Screenshot" class="screenshot">
                 <div class="screenshot-glow"></div>
             </div>
         </section>
 
-        <!-- Блок с фичами -->
         <section id="features" class="features">
             <h2 class="section-title">ПОЧЕМУ МЫ?</h2>
             <div class="features-grid">
@@ -92,7 +88,7 @@
 
     <footer>
         <p>&copy; 2026 PickmeHub. Все права защищены.</p>
-        <p>Мы не связаны с Mojang AB.</p>
+        <p>Не связан с Mojang AB.</p>
     </footer>
 
     <script src="script.js"></script>
