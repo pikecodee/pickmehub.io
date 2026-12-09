@@ -42,8 +42,8 @@
         nav { display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; }
         .logo { font-size: 28px; font-weight: 900; letter-spacing: 2px; color: #fff; text-shadow: 0 0 10px rgba(138, 43, 226, 0.8); }
         .logo span { color: #00e5ff; text-shadow: 0 0 10px rgba(0, 229, 255, 0.8); }
-        nav ul { display: flex; list-style: none; gap: 30px; }
-        nav a { text-decoration: none; color: #b0a0c0; font-weight: 700; font-size: 14px; transition: 0.3s; text-transform: uppercase; }
+        nav ul { display: flex; list-style: none; gap: 20px; }
+        nav a { text-decoration: none; color: #b0a0c0; font-weight: 700; font-size: 14px; transition: 0.3s; text-transform: uppercase; cursor: pointer; }
         nav a:hover { color: #fff; text-shadow: 0 0 8px rgba(138, 43, 226, 0.8); }
 
         /* --- ОСНОВНОЙ КОНТЕНТ --- */
@@ -54,29 +54,17 @@
         .neon-text span { color: #8a2be2; text-shadow: 0 0 20px rgba(138, 43, 226, 0.8); }
         .subtitle { font-size: 18px; color: #b0a0c0; margin-bottom: 40px; max-width: 600px; }
 
-        /* --- КНОПКА И СЧЕТЧИК --- */
-        .snow-counter { font-size: 18px; color: #bb00ff; margin-bottom: 20px; font-weight: 700; text-shadow: 0 0 10px rgba(187, 0, 255, 0.5); }
-        #snow-count { font-size: 24px; color: #fff; }
-        
-        .download-btn-wrapper { margin-bottom: 60px; }
-        .btn-download {
-            display: inline-block; padding: 20px 60px; font-size: 18px; font-weight: 900; letter-spacing: 2px;
-            color: #fff; background: linear-gradient(90deg, #8a2be2, #00e5ff); border-radius: 4px;
-            text-decoration: none; transition: 0.3s; box-shadow: 0 0 20px rgba(138, 43, 226, 0.5);
+        /* --- КНОПКИ --- */
+        .btn-main {
+            padding: 15px 40px; font-size: 16px; font-weight: 900; letter-spacing: 1px;
+            color: #fff; background: linear-gradient(90deg, #8a2be2, #00e5ff); border: none; border-radius: 4px;
+            cursor: pointer; transition: 0.3s; box-shadow: 0 0 15px rgba(138, 43, 226, 0.4);
+            margin: 10px;
         }
-        .btn-download:hover { box-shadow: 0 0 40px rgba(0, 229, 255, 0.8); transform: scale(1.05); }
-        .version { margin-top: 15px; font-size: 12px; color: #6a5a7a; }
+        .btn-main:hover { box-shadow: 0 0 30px rgba(0, 229, 255, 0.8); transform: scale(1.05); }
 
-        /* --- СКРИНШОТ --- */
-        .screenshot-container {
-            position: relative; width: 100%; max-width: 900px; border-radius: 8px; overflow: hidden;
-            border: 1px solid rgba(138, 43, 226, 0.5); box-shadow: 0 0 30px rgba(138, 43, 226, 0.3);
-        }
-        .screenshot { width: 100%; display: block; opacity: 0.8; }
-        .screenshot-glow { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, transparent 50%, #0a0a0f 100%); pointer-events: none; }
-
-        /* --- МОДАЛКА --- */
-        #gift-modal {
+        /* --- МОДАЛЬНЫЕ ОКНА --- */
+        .modal {
             display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%;
             background-color: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px);
             align-items: center; justify-content: center;
@@ -84,12 +72,23 @@
         .modal-content {
             background: #1a0b2e; padding: 40px; border: 2px solid #bb00ff; border-radius: 10px;
             text-align: center; max-width: 500px; box-shadow: 0 0 30px rgba(187, 0, 255, 0.5);
+            width: 90%;
         }
-        .modal-content h2 { color: #bb00ff; font-size: 32px; margin-bottom: 20px; text-shadow: 0 0 10px #bb00ff; }
+        .modal-content h2 { color: #bb00ff; font-size: 28px; margin-bottom: 20px; text-shadow: 0 0 10px #bb00ff; }
         .modal-content p { margin-bottom: 15px; font-size: 16px; }
         .modal-content strong { color: #00e5ff; }
-        .btn-modal-close { margin-top: 20px; padding: 10px 30px; background: linear-gradient(90deg, #8a2be2, #00e5ff); border: none; color: white; font-weight: 700; font-size: 16px; cursor: pointer; border-radius: 4px; }
-        
+        .modal-content input {
+            width: 100%; padding: 10px; margin: 10px 0; border-radius: 4px; border: 1px solid #444;
+            background: #0a0a0f; color: #fff; font-size: 16px;
+        }
+        .modal-content input:focus { outline: none; border-color: #bb00ff; box-shadow: 0 0 10px #bb00ff; }
+        .btn-modal-close { margin-top: 20px; padding: 10px 30px; background: #333; border: none; color: white; font-weight: 700; font-size: 16px; cursor: pointer; border-radius: 4px; }
+        .btn-modal-action { margin-top: 10px; padding: 10px 30px; background: linear-gradient(90deg, #8a2be2, #00e5ff); border: none; color: white; font-weight: 700; font-size: 16px; cursor: pointer; border-radius: 4px; width: 100%; }
+
+        /* --- СПИСОК ПОЛЬЗОВАТЕЛЕЙ --- */
+        #user-list { text-align: left; max-height: 200px; overflow-y: auto; margin-top: 20px; background: #0a0a0f; padding: 10px; border-radius: 4px; }
+        #user-list div { padding: 5px; border-bottom: 1px solid #333; }
+
         /* --- ФУТЕР --- */
         footer { text-align: center; padding: 40px; border-top: 1px solid rgba(138, 43, 226, 0.2); color: #6a5a7a; font-size: 14px; }
     </style>
@@ -98,8 +97,8 @@
     <!-- Контейнер для снежинок -->
     <div id="snow-container"></div>
 
-    <!-- Модальное окно -->
-    <div id="gift-modal">
+    <!-- Модальное окно: Подарок (Снежинки) -->
+    <div id="gift-modal" class="modal">
         <div class="modal-content">
             <h2>Поздравляем!</h2>
             <p>Вы собрали <strong>30 снежинок</strong>!</p>
@@ -110,14 +109,51 @@
         </div>
     </div>
 
+    <!-- Модальное окно: Регистрация -->
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <h2>Регистрация</h2>
+            <input type="text" id="reg-nick" placeholder="Ник на сервере" required>
+            <input type="password" id="reg-pass" placeholder="Пароль" required>
+            <button class="btn-modal-action" onclick="registerUser()">Зарегистрироваться</button>
+            <button class="btn-modal-close" onclick="document.getElementById('register-modal').style.display='none'">Отмена</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно: Белый список -->
+    <div id="whitelist-modal" class="modal">
+        <div class="modal-content">
+            <h2>Попасть в Белый список</h2>
+            <p>Введите ваш игровой ник, чтобы мы могли вас добавить.</p>
+            <input type="text" id="wl-nick" placeholder="Ваш игровой ник" required>
+            <button class="btn-modal-action" onclick="addToWhitelist()">Отправить</button>
+            <button class="btn-modal-close" onclick="document.getElementById('whitelist-modal').style.display='none'">Отмена</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно: Админ-панель -->
+    <div id="admin-modal" class="modal">
+        <div class="modal-content">
+            <h2>Админ-Панель</h2>
+            <input type="password" id="admin-pass" placeholder="Введите пароль" required>
+            <button class="btn-modal-action" onclick="checkAdmin()">Войти</button>
+            <div id="admin-content" style="display: none;">
+                <h3 style="color: #bb00ff; margin-top: 20px;">Зарегистрированные:</h3>
+                <div id="user-list"></div>
+            </div>
+            <button class="btn-modal-close" onclick="document.getElementById('admin-modal').style.display='none'">Закрыть</button>
+        </div>
+    </div>
+
     <div class="bg-glow"></div>
 
     <header>
         <nav>
             <div class="logo">PICKME<span>HUB</span></div>
             <ul>
-                <li><a href="#features">Возможности</a></li>
-                <li><a href="#download">Скачать</a></li>
+                <li><a onclick="document.getElementById('register-modal').style.display='flex'">Регистрация</a></li>
+                <li><a onclick="document.getElementById('whitelist-modal').style.display='flex'">Белый список</a></li>
+                <li><a onclick="document.getElementById('admin-modal').style.display='flex'">Админ</a></li>
                 <li><a href="https://discord.gg/UQNV9pZqfy" target="_blank" style="color: #fff; background: rgba(88, 101, 242, 0.2); padding: 8px 16px; border-radius: 4px;">Discord</a></li>
             </ul>
         </nav>
@@ -132,16 +168,13 @@
                 Снежинок собрано: <span id="snow-count">0</span> / 30
             </div>
 
-            <div class="download-btn-wrapper" id="download">
-                <a href="https://github.com/pikecodee/ickmehub-site/releases/latest/download/PickmeHub.exe" class="btn-download" download>
+            <div>
+                <a href="https://github.com/pikecodee/ickmehub-site/releases/latest/download/PickmeHub.exe" class="btn-main" download>
                     СКАЧАТЬ ЛАУНЧЕР
                 </a>
-                <p class="version">Версия 0.2.5 • Windows</p>
-            </div>
-
-            <div class="screenshot-container">
-                <img src="banner.png" alt="PickmeHub Screenshot" class="screenshot" onerror="this.style.display='none'">
-                <div class="screenshot-glow"></div>
+                <button class="btn-main" onclick="document.getElementById('whitelist-modal').style.display='flex'">
+                    ПОПАСТЬ В БЕЛЫЙ СПИСОК
+                </button>
             </div>
         </section>
     </main>
@@ -150,65 +183,109 @@
         <p>&copy; 2026 PickmeHub. Все права защищены.</p>
     </footer>
 
-    <!-- СКРИПТ СНЕЖИНОК -->
+    <!-- СКРИПТ -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // --- СНЕЖИНКИ ---
             const container = document.getElementById('snow-container');
             const countEl = document.getElementById('snow-count');
             const modal = document.getElementById('gift-modal');
 
-            if (!container) return;
+            if (container) {
+                let collected = 0;
+                const MAX = 30;
 
-            let collected = 0;
-            const MAX = 30; // <-- ИЗМЕНЕНО НА 30
-
-            function createSnowflake() {
-                if (collected >= MAX) return;
-
-                const flake = document.createElement('div');
-                flake.className = 'snowflake';
-                flake.innerText = '❄';
-                
-                // Позиция
-                flake.style.left = Math.random() * 100 + 'vw';
-                flake.style.top = '-50px';
-                
-                // Размер
-                const size = Math.random() * 20 + 10;
-                flake.style.fontSize = size + 'px';
-                
-                // Скорость (8-16 секунд)
-                const duration = Math.random() * 8 + 8;
-                flake.style.animation = `fall ${duration}s linear forwards`;
-
-                // Клик
-                flake.onclick = () => {
+                function createSnowflake() {
                     if (collected >= MAX) return;
-                    collected++;
-                    countEl.innerText = collected;
-                    flake.style.display = 'none';
-                    
-                    if (collected >= MAX) {
-                        modal.style.display = 'flex';
-                    }
-                };
-
-                container.appendChild(flake);
-
-                // Удаление
-                setTimeout(() => {
-                    if (flake.parentNode) flake.remove();
-                }, duration * 1000 + 1000);
-            }
-
-            // Создаем каждые 400мс
-            setInterval(createSnowflake, 400);
-            
-            // Первые 10 сразу
-            for (let i = 0; i < 10; i++) {
-                setTimeout(createSnowflake, i * 100);
+                    const flake = document.createElement('div');
+                    flake.className = 'snowflake';
+                    flake.innerText = '❄';
+                    flake.style.left = Math.random() * 100 + 'vw';
+                    flake.style.top = '-50px';
+                    flake.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                    const duration = Math.random() * 8 + 8;
+                    flake.style.animation = `fall ${duration}s linear forwards`;
+                    flake.onclick = () => {
+                        if (collected >= MAX) return;
+                        collected++;
+                        countEl.innerText = collected;
+                        flake.style.display = 'none';
+                        if (collected >= MAX) modal.style.display = 'flex';
+                    };
+                    container.appendChild(flake);
+                    setTimeout(() => { if (flake.parentNode) flake.remove(); }, duration * 1000 + 1000);
+                }
+                setInterval(createSnowflake, 400);
+                for (let i = 0; i < 10; i++) setTimeout(createSnowflake, i * 100);
             }
         });
+
+        // --- РЕГИСТРАЦИЯ ---
+        function registerUser() {
+            const nick = document.getElementById('reg-nick').value.trim();
+            const pass = document.getElementById('reg-pass').value.trim();
+            
+            if (!nick || !pass) {
+                alert("Заполните все поля!");
+                return;
+            }
+
+            let users = JSON.parse(localStorage.getItem('users')) || [];
+            if (users.find(u => u.nick === nick)) {
+                alert("Этот ник уже зарегистрирован!");
+                return;
+            }
+
+            users.push({ nick, pass });
+            localStorage.setItem('users', JSON.stringify(users));
+            alert("Успешная регистрация!");
+            document.getElementById('register-modal').style.display = 'none';
+            document.getElementById('reg-nick').value = '';
+            document.getElementById('reg-pass').value = '';
+        }
+
+        // --- БЕЛЫЙ СПИСОК ---
+        function addToWhitelist() {
+            const nick = document.getElementById('wl-nick').value.trim();
+            if (!nick) {
+                alert("Введите ник!");
+                return;
+            }
+            let wl = JSON.parse(localStorage.getItem('whitelist')) || [];
+            if (wl.includes(nick)) {
+                alert("Этот ник уже в белом списке!");
+                return;
+            }
+            wl.push(nick);
+            localStorage.setItem('whitelist', JSON.stringify(wl));
+            alert("Вы добавлены в белый список!");
+            document.getElementById('whitelist-modal').style.display = 'none';
+            document.getElementById('wl-nick').value = '';
+        }
+
+        // --- АДМИН-ПАНЕЛЬ ---
+        function checkAdmin() {
+            const pass = document.getElementById('admin-pass').value;
+            if (pass === '132333') {
+                document.getElementById('admin-content').style.display = 'block';
+                renderUserList();
+            } else {
+                alert("Неверный пароль!");
+            }
+        }
+
+        function renderUserList() {
+            const list = document.getElementById('user-list');
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            list.innerHTML = '';
+            if (users.length === 0) {
+                list.innerHTML = '<div>Пользователей нет.</div>';
+                return;
+            }
+            users.forEach((u, i) => {
+                list.innerHTML += `<div>${i+1}. Ник: ${u.nick} | Пароль: ${u.pass}</div>`;
+            });
+        }
     </script>
 </body>
 </html>
