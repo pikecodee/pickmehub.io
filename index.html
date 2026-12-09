@@ -102,7 +102,7 @@
     <div id="gift-modal">
         <div class="modal-content">
             <h2>Поздравляем!</h2>
-            <p>Вы собрали <strong>100 снежинок</strong>!</p>
+            <p>Вы собрали <strong>30 снежинок</strong>!</p>
             <p>Сделайте скриншот и отправьте Деду-Морозу для получения подарка.</p>
             <p>Дискорд Деда-Мороза: <strong>pikecode</strong></p>
             <button class="btn-modal-close" onclick="document.getElementById('gift-modal').style.display='none'">Закрыть</button>
@@ -128,18 +128,17 @@
             <p class="subtitle">Лучший лаунчер для Minecraft с поддержкой Fabric, модов и Discord RPC.</p>
             
             <div class="snow-counter">
-                Снежинок собрано: <span id="snow-count">0</span> / 100
+                Снежинок собрано: <span id="snow-count">0</span> / 30
             </div>
 
             <div class="download-btn-wrapper" id="download">
                 <a href="https://github.com/pikecodee/ickmehub-site/releases/latest/download/PickmeHub.exe" class="btn-download" download>
                     СКАЧАТЬ ЛАУНЧЕР
                 </a>
-                <p class="version">Версия 2.3.5 • Windows</p>
+                <p class="version">Версия 0.2.5 • Windows</p>
             </div>
 
             <div class="screenshot-container">
-                <!-- Если картинки нет, будет просто пустой блок -->
                 <img src="banner.png" alt="PickmeHub Screenshot" class="screenshot" onerror="this.style.display='none'">
                 <div class="screenshot-glow"></div>
             </div>
@@ -150,22 +149,17 @@
         <p>&copy; 2026 PickmeHub. Все права защищены.</p>
     </footer>
 
-    <!-- СКРИПТ СНЕЖИНОК ПРЯМО ЗДЕСЬ -->
+    <!-- СКРИПТ СНЕЖИНОК -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            console.log("Скрипт запущен. Ищу контейнер...");
-            
             const container = document.getElementById('snow-container');
             const countEl = document.getElementById('snow-count');
             const modal = document.getElementById('gift-modal');
 
-            if (!container) {
-                console.error("ОШИБКА: Контейнер #snow-container не найден в HTML!");
-                return;
-            }
+            if (!container) return;
 
             let collected = 0;
-            const MAX = 100;
+            const MAX = 30; // <-- ИЗМЕНЕНО НА 30
 
             function createSnowflake() {
                 if (collected >= MAX) return;
@@ -182,8 +176,8 @@
                 const size = Math.random() * 20 + 10;
                 flake.style.fontSize = size + 'px';
                 
-                // Анимация (скорость)
-                const duration = Math.random() * 4 + 4;
+                // Скорость (8-16 секунд)
+                const duration = Math.random() * 8 + 8;
                 flake.style.animation = `fall ${duration}s linear forwards`;
 
                 // Клик
@@ -206,8 +200,8 @@
                 }, duration * 1000 + 1000);
             }
 
-            // Создаем каждые 300мс
-            setInterval(createSnowflake, 300);
+            // Создаем каждые 400мс
+            setInterval(createSnowflake, 400);
             
             // Первые 10 сразу
             for (let i = 0; i < 10; i++) {
