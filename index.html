@@ -58,22 +58,9 @@
         @keyframes legendaryPulse { 0% { box-shadow: 0 0 10px rgba(255, 0, 255, 0.5); } 50% { box-shadow: 0 0 20px rgba(0, 255, 255, 0.8); } 100% { box-shadow: 0 0 10px rgba(255, 0, 255, 0.5); } }
 
         /* Метка ЧС */
-        .ban-badge { 
-            position: relative; font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: 900; 
-            background: #d32f2f; color: #fff; text-transform: uppercase; margin-left: 5px;
-            box-shadow: 0 0 8px rgba(211, 47, 47, 0.6); cursor: help; display: inline-block;
-        }
-        .ban-badge .tooltip {
-            visibility: hidden; width: 220px; background-color: #1a0b2e; color: #fff;
-            text-align: center; border-radius: 6px; padding: 8px; border: 1px solid #d32f2f;
-            position: absolute; z-index: 1000; bottom: 125%; left: 50%; margin-left: -110px;
-            opacity: 0; transition: opacity 0.3s; font-size: 11px; text-transform: none;
-            box-shadow: 0 0 15px rgba(211, 47, 47, 0.5);
-        }
-        .ban-badge .tooltip::after {
-            content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px;
-            border-width: 5px; border-style: solid; border-color: #d32f2f transparent transparent transparent;
-        }
+        .ban-badge { position: relative; font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: 900; background: #d32f2f; color: #fff; text-transform: uppercase; margin-left: 5px; box-shadow: 0 0 8px rgba(211, 47, 47, 0.6); cursor: help; display: inline-block; }
+        .ban-badge .tooltip { visibility: hidden; width: 220px; background-color: #1a0b2e; color: #fff; text-align: center; border-radius: 6px; padding: 8px; border: 1px solid #d32f2f; position: absolute; z-index: 1000; bottom: 125%; left: 50%; margin-left: -110px; opacity: 0; transition: opacity 0.3s; font-size: 11px; text-transform: none; box-shadow: 0 0 15px rgba(211, 47, 47, 0.5); }
+        .ban-badge .tooltip::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border-width: 5px; border-style: solid; border-color: #d32f2f transparent transparent transparent; }
         .ban-badge:hover .tooltip { visibility: visible; opacity: 1; }
 
         /* --- ОСНОВНОЙ МАКЕТ --- */
@@ -137,12 +124,7 @@
         .msg-sender { font-size: 10px; color: #888; margin-bottom: 2px; }
 
         /* --- УВЕДОМЛЕНИЯ --- */
-        #notif-menu {
-            display: none; position: absolute; top: 50px; right: 0; width: 300px;
-            background: #1a0b2e; border: 1px solid #bb00ff; border-radius: 8px;
-            box-shadow: 0 0 20px rgba(187, 0, 255, 0.4); z-index: 9999;
-            max-height: 400px; overflow-y: auto; padding: 10px;
-        }
+        #notif-menu { display: none; position: absolute; top: 50px; right: 0; width: 300px; background: #1a0b2e; border: 1px solid #bb00ff; border-radius: 8px; box-shadow: 0 0 20px rgba(187, 0, 255, 0.4); z-index: 9999; max-height: 400px; overflow-y: auto; padding: 10px; }
         #notif-menu.show { display: block; }
         .notif-item { padding: 10px; border-bottom: 1px solid #333; font-size: 13px; color: #ddd; }
         .notif-item:last-child { border-bottom: none; }
@@ -373,7 +355,6 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
         import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot, arrayUnion, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-        // ВАША КОНФИГУРАЦИЯ ИЗ FIREBASE CONSOLE
         const firebaseConfig = {
             apiKey: "AIzaSyCs7W4QWDmMQpM9dtiderITe2AcT20BpRQ",
             authDomain: "pickmehub-f3f1e.firebaseapp.com",
@@ -404,7 +385,6 @@
 
     <!-- ОСНОВНОЙ СКРИПТ (ЖДЕТ ЗАГРУЗКИ FIREBASE) -->
     <script>
-        // Ждем, пока Firebase загрузится
         window.addEventListener('firebaseLoaded', () => {
             initApp();
         });
@@ -430,7 +410,6 @@
 
             function getRoleClass(role) { return ROLE_CLASSES[role] || "role-default"; }
 
-            // --- СИНХРОНИЗАЦИЯ С FIREBASE ---
             const dataDocRef = window.doc(window.db, "data", "site");
 
             window.onSnapshot(dataDocRef, (docSnap) => {
@@ -442,10 +421,8 @@
                     chats = data.chats || {};
                 }
                 
-                // Обновляем UI
                 renderSidebarUsers();
                 if (currentUser) {
-                    // Обновляем currentUser, если его данные изменились (например, роль)
                     const updatedUser = users.find(u => u.nick === currentUser.nick);
                     if (updatedUser) {
                         currentUser = updatedUser;
@@ -457,17 +434,20 @@
                 }
             });
 
-            // Вспомогательная функция для сохранения данных
             async function saveData() {
-                await window.setDoc(dataDocRef, {
-                    users: users,
-                    whitelist: whitelist,
-                    notifications: notifications,
-                    chats: chats
-                });
+                try {
+                    await window.setDoc(dataDocRef, {
+                        users: users,
+                        whitelist: whitelist,
+                        notifications: notifications,
+                        chats: chats
+                    });
+                } catch (e) {
+                    console.error("Ошибка сохранения в Firebase:", e);
+                    alert("Ошибка сохранения данных. Проверьте интернет и правила Firebase.");
+                }
             }
 
-            // --- МОДАЛКИ ---
             window.openModal = function(id) { 
                 const m = document.getElementById(id);
                 m.style.display = 'flex';
@@ -479,7 +459,6 @@
                 setTimeout(() => { m.style.display = 'none'; }, 300);
             }
 
-            // --- СНЕЖИНКИ ---
             const snowContainer = document.getElementById('snow-container');
             const snowCountEl = document.getElementById('snow-count');
             let collected = 0;
@@ -507,7 +486,6 @@
             }
             setInterval(createSnowflake, 400);
 
-            // --- РЕНДЕР БОКОВОЙ ПАНЕЛИ ---
             function renderSidebarUsers() {
                 const container = document.getElementById('user-list-sidebar');
                 container.innerHTML = '';
@@ -548,7 +526,6 @@
                 });
             }
 
-            // --- РЕГИСТРАЦИЯ / ВХОД ---
             window.registerUser = async function() {
                 const nick = document.getElementById('reg-nick').value.trim();
                 const pass = document.getElementById('reg-pass').value.trim();
@@ -557,7 +534,10 @@
 
                 users.push({ nick, pass, role: DEFAULT_ROLE, avatar: `https://mc-heads.net/avatar/${nick}/100`, banned: false, banReason: "" });
                 notifications[nick] = [];
+                
+                // Принудительное сохранение и проверка
                 await saveData();
+                
                 alert("Успешно! Теперь войдите.");
                 closeModal('register-modal');
             }
@@ -605,7 +585,6 @@
                 }
             }
 
-            // --- ЧАТ (ЛС) ---
             function getChatKey(u1, u2) { return [u1, u2].sort().join('|'); }
 
             window.openChatList = function() {
@@ -673,7 +652,6 @@
                 else { badge.style.display = 'none'; }
             }
 
-            // --- УВЕДОМЛЕНИЯ ---
             function updateNotifications() {
                 if (!currentUser) return;
                 const myNotifs = notifications[currentUser.nick] || [];
@@ -696,7 +674,6 @@
                 }
             }
 
-            // --- ПРОФИЛЬ ---
             window.updateAvatar = async function() {
                 if (!currentUser) return;
                 const newNick = document.getElementById('avatar-nick').value.trim();
@@ -720,7 +697,6 @@
             }
             document.getElementById('profile-widget').onclick = openProfile;
 
-            // --- БЕЛЫЙ СПИСОК ---
             window.openWhitelistModal = function() {
                 if (!currentUser) {
                     alert("Подать заявку могут только зарегистрированные пользователи!");
@@ -741,7 +717,6 @@
                 closeModal('whitelist-modal');
             }
 
-            // --- АДМИН-ПАНЕЛЬ ---
             window.checkAdmin = function() {
                 const pass = document.getElementById('admin-pass').value;
                 if (pass === '132333') {
@@ -845,7 +820,6 @@
                 });
             }
 
-            // --- БАН ---
             window.openBanModal = function(nick) {
                 const user = users.find(u => u.nick === nick);
                 if (user.banned) {
@@ -879,7 +853,6 @@
                 banTargetNick = null;
             }
 
-            // --- ОТКЛОНЕНИЕ ЗАЯВКИ ---
             window.openRejectModal = function(index) {
                 rejectIndex = index;
                 document.getElementById('reject-reason').value = '';
@@ -940,7 +913,6 @@
                 if (document.getElementById('admin-panel').style.display === 'block') renderAdmin();
             }
 
-            // --- ЗАПУСК ---
             renderSidebarUsers();
         }
     </script>
