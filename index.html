@@ -8,17 +8,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Контейнер для снежинок (должен быть пустым) -->
+    <!-- Контейнер для снежинок -->
     <div id="snow-container"></div>
 
-    <!-- Модальное окно (скрыто по умолчанию) -->
+    <!-- Модальное окно для подарка -->
     <div id="gift-modal" class="modal" style="display: none;">
         <div class="modal-content">
             <h2 class="neon-text">Поздравляем!</h2>
             <p>Вы собрали <strong>100 снежинок</strong>!</p>
             <p>Сделайте скриншот и отправьте Деду-Морозу для получения подарка.</p>
             <p>Дискорд Деда-Мороза: <strong>pikecode</strong></p>
-            <button class="btn-download" onclick="closeModal()">Закрыть</button>
+            <button class="btn-modal-close" onclick="closeModal()">Закрыть</button>
         </div>
     </div>
 
@@ -54,6 +54,7 @@
             </div>
 
             <div class="screenshot-container">
+                <!-- Замените banner.png на ваш реальный скриншот -->
                 <img src="banner.png" alt="PickmeHub Screenshot" class="screenshot">
                 <div class="screenshot-glow"></div>
             </div>
