@@ -9,6 +9,8 @@
         /* --- БАЗА --- */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
         body { background-color: #0a0a0f; color: #ffffff; overflow-x: hidden; position: relative; min-height: 100vh; }
+        
+        /* --- ФОН --- */
         .bg-glow {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: radial-gradient(circle at 20% 30%, rgba(138, 43, 226, 0.15) 0%, transparent 40%),
@@ -36,13 +38,40 @@
         .profile-name { font-weight: 700; font-size: 14px; }
         .role-badge { font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #bb00ff; color: #fff; font-weight: 900; text-transform: uppercase; }
 
-        /* --- ОСНОВНОЙ КОНТЕНТ --- */
-        main { padding-top: 100px; max-width: 1400px; margin: 0 auto; }
-        .hero { text-align: center; padding: 40px 20px; display: flex; flex-direction: column; align-items: center; }
-        h1 { font-size: 60px; font-weight: 900; line-height: 1.2; margin-bottom: 20px; text-transform: uppercase; }
+        /* --- ОСНОВНОЙ КОНТЕНТ (МАКЕТ) --- */
+        .main-wrapper { display: flex; padding-top: 100px; max-width: 1400px; margin: 0 auto; gap: 30px; padding-left: 20px; padding-right: 20px; }
+        
+        /* --- ЛЕВАЯ ПАНЕЛЬ (СПИСОК ИГРОКОВ) --- */
+        .sidebar-users {
+            width: 300px; flex-shrink: 0;
+            background: rgba(30, 30, 50, 0.5);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            border-radius: 8px; padding: 20px;
+            backdrop-filter: blur(10px);
+            max-height: 80vh; overflow-y: auto;
+        }
+        .sidebar-users h3 { color: #bb00ff; margin-bottom: 15px; text-align: center; text-shadow: 0 0 10px rgba(187, 0, 255, 0.5); }
+        
+        .user-card {
+            display: flex; align-items: center; gap: 10px;
+            background: #0a0a0f; padding: 10px; border-radius: 4px;
+            border: 1px solid #333; margin-bottom: 10px;
+            transition: 0.3s;
+        }
+        .user-card:hover { border-color: #00e5ff; box-shadow: 0 0 10px rgba(0, 229, 255, 0.2); }
+        
+        .user-card img { width: 40px; height: 40px; border-radius: 4px; border: 1px solid #bb00ff; }
+        .user-card-info { display: flex; flex-direction: column; }
+        .user-card-name { font-weight: 700; font-size: 14px; }
+        .user-card-role { font-size: 10px; color: #00e5ff; font-weight: 700; text-transform: uppercase; }
+
+        /* --- ПРАВАЯ ЧАСТЬ (ГЕРОЙ) --- */
+        .hero { text-align: center; padding: 40px 0; display: flex; flex-direction: column; align-items: center; flex-grow: 1; }
+        h1 { font-size: 50px; font-weight: 900; line-height: 1.2; margin-bottom: 20px; text-transform: uppercase; }
         .neon-text { color: #fff; text-shadow: 0 0 20px rgba(0, 229, 255, 0.4); }
         .neon-text span { color: #8a2be2; text-shadow: 0 0 20px rgba(138, 43, 226, 0.8); }
-        .subtitle { font-size: 18px; color: #b0a0c0; margin-bottom: 40px; max-width: 600px; }
+        .subtitle { font-size: 16px; color: #b0a0c0; margin-bottom: 40px; max-width: 600px; }
+        
         .snow-counter { font-size: 18px; color: #bb00ff; margin-bottom: 20px; font-weight: 700; text-shadow: 0 0 10px rgba(187, 0, 255, 0.5); }
         #snow-count { font-size: 24px; color: #fff; }
         
@@ -50,12 +79,12 @@
             padding: 15px 40px; font-size: 16px; font-weight: 900; letter-spacing: 1px;
             color: #fff; background: linear-gradient(90deg, #8a2be2, #00e5ff); border: none; border-radius: 4px;
             cursor: pointer; transition: 0.3s; box-shadow: 0 0 15px rgba(138, 43, 226, 0.4);
-            margin: 10px;
+            margin: 10px; text-decoration: none; display: inline-block;
         }
         .btn-main:hover { box-shadow: 0 0 30px rgba(0, 229, 255, 0.8); transform: scale(1.05); }
 
         .screenshot-container {
-            position: relative; width: 100%; max-width: 900px; border-radius: 8px; overflow: hidden;
+            position: relative; width: 100%; max-width: 800px; border-radius: 8px; overflow: hidden;
             border: 1px solid rgba(138, 43, 226, 0.5); box-shadow: 0 0 30px rgba(138, 43, 226, 0.3);
             margin-top: 40px;
         }
@@ -71,7 +100,7 @@
         .btn-action { padding: 10px 20px; background: linear-gradient(90deg, #8a2be2, #00e5ff); border: none; color: white; font-weight: 700; cursor: pointer; border-radius: 4px; width: 100%; margin-top: 10px; }
         .btn-close { position: absolute; top: 10px; right: 15px; background: transparent; border: none; color: #bbb; font-size: 24px; cursor: pointer; }
 
-        /* --- АДМИН-ПАНЕЛЬ СПЕЦИАЛЬНО --- */
+        /* --- АДМИН-ПАНЕЛЬ --- */
         #admin-panel { display: none; width: 100%; text-align: left; margin-top: 20px; }
         .admin-tabs { display: flex; gap: 10px; border-bottom: 1px solid #333; margin-bottom: 20px; }
         .admin-tab { padding: 10px 20px; cursor: pointer; background: transparent; border: none; color: #888; font-weight: 700; border-bottom: 2px solid transparent; }
@@ -86,20 +115,24 @@
         .btn-action-sm { padding: 5px 10px; font-size: 12px; border: none; border-radius: 3px; cursor: pointer; font-weight: 700; color: white; }
         .bg-red { background: #d32f2f; }
         .bg-green { background: #388e3c; }
-        .bg-blue { background: #1976d2; }
         .bg-orange { background: #f57c00; }
         
         select { padding: 5px; border-radius: 3px; background: #222; color: white; border: 1px solid #444; font-size: 12px;}
 
         /* --- ФУТЕР --- */
-        footer { text-align: center; padding: 40px; border-top: 1px solid rgba(138, 43, 226, 0.2); color: #6a5a7a; font-size: 14px; }
+        footer { text-align: center; padding: 40px; border-top: 1px solid rgba(138, 43, 226, 0.2); color: #6a5a7a; font-size: 14px; margin-top: 50px; }
+        
+        /* --- АДАПТИВ --- */
+        @media (max-width: 900px) {
+            .main-wrapper { flex-direction: column; }
+            .sidebar-users { width: 100%; max-height: 300px; }
+        }
     </style>
 </head>
 <body>
-    <!-- Снежинки -->
     <div id="snow-container"></div>
 
-    <!-- Модальное окно подарка -->
+    <!-- Модалка подарка -->
     <div id="gift-modal" class="modal">
         <div class="modal-content">
             <button class="btn-close" onclick="document.getElementById('gift-modal').style.display='none'">×</button>
@@ -111,7 +144,7 @@
         </div>
     </div>
 
-    <!-- Модальное окно: Регистрация -->
+    <!-- Модалка регистрации -->
     <div id="register-modal" class="modal">
         <div class="modal-content">
             <button class="btn-close" onclick="closeModal('register-modal')">×</button>
@@ -122,58 +155,54 @@
         </div>
     </div>
 
-    <!-- Модальное окно: Вход -->
+    <!-- Модалка входа -->
     <div id="login-modal" class="modal">
         <div class="modal-content">
             <button class="btn-close" onclick="closeModal('login-modal')">×</button>
-            <h2>Вход в аккаунт</h2>
+            <h2>Вход</h2>
             <input type="text" id="login-nick" placeholder="Ник">
             <input type="password" id="login-pass" placeholder="Пароль">
             <button class="btn-action" onclick="loginUser()">Войти</button>
         </div>
     </div>
 
-    <!-- Модальное окно: Белый список -->
+    <!-- Модалка белого списка -->
     <div id="whitelist-modal" class="modal">
         <div class="modal-content">
             <button class="btn-close" onclick="closeModal('whitelist-modal')">×</button>
-            <h2>Белый список</h2>
-            <p>Введите ваш игровой ник, чтобы подать заявку.</p>
+            <h2>Заявка в Белый список</h2>
             <input type="text" id="wl-nick" placeholder="Ваш игровой ник">
             <button class="btn-action" onclick="submitWhitelist()">Отправить заявку</button>
         </div>
     </div>
 
-    <!-- Модальное окно: Профиль -->
+    <!-- Модалка профиля -->
     <div id="profile-modal" class="modal">
         <div class="modal-content">
             <button class="btn-close" onclick="closeModal('profile-modal')">×</button>
             <h2>Ваш профиль</h2>
-            <img id="profile-avatar" src="https://mc-heads.net/avatar/Steve/100" style="width: 100px; height: 100px; border-radius: 10px; border: 2px solid #bb00ff; margin-bottom: 15px;">
+            <img id="profile-avatar" src="" style="width: 100px; height: 100px; border-radius: 10px; border: 2px solid #bb00ff; margin-bottom: 15px;">
             <p>Ник: <strong id="profile-nick"></strong></p>
             <p>Роль: <strong id="profile-role" style="color: #bb00ff;"></strong></p>
-            
-            <input type="text" id="avatar-nick" placeholder="Ник для аватарки (Minecraft)" style="margin-top: 15px;">
+            <input type="text" id="avatar-nick" placeholder="Ник для аватарки" style="margin-top: 15px;">
             <button class="btn-action" onclick="updateAvatar()">Обновить аватарку</button>
-            <button class="btn-action" style="background: #333; margin-top: 5px;" onclick="logout()">Выйти</button>
+            <button class="btn-action" style="background: #333;" onclick="logout()">Выйти</button>
         </div>
     </div>
 
-    <!-- Модальное окно: Админ-панель -->
+    <!-- Модалка админа -->
     <div id="admin-modal" class="modal">
         <div class="modal-content" style="max-width: 800px;">
             <button class="btn-close" onclick="closeModal('admin-modal')">×</button>
             <h2>Админ-Панель</h2>
-            
             <div id="admin-login">
-                <input type="password" id="admin-pass" placeholder="Введите пароль">
+                <input type="password" id="admin-pass" placeholder="Пароль">
                 <button class="btn-action" onclick="checkAdmin()">Войти</button>
             </div>
-
             <div id="admin-panel">
                 <div class="admin-tabs">
                     <button class="admin-tab active" onclick="switchAdminTab('users')">Пользователи</button>
-                    <button class="admin-tab" onclick="switchAdminTab('whitelist')">Заявки в БС</button>
+                    <button class="admin-tab" onclick="switchAdminTab('whitelist')">Заявки</button>
                 </div>
                 <div id="tab-users" class="admin-content active"></div>
                 <div id="tab-whitelist" class="admin-content"></div>
@@ -191,20 +220,28 @@
             <button class="btn-nav" onclick="openModal('admin-modal')">Админ</button>
             <a href="https://discord.gg/UQNV9pZqfy" target="_blank" class="btn-nav" style="background: rgba(88, 101, 242, 0.2); padding: 8px 16px; border-radius: 4px;">Discord</a>
             
-            <!-- Профиль / Вход -->
             <div id="user-header-widget">
                 <button class="btn-nav" onclick="openModal('login-modal')" id="btn-login">Войти</button>
-                <div class="profile-widget" id="profile-widget" style="display: none;" onclick="openModal('profile-modal')">
-                    <img id="header-avatar" class="avatar" src="" alt="avatar">
-                    <span id="header-name" class="profile-name">User</span>
-                    <span id="header-role" class="role-badge">Role</span>
+                <div class="profile-widget" id="profile-widget" style="display: none;">
+                    <img id="header-avatar" class="avatar" src="">
+                    <span id="header-name" class="profile-name"></span>
+                    <span id="header-role" class="role-badge"></span>
                 </div>
             </div>
         </div>
     </header>
 
-    <main>
-        <section class="hero">
+    <!-- ОСНОВНОЙ МАКЕТ С БОКОВОЙ ПАНЕЛЬЮ -->
+    <div class="main-wrapper">
+        
+        <!-- ЛЕВАЯ ПАНЕЛЬ: СПИСОК ИГРОКОВ -->
+        <aside class="sidebar-users" id="sidebar-users">
+            <h3>Игроки</h3>
+            <div id="user-list-sidebar"></div>
+        </aside>
+
+        <!-- ПРАВАЯ ЧАСТЬ: КОНТЕНТ -->
+        <main class="hero">
             <h1 class="neon-text">ДОБРО ПОЖАЛОВАТЬ В <br><span>PICKMEHUB</span></h1>
             <p class="subtitle">Лучший лаунчер для Minecraft с поддержкой Fabric, модов и Discord RPC.</p>
             
@@ -225,15 +262,15 @@
                 <img src="banner.png" alt="PickmeHub Screenshot" class="screenshot" onerror="this.style.display='none'">
                 <div class="screenshot-glow"></div>
             </div>
-        </section>
-    </main>
+        </main>
+    </div>
 
     <footer>
         <p>&copy; 2026 PickmeHub. Все права защищены.</p>
     </footer>
 
     <script>
-        // --- ИНИЦИАЛИЗАЦИЯ ДАННЫХ ---
+        // --- ИНИЦИАЛИЗАЦИЯ ---
         let users = JSON.parse(localStorage.getItem('users')) || [];
         let whitelist = JSON.parse(localStorage.getItem('whitelist')) || [];
         let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
@@ -241,19 +278,15 @@
         const ROLES = ["Владелец", "Разработчик", "Админ", "Хелпер", "Премиум", "Вип", "Пикмуша"];
         const DEFAULT_ROLE = "Пикмуша";
 
-        // --- УТИЛИТЫ ---
         function saveData() {
             localStorage.setItem('users', JSON.stringify(users));
             localStorage.setItem('whitelist', JSON.stringify(whitelist));
             localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            renderSidebarUsers(); // Обновляем список слева
         }
 
-        function openModal(id) {
-            document.getElementById(id).style.display = 'flex';
-        }
-        function closeModal(id) {
-            document.getElementById(id).style.display = 'none';
-        }
+        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
 
         // --- СНЕЖИНКИ ---
         const snowContainer = document.getElementById('snow-container');
@@ -283,6 +316,31 @@
             setTimeout(() => { if (flake.parentNode) flake.remove(); }, duration * 1000 + 1000);
         }
         setInterval(createSnowflake, 400);
+
+        // --- РЕНДЕР БОКОВОЙ ПАНЕЛИ (СПИСОК ИГРОКОВ) ---
+        function renderSidebarUsers() {
+            const container = document.getElementById('user-list-sidebar');
+            container.innerHTML = '';
+            
+            if (users.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:#888; font-size:12px;">Нет игроков</p>';
+                return;
+            }
+
+            // Сортируем, чтобы владельцы были сверху (опционально)
+            users.forEach(user => {
+                const card = document.createElement('div');
+                card.className = 'user-card';
+                card.innerHTML = `
+                    <img src="${user.avatar || 'https://mc-heads.net/avatar/Steve/40'}" alt="avatar" onerror="this.src='https://mc-heads.net/avatar/Steve/40'">
+                    <div class="user-card-info">
+                        <span class="user-card-name">${user.nick}</span>
+                        <span class="user-card-role">${user.role}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
 
         // --- РЕГИСТРАЦИЯ / ВХОД ---
         function registerUser() {
@@ -339,12 +397,16 @@
             const newNick = document.getElementById('avatar-nick').value.trim();
             if (!newNick) return alert("Введите ник!");
             currentUser.avatar = `https://mc-heads.net/avatar/${newNick}/100`;
+            // Обновляем в массиве users тоже
+            const u = users.find(x => x.nick === currentUser.nick);
+            if (u) u.avatar = currentUser.avatar;
+            
             saveData();
             updateHeader();
+            document.getElementById('profile-avatar').src = currentUser.avatar;
             alert("Аватарка обновлена!");
         }
 
-        // Обновление данных в профиле при открытии
         function openProfile() {
             if (!currentUser) return;
             document.getElementById('profile-nick').innerText = currentUser.nick;
@@ -353,7 +415,6 @@
             openModal('profile-modal');
         }
 
-        // Привязка профиля
         document.getElementById('profile-widget').onclick = openProfile;
 
         // --- БЕЛЫЙ СПИСОК ---
@@ -399,7 +460,6 @@
             usersDiv.innerHTML = '';
             wlDiv.innerHTML = '';
 
-            // Пользователи
             users.forEach((u, i) => {
                 const roleOptions = ROLES.map(r => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${r}</option>`).join('');
                 usersDiv.innerHTML += `
@@ -417,7 +477,6 @@
                 `;
             });
 
-            // Заявки
             if (whitelist.length === 0) wlDiv.innerHTML = '<p>Заявок нет.</p>';
             whitelist.forEach((nick, i) => {
                 wlDiv.innerHTML += `
@@ -433,7 +492,17 @@
 
         function changeRole(nick, newRole) {
             const user = users.find(u => u.nick === nick);
-            if (user) { user.role = newRole; saveData(); }
+            if (user) { 
+                user.role = newRole; 
+                saveData(); 
+                renderAdmin(); 
+                // Если меняем роль текущему юзеру, обновляем и его
+                if (currentUser && currentUser.nick === nick) {
+                    currentUser.role = newRole;
+                    saveData();
+                    updateHeader();
+                }
+            }
         }
 
         function toggleBan(nick) {
@@ -446,6 +515,7 @@
             users = users.filter(u => u.nick !== nick);
             saveData();
             renderAdmin();
+            if (currentUser && currentUser.nick === nick) logout();
         }
 
         function deleteWhitelist(index) {
@@ -456,6 +526,7 @@
 
         // --- ЗАПУСК ---
         updateHeader();
+        renderSidebarUsers();
     </script>
 </body>
 </html>
