@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PickmeHub — Лаунчер Minecraft</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Фоновые частицы/градиенты -->
+    <div class="bg-glow"></div>
+    <div class="bg-grid"></div>
+
+    <header>
+        <nav>
+            <div class="logo">PICKME<span>HUB</span></div>
+            <ul>
+                <li><a href="#features">Возможности</a></li>
+                <li><a href="#download">Скачать</a></li>
+                <li><a href="https://discord.gg/UQNV9pZqfy" target="_blank" class="discord-link">Discord</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Герой-блок -->
+        <section class="hero">
+            <h1 class="neon-text">ДОБРО ПОЖАЛОВАТЬ В <br><span>PICKMEHUB</span></h1>
+            <p class="subtitle">Лучший лаунчер для Minecraft с поддержкой Fabric, модов и Discord RPC.</p>
+            
+            <div class="download-btn-wrapper" id="download">
+                <a href="https://github.com/pikecodee/ickmehub-site/releases/latest/download/PickmeHub.exe" class="btn-download" download>
+                    СКАЧАТЬ ЛАУНЧЕР
+                </a>
+                <p class="version">Версия 0.2.4 • Windows</p>
+            </div>
+
+            <!-- Заглушка для скриншота -->
+            <div class="screenshot-container">
+                <img src="banner.png" alt="PickmeHub Screenshot" class="screenshot">
+                <div class="screenshot-glow"></div>
+            </div>
+        </section>
+
+        <!-- Блок с фичами -->
+        <section id="features" class="features">
+            <h2 class="section-title">ПОЧЕМУ МЫ?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon">⚡</div>
+                    <h3>Быстрая установка</h3>
+                    <p>Автоматическая подкачка Fabric и нужных версий в один клик.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🛡️</div>
+                    <h3>Безопасность</h3>
+                    <p>Вход через Microsoft (лицензия) и поддержка пиратки.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🎨</div>
+                    <h3>Кастомизация</h3>
+                    <p>Меняйте фон, устанавливайте свои сборки модов и темы.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">💬</div>
+                    <h3>Discord RPC</h3>
+                    <p>Показывайте друзьям, во что вы играете, прямо из лаунчера.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 PickmeHub. Все права защищены.</p>
+        <p>Не связан с Mojang AB.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
