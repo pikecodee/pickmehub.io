@@ -32,18 +32,31 @@
         .btn-nav:hover { color: #fff; text-shadow: 0 0 8px #bb00ff; background: rgba(187, 0, 255, 0.1); transform: translateY(-2px); }
         .btn-nav:active { transform: translateY(0); }
 
-        /* --- ИКОНКА СООБЩЕНИЙ В ХЕДЕРЕ --- */
+        /* --- ИКОНКИ --- */
         .icon-btn { position: relative; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: rgba(30, 30, 50, 0.8); border-radius: 50%; border: 1px solid #444; transition: 0.3s; }
         .icon-btn:hover { border-color: #bb00ff; box-shadow: 0 0 10px rgba(187, 0, 255, 0.3); transform: scale(1.05); }
         .icon-btn:active { transform: scale(0.95); }
         .icon-symbol { font-size: 18px; font-weight: 900; color: #b0a0c0; }
-        .badge { position: absolute; top: -5px; right: -5px; background: #ff3366; color: white; font-size: 10px; font-weight: bold; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid #0a0a0f; }
+        .badge { position: absolute; top: -5px; right: -5px; background: #ff3366; color: white; font-size: 10px; font-weight: bold; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid #0a0a0f; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
 
         .profile-widget { display: flex; align-items: center; gap: 10px; cursor: pointer; background: rgba(30, 30, 50, 0.8); padding: 5px 15px; border-radius: 20px; border: 1px solid #444; transition: 0.3s; }
         .profile-widget:hover { border-color: #bb00ff; box-shadow: 0 0 10px rgba(187, 0, 255, 0.3); transform: scale(1.02); }
         .avatar { width: 32px; height: 32px; border-radius: 50%; background: #333; object-fit: cover; border: 1px solid #bb00ff; }
         .profile-name { font-weight: 700; font-size: 14px; }
-        .role-badge { font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #bb00ff; color: #fff; font-weight: 900; text-transform: uppercase; }
+
+        /* --- ЦВЕТА РОЛЕЙ --- */
+        .role-badge { font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: 900; text-transform: uppercase; border: 1px solid transparent; }
+        
+        .role-owner { background: rgba(255, 0, 0, 0.2); color: #ff5555; border-color: #ff5555; text-shadow: 0 0 5px #ff5555; }
+        .role-dev { background: rgba(0, 150, 255, 0.2); color: #55aaff; border-color: #55aaff; text-shadow: 0 0 5px #55aaff; }
+        .role-admin { background: rgba(255, 0, 100, 0.2); color: #ff5599; border-color: #ff5599; text-shadow: 0 0 5px #ff5599; }
+        .role-helper { background: rgba(0, 200, 0, 0.2); color: #55ff55; border-color: #55ff55; text-shadow: 0 0 5px #55ff55; }
+        .role-premium { background: rgba(255, 170, 0, 0.2); color: #ffaa00; border-color: #ffaa00; text-shadow: 0 0 5px #ffaa00; }
+        .role-vip { background: rgba(255, 255, 0, 0.2); color: #ffff55; border-color: #ffff55; text-shadow: 0 0 5px #ffff55; }
+        .role-default { background: rgba(170, 170, 170, 0.2); color: #aaaaaa; border-color: #aaaaaa; text-shadow: none; }
+        .role-legendary { background: linear-gradient(45deg, #ff00ff, #00ffff); color: #fff; border-color: #fff; box-shadow: 0 0 10px rgba(255, 0, 255, 0.5); text-shadow: 0 0 5px rgba(0,0,0,0.5); animation: legendaryPulse 2s infinite; }
+        @keyframes legendaryPulse { 0% { box-shadow: 0 0 10px rgba(255, 0, 255, 0.5); } 50% { box-shadow: 0 0 20px rgba(0, 255, 255, 0.8); } 100% { box-shadow: 0 0 10px rgba(255, 0, 255, 0.5); } }
 
         /* --- ОСНОВНОЙ МАКЕТ --- */
         .main-wrapper { display: flex; padding-top: 100px; max-width: 1400px; margin: 0 auto; gap: 30px; padding-left: 20px; padding-right: 20px; }
@@ -58,7 +71,6 @@
         .user-card img { width: 40px; height: 40px; border-radius: 4px; border: 1px solid #bb00ff; }
         .user-card-info { display: flex; flex-direction: column; }
         .user-card-name { font-weight: 700; font-size: 14px; }
-        .user-card-role { font-size: 10px; color: #00e5ff; font-weight: 700; text-transform: uppercase; }
         
         .btn-msg { background: #2a2a3e; color: #fff; border: 1px solid #444; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 700; transition: 0.3s; }
         .btn-msg:hover { background: #bb00ff; border-color: #bb00ff; }
@@ -99,14 +111,14 @@
         .btn-close { position: absolute; top: 10px; right: 15px; background: transparent; border: none; color: #bbb; font-size: 24px; cursor: pointer; transition: color 0.3s, transform 0.3s; }
         .btn-close:hover { color: #ff3366; transform: rotate(90deg); }
 
-        /* --- ЧАТ В ЛС --- */
+        /* --- ЧАТ --- */
         #chat-messages { background: #0a0a0f; border: 1px solid #333; border-radius: 4px; height: 300px; overflow-y: auto; padding: 10px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 10px; }
         .msg-bubble { max-width: 80%; padding: 8px 12px; border-radius: 8px; font-size: 13px; line-height: 1.4; }
         .msg-mine { align-self: flex-end; background: #bb00ff; color: white; }
         .msg-their { align-self: flex-start; background: #2a2a3e; color: #ddd; }
         .msg-sender { font-size: 10px; color: #888; margin-bottom: 2px; }
 
-        /* --- АДМИН-ПАНЕЛЬ --- */
+        /* --- АДМИНКА --- */
         #admin-panel { display: none; width: 100%; text-align: left; margin-top: 20px; }
         .admin-tabs { display: flex; gap: 10px; border-bottom: 1px solid #333; margin-bottom: 20px; flex-wrap: wrap; }
         .admin-tab { padding: 10px 20px; cursor: pointer; background: transparent; border: none; color: #888; font-weight: 700; border-bottom: 2px solid transparent; transition: all 0.3s ease; }
@@ -198,7 +210,7 @@
             <h2>Ваш профиль</h2>
             <img id="profile-avatar" src="" style="width: 100px; height: 100px; border-radius: 10px; border: 2px solid #bb00ff; margin-bottom: 15px;">
             <p>Ник: <strong id="profile-nick"></strong></p>
-            <p>Роль: <strong id="profile-role" style="color: #bb00ff;"></strong></p>
+            <p>Роль: <span id="profile-role"></span></p>
             <input type="text" id="avatar-nick" placeholder="Ник для аватарки" style="margin-top: 15px;">
             <button class="btn-action" onclick="updateAvatar()">Обновить аватарку</button>
             <button class="btn-action" style="background: #333;" onclick="logout()">Выйти</button>
@@ -261,13 +273,11 @@
             <div id="user-header-widget" style="display: flex; align-items: center; gap: 15px;">
                 <button class="btn-nav" onclick="openModal('login-modal')" id="btn-login">Войти</button>
                 
-                <!-- Иконка ЛС -->
                 <div id="ls-icon" class="icon-btn" style="display: none;" onclick="openChatList()">
                     <span class="icon-symbol">@</span>
                     <span id="ls-badge" class="badge" style="display: none;">0</span>
                 </div>
 
-                <!-- Колокольчик уведомлений -->
                 <div id="notif-bell" class="icon-btn" style="display: none;" onclick="toggleNotifMenu()">
                     <span class="icon-symbol">!</span>
                     <span id="notif-badge" class="badge" style="display: none;">0</span>
@@ -324,12 +334,28 @@
         let users = JSON.parse(localStorage.getItem('users')) || [];
         let whitelist = JSON.parse(localStorage.getItem('whitelist')) || [];
         let notifications = JSON.parse(localStorage.getItem('notifications')) || {};
-        let chats = JSON.parse(localStorage.getItem('chats')) || {}; // { "user1|user2": [ {from, text, time} ] }
+        let chats = JSON.parse(localStorage.getItem('chats')) || {};
         let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
         let currentChatWith = null;
 
-        const ROLES = ["Владелец", "Разработчик", "Админ", "Хелпер", "Премиум", "Вип", "Пикмуша"];
+        const ROLES = ["Владелец", "Разработчик", "Админ", "Хелпер", "Премиум", "Вип", "Легендарный", "Пикмуша"];
         const DEFAULT_ROLE = "Пикмуша";
+
+        // --- ЦВЕТА РОЛЕЙ ---
+        const ROLE_CLASSES = {
+            "Владелец": "role-owner",
+            "Разработчик": "role-dev",
+            "Админ": "role-admin",
+            "Хелпер": "role-helper",
+            "Премиум": "role-premium",
+            "Вип": "role-vip",
+            "Легендарный": "role-legendary",
+            "Пикмуша": "role-default"
+        };
+
+        function getRoleClass(role) {
+            return ROLE_CLASSES[role] || "role-default";
+        }
 
         function saveData() {
             localStorage.setItem('users', JSON.stringify(users));
@@ -403,7 +429,7 @@
                         <img src="${user.avatar || 'https://mc-heads.net/avatar/Steve/40'}" onerror="this.src='https://mc-heads.net/avatar/Steve/40'">
                         <div class="user-card-info">
                             <span class="user-card-name">${user.nick}</span>
-                            <span class="user-card-role">${user.role}</span>
+                            <span class="role-badge ${getRoleClass(user.role)}">${user.role}</span>
                         </div>
                     </div>
                     ${msgBtn}
@@ -458,6 +484,7 @@
                 notifBell.style.display = 'flex';
                 document.getElementById('header-name').innerText = currentUser.nick;
                 document.getElementById('header-role').innerText = currentUser.role;
+                document.getElementById('header-role').className = `role-badge ${getRoleClass(currentUser.role)}`;
                 document.getElementById('header-avatar').src = currentUser.avatar;
                 
                 updateNotifications();
@@ -472,12 +499,9 @@
         }
 
         // --- ЧАТ (ЛС) ---
-        function getChatKey(u1, u2) {
-            return [u1, u2].sort().join('|');
-        }
+        function getChatKey(u1, u2) { return [u1, u2].sort().join('|'); }
 
         function openChatList() {
-            // Если есть непрочитанные, открываем первый чат
             const myChats = Object.keys(chats).filter(key => key.includes(currentUser.nick));
             if (myChats.length > 0) {
                 const partner = myChats[0].split('|').find(n => n !== currentUser.nick);
@@ -491,11 +515,9 @@
             if (!currentUser) return;
             currentChatWith = partner;
             document.getElementById('chat-with-name').innerText = partner;
-            
             renderChatMessages();
             openModal('chat-modal');
             
-            // Прочитываем сообщения (убираем бейдж)
             const key = getChatKey(currentUser.nick, partner);
             if (chats[key]) {
                 chats[key].forEach(m => { if (m.to === currentUser.nick) m.read = true; });
@@ -539,9 +561,7 @@
             let unread = 0;
             Object.keys(chats).forEach(key => {
                 if (key.includes(currentUser.nick)) {
-                    chats[key].forEach(m => {
-                        if (m.to === currentUser.nick && !m.read) unread++;
-                    });
+                    chats[key].forEach(m => { if (m.to === currentUser.nick && !m.read) unread++; });
                 }
             });
             const badge = document.getElementById('ls-badge');
@@ -599,6 +619,7 @@
             if (!currentUser) return;
             document.getElementById('profile-nick').innerText = currentUser.nick;
             document.getElementById('profile-role').innerText = currentUser.role;
+            document.getElementById('profile-role').className = `role-badge ${getRoleClass(currentUser.role)}`;
             document.getElementById('profile-avatar').src = currentUser.avatar;
             openModal('profile-modal');
         }
@@ -618,11 +639,7 @@
         function submitWhitelist() {
             if (!currentUser) return;
             const nick = currentUser.nick;
-            
-            if (whitelist.some(w => w.nick === nick)) {
-                return alert("Вы уже подали заявку!");
-            }
-            
+            if (whitelist.some(w => w.nick === nick)) return alert("Вы уже подали заявку!");
             whitelist.push({ nick, status: 'pending', reason: '' });
             saveData();
             alert("Заявка отправлена!");
@@ -695,7 +712,6 @@
                     } else if (w.status === 'rejected') {
                         statusHtml = `<span style="color: #d32f2f; font-weight: bold;">Отклонено</span>`;
                     }
-                    
                     wlDiv.innerHTML += `
                         <div class="user-item">
                             <div class="user-info">
@@ -760,10 +776,8 @@
         function approveWhitelist(index) {
             const w = whitelist[index];
             w.status = 'approved';
-            
             const adminNick = currentUser ? currentUser.nick : 'Админ';
             addNotification(w.nick, `Администратор ${adminNick} одобрил вашу заявку в Белый список!`);
-            
             saveData();
             renderAdmin();
         }
@@ -772,9 +786,7 @@
             if (!notifications[nick]) notifications[nick] = [];
             const time = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
             notifications[nick].push({ text, time });
-            if (currentUser && currentUser.nick === nick) {
-                updateNotifications();
-            }
+            if (currentUser && currentUser.nick === nick) updateNotifications();
         }
 
         function changeRole(nick, newRole) {
