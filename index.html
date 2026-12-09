@@ -6,11 +6,9 @@
     <title>PickmeHub — Лаунчер Minecraft</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
-        /* --- БАЗОВЫЕ СТИЛИ --- */
+        /* --- БАЗА --- */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
         body { background-color: #0a0a0f; color: #ffffff; overflow-x: hidden; position: relative; min-height: 100vh; }
-        
-        /* --- ФОН --- */
         .bg-glow {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: radial-gradient(circle at 20% 30%, rgba(138, 43, 226, 0.15) 0%, transparent 40%),
@@ -19,42 +17,35 @@
         }
 
         /* --- СНЕЖИНКИ --- */
-        #snow-container {
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            pointer-events: none; z-index: 9998; overflow: hidden;
-        }
-        .snowflake {
-            position: absolute; color: #bb00ff;
-            text-shadow: 0 0 10px #bb00ff, 0 0 20px #bb00ff;
-            cursor: pointer; pointer-events: auto; user-select: none;
-            z-index: 9999;
-        }
-        @keyframes fall {
-            0% { transform: translateY(-10vh) rotate(0deg); }
-            100% { transform: translateY(110vh) rotate(360deg); }
-        }
+        #snow-container { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9998; overflow: hidden; }
+        .snowflake { position: absolute; color: #bb00ff; text-shadow: 0 0 10px #bb00ff, 0 0 20px #bb00ff; cursor: pointer; pointer-events: auto; user-select: none; z-index: 9999; }
+        @keyframes fall { 0% { transform: translateY(-10vh) rotate(0deg); } 100% { transform: translateY(110vh) rotate(360deg); } }
 
         /* --- ХЕДЕР --- */
-        header {
-            padding: 30px 50px; position: fixed; width: 100%; top: 0; z-index: 100;
-            backdrop-filter: blur(10px); border-bottom: 1px solid rgba(138, 43, 226, 0.2);
-        }
-        nav { display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; }
+        header { padding: 20px 50px; position: fixed; width: 100%; top: 0; z-index: 100; backdrop-filter: blur(10px); border-bottom: 1px solid rgba(138, 43, 226, 0.2); display: flex; justify-content: space-between; align-items: center; }
         .logo { font-size: 28px; font-weight: 900; letter-spacing: 2px; color: #fff; text-shadow: 0 0 10px rgba(138, 43, 226, 0.8); }
         .logo span { color: #00e5ff; text-shadow: 0 0 10px rgba(0, 229, 255, 0.8); }
-        nav ul { display: flex; list-style: none; gap: 20px; }
-        nav a { text-decoration: none; color: #b0a0c0; font-weight: 700; font-size: 14px; transition: 0.3s; text-transform: uppercase; cursor: pointer; }
-        nav a:hover { color: #fff; text-shadow: 0 0 8px rgba(138, 43, 226, 0.8); }
+        .header-right { display: flex; gap: 20px; align-items: center; }
+        
+        .btn-nav { background: transparent; border: none; color: #b0a0c0; font-weight: 700; cursor: pointer; font-size: 14px; text-transform: uppercase; transition: 0.3s; }
+        .btn-nav:hover { color: #fff; text-shadow: 0 0 8px #bb00ff; }
+        
+        .profile-widget { display: flex; align-items: center; gap: 10px; cursor: pointer; background: rgba(30, 30, 50, 0.8); padding: 5px 15px; border-radius: 20px; border: 1px solid #444; transition: 0.3s; }
+        .profile-widget:hover { border-color: #bb00ff; box-shadow: 0 0 10px rgba(187, 0, 255, 0.3); }
+        .avatar { width: 32px; height: 32px; border-radius: 50%; background: #333; object-fit: cover; border: 1px solid #bb00ff; }
+        .profile-name { font-weight: 700; font-size: 14px; }
+        .role-badge { font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #bb00ff; color: #fff; font-weight: 900; text-transform: uppercase; }
 
         /* --- ОСНОВНОЙ КОНТЕНТ --- */
-        main { padding-top: 120px; max-width: 1400px; margin: 0 auto; }
-        .hero { text-align: center; padding: 60px 20px; display: flex; flex-direction: column; align-items: center; }
+        main { padding-top: 100px; max-width: 1400px; margin: 0 auto; }
+        .hero { text-align: center; padding: 40px 20px; display: flex; flex-direction: column; align-items: center; }
         h1 { font-size: 60px; font-weight: 900; line-height: 1.2; margin-bottom: 20px; text-transform: uppercase; }
         .neon-text { color: #fff; text-shadow: 0 0 20px rgba(0, 229, 255, 0.4); }
         .neon-text span { color: #8a2be2; text-shadow: 0 0 20px rgba(138, 43, 226, 0.8); }
         .subtitle { font-size: 18px; color: #b0a0c0; margin-bottom: 40px; max-width: 600px; }
-
-        /* --- КНОПКИ --- */
+        .snow-counter { font-size: 18px; color: #bb00ff; margin-bottom: 20px; font-weight: 700; text-shadow: 0 0 10px rgba(187, 0, 255, 0.5); }
+        #snow-count { font-size: 24px; color: #fff; }
+        
         .btn-main {
             padding: 15px 40px; font-size: 16px; font-weight: 900; letter-spacing: 1px;
             color: #fff; background: linear-gradient(90deg, #8a2be2, #00e5ff); border: none; border-radius: 4px;
@@ -63,100 +54,153 @@
         }
         .btn-main:hover { box-shadow: 0 0 30px rgba(0, 229, 255, 0.8); transform: scale(1.05); }
 
-        /* --- МОДАЛЬНЫЕ ОКНА --- */
-        .modal {
-            display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%;
-            background-color: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px);
-            align-items: center; justify-content: center;
+        .screenshot-container {
+            position: relative; width: 100%; max-width: 900px; border-radius: 8px; overflow: hidden;
+            border: 1px solid rgba(138, 43, 226, 0.5); box-shadow: 0 0 30px rgba(138, 43, 226, 0.3);
+            margin-top: 40px;
         }
-        .modal-content {
-            background: #1a0b2e; padding: 40px; border: 2px solid #bb00ff; border-radius: 10px;
-            text-align: center; max-width: 500px; box-shadow: 0 0 30px rgba(187, 0, 255, 0.5);
-            width: 90%;
-        }
-        .modal-content h2 { color: #bb00ff; font-size: 28px; margin-bottom: 20px; text-shadow: 0 0 10px #bb00ff; }
-        .modal-content p { margin-bottom: 15px; font-size: 16px; }
-        .modal-content strong { color: #00e5ff; }
-        .modal-content input {
-            width: 100%; padding: 10px; margin: 10px 0; border-radius: 4px; border: 1px solid #444;
-            background: #0a0a0f; color: #fff; font-size: 16px;
-        }
-        .modal-content input:focus { outline: none; border-color: #bb00ff; box-shadow: 0 0 10px #bb00ff; }
-        .btn-modal-close { margin-top: 20px; padding: 10px 30px; background: #333; border: none; color: white; font-weight: 700; font-size: 16px; cursor: pointer; border-radius: 4px; }
-        .btn-modal-action { margin-top: 10px; padding: 10px 30px; background: linear-gradient(90deg, #8a2be2, #00e5ff); border: none; color: white; font-weight: 700; font-size: 16px; cursor: pointer; border-radius: 4px; width: 100%; }
+        .screenshot { width: 100%; display: block; opacity: 0.8; }
+        .screenshot-glow { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, transparent 50%, #0a0a0f 100%); pointer-events: none; }
 
-        /* --- СПИСОК ПОЛЬЗОВАТЕЛЕЙ --- */
-        #user-list { text-align: left; max-height: 200px; overflow-y: auto; margin-top: 20px; background: #0a0a0f; padding: 10px; border-radius: 4px; }
-        #user-list div { padding: 5px; border-bottom: 1px solid #333; }
+        /* --- МОДАЛЬНЫЕ ОКНА --- */
+        .modal { display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); align-items: center; justify-content: center; }
+        .modal-content { background: #1a0b2e; padding: 30px; border: 2px solid #bb00ff; border-radius: 10px; text-align: center; max-width: 600px; width: 90%; box-shadow: 0 0 30px rgba(187, 0, 255, 0.5); position: relative; }
+        .modal-content h2 { color: #bb00ff; font-size: 26px; margin-bottom: 20px; text-shadow: 0 0 10px #bb00ff; }
+        .modal-content input { width: 100%; padding: 12px; margin: 10px 0; border-radius: 4px; border: 1px solid #444; background: #0a0a0f; color: #fff; font-size: 14px; }
+        .modal-content input:focus { outline: none; border-color: #bb00ff; box-shadow: 0 0 10px #bb00ff; }
+        .btn-action { padding: 10px 20px; background: linear-gradient(90deg, #8a2be2, #00e5ff); border: none; color: white; font-weight: 700; cursor: pointer; border-radius: 4px; width: 100%; margin-top: 10px; }
+        .btn-close { position: absolute; top: 10px; right: 15px; background: transparent; border: none; color: #bbb; font-size: 24px; cursor: pointer; }
+
+        /* --- АДМИН-ПАНЕЛЬ СПЕЦИАЛЬНО --- */
+        #admin-panel { display: none; width: 100%; text-align: left; margin-top: 20px; }
+        .admin-tabs { display: flex; gap: 10px; border-bottom: 1px solid #333; margin-bottom: 20px; }
+        .admin-tab { padding: 10px 20px; cursor: pointer; background: transparent; border: none; color: #888; font-weight: 700; border-bottom: 2px solid transparent; }
+        .admin-tab.active { color: #bb00ff; border-bottom: 2px solid #bb00ff; }
+        .admin-content { display: none; max-height: 400px; overflow-y: auto; }
+        .admin-content.active { display: block; }
+        
+        .user-item { display: flex; justify-content: space-between; align-items: center; background: #0a0a0f; padding: 10px; margin-bottom: 10px; border-radius: 4px; border: 1px solid #333; flex-wrap: wrap; gap: 10px;}
+        .user-info { display: flex; flex-direction: column; gap: 5px; flex-grow: 1; }
+        .user-actions { display: flex; gap: 5px; flex-wrap: wrap;}
+        
+        .btn-action-sm { padding: 5px 10px; font-size: 12px; border: none; border-radius: 3px; cursor: pointer; font-weight: 700; color: white; }
+        .bg-red { background: #d32f2f; }
+        .bg-green { background: #388e3c; }
+        .bg-blue { background: #1976d2; }
+        .bg-orange { background: #f57c00; }
+        
+        select { padding: 5px; border-radius: 3px; background: #222; color: white; border: 1px solid #444; font-size: 12px;}
 
         /* --- ФУТЕР --- */
         footer { text-align: center; padding: 40px; border-top: 1px solid rgba(138, 43, 226, 0.2); color: #6a5a7a; font-size: 14px; }
     </style>
 </head>
 <body>
-    <!-- Контейнер для снежинок -->
+    <!-- Снежинки -->
     <div id="snow-container"></div>
 
-    <!-- Модальное окно: Подарок (Снежинки) -->
+    <!-- Модальное окно подарка -->
     <div id="gift-modal" class="modal">
         <div class="modal-content">
+            <button class="btn-close" onclick="document.getElementById('gift-modal').style.display='none'">×</button>
             <h2>Поздравляем!</h2>
             <p>Вы собрали <strong>30 снежинок</strong>!</p>
-            <p>Сделайте скриншот и отправьте Деду-Морозу или Снегурочке для получения подарка.</p>
-            <p>Дискорд Деда-Мороза: <strong>pikecode</strong></p>
-            <p>Дискорд Снегурочки: <strong>krstghd</strong></p>
-            <button class="btn-modal-close" onclick="document.getElementById('gift-modal').style.display='none'">Закрыть</button>
+            <p>Сделайте скриншот и отправьте Деду-Морозу или Снегурочке.</p>
+            <p>Дед Мороз: <strong>pikecode</strong></p>
+            <p>Снегурочка: <strong>krstghd</strong></p>
         </div>
     </div>
 
     <!-- Модальное окно: Регистрация -->
     <div id="register-modal" class="modal">
         <div class="modal-content">
+            <button class="btn-close" onclick="closeModal('register-modal')">×</button>
             <h2>Регистрация</h2>
-            <input type="text" id="reg-nick" placeholder="Ник на сервере" required>
-            <input type="password" id="reg-pass" placeholder="Пароль" required>
-            <button class="btn-modal-action" onclick="registerUser()">Зарегистрироваться</button>
-            <button class="btn-modal-close" onclick="document.getElementById('register-modal').style.display='none'">Отмена</button>
+            <input type="text" id="reg-nick" placeholder="Ник на сервере">
+            <input type="password" id="reg-pass" placeholder="Пароль">
+            <button class="btn-action" onclick="registerUser()">Создать аккаунт</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно: Вход -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <button class="btn-close" onclick="closeModal('login-modal')">×</button>
+            <h2>Вход в аккаунт</h2>
+            <input type="text" id="login-nick" placeholder="Ник">
+            <input type="password" id="login-pass" placeholder="Пароль">
+            <button class="btn-action" onclick="loginUser()">Войти</button>
         </div>
     </div>
 
     <!-- Модальное окно: Белый список -->
     <div id="whitelist-modal" class="modal">
         <div class="modal-content">
-            <h2>Попасть в Белый список</h2>
-            <p>Введите ваш игровой ник, чтобы мы могли вас добавить.</p>
-            <input type="text" id="wl-nick" placeholder="Ваш игровой ник" required>
-            <button class="btn-modal-action" onclick="addToWhitelist()">Отправить</button>
-            <button class="btn-modal-close" onclick="document.getElementById('whitelist-modal').style.display='none'">Отмена</button>
+            <button class="btn-close" onclick="closeModal('whitelist-modal')">×</button>
+            <h2>Белый список</h2>
+            <p>Введите ваш игровой ник, чтобы подать заявку.</p>
+            <input type="text" id="wl-nick" placeholder="Ваш игровой ник">
+            <button class="btn-action" onclick="submitWhitelist()">Отправить заявку</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно: Профиль -->
+    <div id="profile-modal" class="modal">
+        <div class="modal-content">
+            <button class="btn-close" onclick="closeModal('profile-modal')">×</button>
+            <h2>Ваш профиль</h2>
+            <img id="profile-avatar" src="https://mc-heads.net/avatar/Steve/100" style="width: 100px; height: 100px; border-radius: 10px; border: 2px solid #bb00ff; margin-bottom: 15px;">
+            <p>Ник: <strong id="profile-nick"></strong></p>
+            <p>Роль: <strong id="profile-role" style="color: #bb00ff;"></strong></p>
+            
+            <input type="text" id="avatar-nick" placeholder="Ник для аватарки (Minecraft)" style="margin-top: 15px;">
+            <button class="btn-action" onclick="updateAvatar()">Обновить аватарку</button>
+            <button class="btn-action" style="background: #333; margin-top: 5px;" onclick="logout()">Выйти</button>
         </div>
     </div>
 
     <!-- Модальное окно: Админ-панель -->
     <div id="admin-modal" class="modal">
-        <div class="modal-content">
+        <div class="modal-content" style="max-width: 800px;">
+            <button class="btn-close" onclick="closeModal('admin-modal')">×</button>
             <h2>Админ-Панель</h2>
-            <input type="password" id="admin-pass" placeholder="Введите пароль" required>
-            <button class="btn-modal-action" onclick="checkAdmin()">Войти</button>
-            <div id="admin-content" style="display: none;">
-                <h3 style="color: #bb00ff; margin-top: 20px;">Зарегистрированные:</h3>
-                <div id="user-list"></div>
+            
+            <div id="admin-login">
+                <input type="password" id="admin-pass" placeholder="Введите пароль">
+                <button class="btn-action" onclick="checkAdmin()">Войти</button>
             </div>
-            <button class="btn-modal-close" onclick="document.getElementById('admin-modal').style.display='none'">Закрыть</button>
+
+            <div id="admin-panel">
+                <div class="admin-tabs">
+                    <button class="admin-tab active" onclick="switchAdminTab('users')">Пользователи</button>
+                    <button class="admin-tab" onclick="switchAdminTab('whitelist')">Заявки в БС</button>
+                </div>
+                <div id="tab-users" class="admin-content active"></div>
+                <div id="tab-whitelist" class="admin-content"></div>
+            </div>
         </div>
     </div>
 
     <div class="bg-glow"></div>
 
     <header>
-        <nav>
-            <div class="logo">PICKME<span>HUB</span></div>
-            <ul>
-                <li><a onclick="document.getElementById('register-modal').style.display='flex'">Регистрация</a></li>
-                <li><a onclick="document.getElementById('whitelist-modal').style.display='flex'">Белый список</a></li>
-                <li><a onclick="document.getElementById('admin-modal').style.display='flex'">Админ</a></li>
-                <li><a href="https://discord.gg/UQNV9pZqfy" target="_blank" style="color: #fff; background: rgba(88, 101, 242, 0.2); padding: 8px 16px; border-radius: 4px;">Discord</a></li>
-            </ul>
-        </nav>
+        <div class="logo">PICKME<span>HUB</span></div>
+        <div class="header-right">
+            <button class="btn-nav" onclick="openModal('register-modal')">Регистрация</button>
+            <button class="btn-nav" onclick="openModal('whitelist-modal')">Белый список</button>
+            <button class="btn-nav" onclick="openModal('admin-modal')">Админ</button>
+            <a href="https://discord.gg/UQNV9pZqfy" target="_blank" class="btn-nav" style="background: rgba(88, 101, 242, 0.2); padding: 8px 16px; border-radius: 4px;">Discord</a>
+            
+            <!-- Профиль / Вход -->
+            <div id="user-header-widget">
+                <button class="btn-nav" onclick="openModal('login-modal')" id="btn-login">Войти</button>
+                <div class="profile-widget" id="profile-widget" style="display: none;" onclick="openModal('profile-modal')">
+                    <img id="header-avatar" class="avatar" src="" alt="avatar">
+                    <span id="header-name" class="profile-name">User</span>
+                    <span id="header-role" class="role-badge">Role</span>
+                </div>
+            </div>
+        </div>
     </header>
 
     <main>
@@ -172,9 +216,14 @@
                 <a href="https://github.com/pikecodee/ickmehub-site/releases/latest/download/PickmeHub.exe" class="btn-main" download>
                     СКАЧАТЬ ЛАУНЧЕР
                 </a>
-                <button class="btn-main" onclick="document.getElementById('whitelist-modal').style.display='flex'">
+                <button class="btn-main" onclick="openModal('whitelist-modal')">
                     ПОПАСТЬ В БЕЛЫЙ СПИСОК
                 </button>
+            </div>
+
+            <div class="screenshot-container">
+                <img src="banner.png" alt="PickmeHub Screenshot" class="screenshot" onerror="this.style.display='none'">
+                <div class="screenshot-glow"></div>
             </div>
         </section>
     </main>
@@ -183,109 +232,230 @@
         <p>&copy; 2026 PickmeHub. Все права защищены.</p>
     </footer>
 
-    <!-- СКРИПТ -->
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // --- СНЕЖИНКИ ---
-            const container = document.getElementById('snow-container');
-            const countEl = document.getElementById('snow-count');
-            const modal = document.getElementById('gift-modal');
+        // --- ИНИЦИАЛИЗАЦИЯ ДАННЫХ ---
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+        let whitelist = JSON.parse(localStorage.getItem('whitelist')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
 
-            if (container) {
-                let collected = 0;
-                const MAX = 30;
+        const ROLES = ["Владелец", "Разработчик", "Админ", "Хелпер", "Премиум", "Вип", "Пикмуша"];
+        const DEFAULT_ROLE = "Пикмуша";
 
-                function createSnowflake() {
-                    if (collected >= MAX) return;
-                    const flake = document.createElement('div');
-                    flake.className = 'snowflake';
-                    flake.innerText = '❄';
-                    flake.style.left = Math.random() * 100 + 'vw';
-                    flake.style.top = '-50px';
-                    flake.style.fontSize = (Math.random() * 20 + 10) + 'px';
-                    const duration = Math.random() * 8 + 8;
-                    flake.style.animation = `fall ${duration}s linear forwards`;
-                    flake.onclick = () => {
-                        if (collected >= MAX) return;
-                        collected++;
-                        countEl.innerText = collected;
-                        flake.style.display = 'none';
-                        if (collected >= MAX) modal.style.display = 'flex';
-                    };
-                    container.appendChild(flake);
-                    setTimeout(() => { if (flake.parentNode) flake.remove(); }, duration * 1000 + 1000);
-                }
-                setInterval(createSnowflake, 400);
-                for (let i = 0; i < 10; i++) setTimeout(createSnowflake, i * 100);
-            }
-        });
+        // --- УТИЛИТЫ ---
+        function saveData() {
+            localStorage.setItem('users', JSON.stringify(users));
+            localStorage.setItem('whitelist', JSON.stringify(whitelist));
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+        }
 
-        // --- РЕГИСТРАЦИЯ ---
+        function openModal(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        // --- СНЕЖИНКИ ---
+        const snowContainer = document.getElementById('snow-container');
+        const snowCountEl = document.getElementById('snow-count');
+        const giftModal = document.getElementById('gift-modal');
+        let collected = 0;
+        const MAX_SNOW = 30;
+
+        function createSnowflake() {
+            if (collected >= MAX_SNOW) return;
+            const flake = document.createElement('div');
+            flake.className = 'snowflake';
+            flake.innerText = '❄';
+            flake.style.left = Math.random() * 100 + 'vw';
+            flake.style.top = '-50px';
+            flake.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            const duration = Math.random() * 8 + 8;
+            flake.style.animation = `fall ${duration}s linear forwards`;
+            flake.onclick = () => {
+                if (collected >= MAX_SNOW) return;
+                collected++;
+                snowCountEl.innerText = collected;
+                flake.style.display = 'none';
+                if (collected >= MAX_SNOW) giftModal.style.display = 'flex';
+            };
+            snowContainer.appendChild(flake);
+            setTimeout(() => { if (flake.parentNode) flake.remove(); }, duration * 1000 + 1000);
+        }
+        setInterval(createSnowflake, 400);
+
+        // --- РЕГИСТРАЦИЯ / ВХОД ---
         function registerUser() {
             const nick = document.getElementById('reg-nick').value.trim();
             const pass = document.getElementById('reg-pass').value.trim();
-            
-            if (!nick || !pass) {
-                alert("Заполните все поля!");
-                return;
-            }
+            if (!nick || !pass) return alert("Заполните все поля!");
+            if (users.find(u => u.nick === nick)) return alert("Ник занят!");
 
-            let users = JSON.parse(localStorage.getItem('users')) || [];
-            if (users.find(u => u.nick === nick)) {
-                alert("Этот ник уже зарегистрирован!");
-                return;
-            }
-
-            users.push({ nick, pass });
-            localStorage.setItem('users', JSON.stringify(users));
-            alert("Успешная регистрация!");
-            document.getElementById('register-modal').style.display = 'none';
-            document.getElementById('reg-nick').value = '';
-            document.getElementById('reg-pass').value = '';
+            users.push({ nick, pass, role: DEFAULT_ROLE, avatar: `https://mc-heads.net/avatar/${nick}/100`, banned: false });
+            saveData();
+            alert("Успешно! Теперь войдите.");
+            closeModal('register-modal');
         }
 
+        function loginUser() {
+            const nick = document.getElementById('login-nick').value.trim();
+            const pass = document.getElementById('login-pass').value.trim();
+            const user = users.find(u => u.nick === nick && u.pass === pass);
+            
+            if (!user) return alert("Неверный ник или пароль!");
+            if (user.banned) return alert("Вы забанены!");
+
+            currentUser = user;
+            saveData();
+            updateHeader();
+            closeModal('login-modal');
+        }
+
+        function logout() {
+            currentUser = null;
+            saveData();
+            updateHeader();
+            closeModal('profile-modal');
+        }
+
+        function updateHeader() {
+            const btnLogin = document.getElementById('btn-login');
+            const widget = document.getElementById('profile-widget');
+            if (currentUser) {
+                btnLogin.style.display = 'none';
+                widget.style.display = 'flex';
+                document.getElementById('header-name').innerText = currentUser.nick;
+                document.getElementById('header-role').innerText = currentUser.role;
+                document.getElementById('header-avatar').src = currentUser.avatar;
+            } else {
+                btnLogin.style.display = 'block';
+                widget.style.display = 'none';
+            }
+        }
+
+        // --- ПРОФИЛЬ ---
+        function updateAvatar() {
+            if (!currentUser) return;
+            const newNick = document.getElementById('avatar-nick').value.trim();
+            if (!newNick) return alert("Введите ник!");
+            currentUser.avatar = `https://mc-heads.net/avatar/${newNick}/100`;
+            saveData();
+            updateHeader();
+            alert("Аватарка обновлена!");
+        }
+
+        // Обновление данных в профиле при открытии
+        function openProfile() {
+            if (!currentUser) return;
+            document.getElementById('profile-nick').innerText = currentUser.nick;
+            document.getElementById('profile-role').innerText = currentUser.role;
+            document.getElementById('profile-avatar').src = currentUser.avatar;
+            openModal('profile-modal');
+        }
+
+        // Привязка профиля
+        document.getElementById('profile-widget').onclick = openProfile;
+
         // --- БЕЛЫЙ СПИСОК ---
-        function addToWhitelist() {
+        function submitWhitelist() {
             const nick = document.getElementById('wl-nick').value.trim();
-            if (!nick) {
-                alert("Введите ник!");
-                return;
-            }
-            let wl = JSON.parse(localStorage.getItem('whitelist')) || [];
-            if (wl.includes(nick)) {
-                alert("Этот ник уже в белом списке!");
-                return;
-            }
-            wl.push(nick);
-            localStorage.setItem('whitelist', JSON.stringify(wl));
-            alert("Вы добавлены в белый список!");
-            document.getElementById('whitelist-modal').style.display = 'none';
-            document.getElementById('wl-nick').value = '';
+            if (!nick) return alert("Введите ник!");
+            if (whitelist.includes(nick)) return alert("Заявка уже есть!");
+            whitelist.push(nick);
+            saveData();
+            alert("Заявка отправлена!");
+            closeModal('whitelist-modal');
         }
 
         // --- АДМИН-ПАНЕЛЬ ---
         function checkAdmin() {
             const pass = document.getElementById('admin-pass').value;
             if (pass === '132333') {
-                document.getElementById('admin-content').style.display = 'block';
-                renderUserList();
+                document.getElementById('admin-login').style.display = 'none';
+                document.getElementById('admin-panel').style.display = 'block';
+                renderAdmin();
             } else {
                 alert("Неверный пароль!");
             }
         }
 
-        function renderUserList() {
-            const list = document.getElementById('user-list');
-            const users = JSON.parse(localStorage.getItem('users')) || [];
-            list.innerHTML = '';
-            if (users.length === 0) {
-                list.innerHTML = '<div>Пользователей нет.</div>';
-                return;
+        function switchAdminTab(tab) {
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.admin-content').forEach(c => c.classList.remove('active'));
+            
+            if (tab === 'users') {
+                document.querySelector('.admin-tab:nth-child(1)').classList.add('active');
+                document.getElementById('tab-users').classList.add('active');
+            } else {
+                document.querySelector('.admin-tab:nth-child(2)').classList.add('active');
+                document.getElementById('tab-whitelist').classList.add('active');
             }
+        }
+
+        function renderAdmin() {
+            const usersDiv = document.getElementById('tab-users');
+            const wlDiv = document.getElementById('tab-whitelist');
+            
+            usersDiv.innerHTML = '';
+            wlDiv.innerHTML = '';
+
+            // Пользователи
             users.forEach((u, i) => {
-                list.innerHTML += `<div>${i+1}. Ник: ${u.nick} | Пароль: ${u.pass}</div>`;
+                const roleOptions = ROLES.map(r => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${r}</option>`).join('');
+                usersDiv.innerHTML += `
+                    <div class="user-item">
+                        <div class="user-info">
+                            <strong>${u.nick}</strong>
+                            <span style="font-size: 12px; color: #888;">Пароль: ${u.pass} ${u.banned ? '(ЗАБАНЕН)' : ''}</span>
+                        </div>
+                        <div class="user-actions">
+                            <select onchange="changeRole('${u.nick}', this.value)">${roleOptions}</select>
+                            <button class="btn-action-sm bg-orange" onclick="toggleBan('${u.nick}')">${u.banned ? 'Разбанить' : 'Забанить'}</button>
+                            <button class="btn-action-sm bg-red" onclick="deleteUser('${u.nick}')">Удалить</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Заявки
+            if (whitelist.length === 0) wlDiv.innerHTML = '<p>Заявок нет.</p>';
+            whitelist.forEach((nick, i) => {
+                wlDiv.innerHTML += `
+                    <div class="user-item">
+                        <div class="user-info"><strong>${nick}</strong></div>
+                        <div class="user-actions">
+                            <button class="btn-action-sm bg-red" onclick="deleteWhitelist(${i})">Удалить заявку</button>
+                        </div>
+                    </div>
+                `;
             });
         }
+
+        function changeRole(nick, newRole) {
+            const user = users.find(u => u.nick === nick);
+            if (user) { user.role = newRole; saveData(); }
+        }
+
+        function toggleBan(nick) {
+            const user = users.find(u => u.nick === nick);
+            if (user) { user.banned = !user.banned; saveData(); renderAdmin(); }
+        }
+
+        function deleteUser(nick) {
+            if (!confirm(`Удалить ${nick}?`)) return;
+            users = users.filter(u => u.nick !== nick);
+            saveData();
+            renderAdmin();
+        }
+
+        function deleteWhitelist(index) {
+            whitelist.splice(index, 1);
+            saveData();
+            renderAdmin();
+        }
+
+        // --- ЗАПУСК ---
+        updateHeader();
     </script>
 </body>
 </html>
