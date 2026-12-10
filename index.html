@@ -9,7 +9,7 @@
         /* --- БАЗА --- */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
         body { 
-            background-color: #060913; /* Более глубокий зимний фон */
+            background-color: #060913; 
             color: #ffffff; 
             overflow-x: hidden; 
             position: relative; 
@@ -36,7 +36,6 @@
             background: #fff; box-shadow: 0 0 10px #fff;
             animation: flash 2s infinite alternate;
         }
-        /* Задержки для плавного переливания */
         .bulb:nth-child(odd) { animation-duration: 2.5s; }
         .bulb:nth-child(3n) { animation-duration: 3s; animation-delay: 0.5s; }
         .bulb:nth-child(5n) { animation-duration: 1.8s; animation-delay: 1s; }
@@ -192,7 +191,6 @@
     <!-- Гирлянда -->
     <div class="garland" id="garland">
         <div class="wire"></div>
-        <!-- Лампочки будут добавлены через JS -->
     </div>
 
     <div id="snow-container"></div>
@@ -251,7 +249,7 @@
             <p>Роль: <span id="profile-role"></span></p>
             <input type="text" id="avatar-nick" placeholder="Ник для аватарки" style="margin-top: 15px;">
             <button class="btn-action" onclick="updateAvatar()">Обновить аватарку</button>
-            <button class="btn-action" style="background: #333;" onclick="logout()">Выйти</button>
+            <button class="btn-action" style="background: #333; color: #ff5555; border: 1px solid #ff5555;" onclick="logout()">Выйти из аккаунта</button>
         </div>
     </div>
 
@@ -436,7 +434,16 @@
             chats = chatsData || [];
 
             renderSidebarUsers();
-            if (currentUser) {
+            
+            // --- АВТОМАТИЧЕСКИЙ ВХОД ПРИ ОБНОВЛЕНИИ СТРАНИЦЫ ---
+            const savedNick = localStorage.getItem('pickme_nick');
+            if (savedNick && !currentUser) {
+                const user = users.find(u => u.nick === savedNick);
+                if (user) {
+                    currentUser = user;
+                    updateHeader();
+                }
+            } else if (currentUser) {
                 const updatedUser = users.find(u => u.nick === currentUser.nick);
                 if (updatedUser) {
                     currentUser = updatedUser;
@@ -567,9 +574,10 @@
 
         window.logout = function() {
             currentUser = null;
-            localStorage.removeItem('pickme_nick');
+            localStorage.removeItem('pickme_nick'); // Очищаем память
             updateHeader();
             closeModal('profile-modal');
+            alert("Вы вышли из аккаунта.");
         }
 
         function updateHeader() {
