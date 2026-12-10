@@ -9,57 +9,26 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
         body { background-color: #060913; color: #ffffff; overflow-x: hidden; min-height: 100vh; padding: 40px 20px; display: flex; justify-content: center; }
         
-        /* --- ЗИМНИЙ ФОН --- */
-        .winter-bg {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none;
-            background: radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.15) 0%, transparent 60%),
-                        radial-gradient(circle at 10% 80%, rgba(138, 43, 226, 0.15) 0%, transparent 50%),
-                        radial-gradient(circle at 90% 80%, rgba(0, 150, 255, 0.15) 0%, transparent 50%);
-        }
-        .snow-bank {
-            position: fixed; bottom: 0; left: 0; width: 100%; height: 150px; z-index: -1; pointer-events: none;
-            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.05" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,224C672,245,768,267,864,250.7C960,235,1056,181,1152,165.3C1248,149,1344,171,1392,181.3L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
-            background-size: cover; background-position: bottom;
-        }
+        .winter-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; background: radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.15) 0%, transparent 60%), radial-gradient(circle at 10% 80%, rgba(138, 43, 226, 0.15) 0%, transparent 50%), radial-gradient(circle at 90% 80%, rgba(0, 150, 255, 0.15) 0%, transparent 50%); }
+        .snow-bank { position: fixed; bottom: 0; left: 0; width: 100%; height: 150px; z-index: -1; pointer-events: none; background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.05" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,224C672,245,768,267,864,250.7C960,235,1056,181,1152,165.3C1248,149,1344,171,1392,181.3L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>'); background-size: cover; background-position: bottom; }
 
-        /* --- ГИРЛЯНДА СПРАВА --- */
         .garland-right { position: fixed; top: 0; right: 0; width: 50px; height: 100vh; z-index: 100; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 20px; padding-top: 20px; }
         .bulb { width: 15px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px #fff; animation: flash 2s infinite alternate; }
-        .bulb:nth-child(odd) { animation-duration: 2.5s; }
-        .bulb:nth-child(3n) { animation-duration: 3s; animation-delay: 0.5s; }
-        .bulb:nth-child(5n) { animation-duration: 1.8s; animation-delay: 1s; }
-        @keyframes flash {
-            0% { background: #ff3366; box-shadow: 0 0 10px #ff3366, 0 0 20px #ff3366; }
-            25% { background: #00e5ff; box-shadow: 0 0 10px #00e5ff, 0 0 20px #00e5ff; }
-            50% { background: #bb00ff; box-shadow: 0 0 10px #bb00ff, 0 0 20px #bb00ff; }
-            75% { background: #55ff55; box-shadow: 0 0 10px #55ff55, 0 0 20px #55ff55; }
-            100% { background: #ffaa00; box-shadow: 0 0 10px #ffaa00, 0 0 20px #ffaa00; }
-        }
+        .bulb:nth-child(odd) { animation-duration: 2.5s; } .bulb:nth-child(3n) { animation-duration: 3s; animation-delay: 0.5s; } .bulb:nth-child(5n) { animation-duration: 1.8s; animation-delay: 1s; }
+        @keyframes flash { 0% { background: #ff3366; box-shadow: 0 0 10px #ff3366, 0 0 20px #ff3366; } 25% { background: #00e5ff; box-shadow: 0 0 10px #00e5ff, 0 0 20px #00e5ff; } 50% { background: #bb00ff; box-shadow: 0 0 10px #bb00ff, 0 0 20px #bb00ff; } 75% { background: #55ff55; box-shadow: 0 0 10px #55ff55, 0 0 20px #55ff55; } 100% { background: #ffaa00; box-shadow: 0 0 10px #ffaa00, 0 0 20px #ffaa00; } }
 
-        /* --- ЁЛКА СЛЕВА --- */
         .tree-container { position: fixed; left: 20px; bottom: 0; width: 150px; height: 300px; z-index: 100; cursor: pointer; transition: transform 0.3s; }
         .tree-container:hover { transform: scale(1.05); }
         .tree-part { position: absolute; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 60px solid transparent; border-right: 60px solid transparent; border-bottom: 80px solid #1b5e20; }
-        .tree-top { bottom: 180px; border-left-width: 40px; border-right-width: 40px; border-bottom-width: 60px; }
-        .tree-mid { bottom: 120px; border-left-width: 60px; border-right-width: 60px; border-bottom-width: 80px; }
-        .tree-bot { bottom: 60px; border-left-width: 80px; border-right-width: 80px; border-bottom-width: 90px; }
+        .tree-top { bottom: 180px; border-left-width: 40px; border-right-width: 40px; border-bottom-width: 60px; } .tree-mid { bottom: 120px; border-left-width: 60px; border-right-width: 60px; border-bottom-width: 80px; } .tree-bot { bottom: 60px; border-left-width: 80px; border-right-width: 80px; border-bottom-width: 90px; }
         .tree-trunk { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 20px; height: 60px; background: #5d4037; border-radius: 4px; }
-        
         .tree-ornament { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px #fff; animation: pulse 2s infinite alternate; }
-        .orn1 { bottom: 200px; left: 50%; }
-        .orn2 { bottom: 150px; left: 40%; background: #ff3366; box-shadow: 0 0 8px #ff3366; }
-        .orn3 { bottom: 140px; left: 60%; background: #ffaa00; box-shadow: 0 0 8px #ffaa00; }
-        .orn4 { bottom: 100px; left: 30%; background: #00e5ff; box-shadow: 0 0 8px #00e5ff; }
-        .orn5 { bottom: 90px; left: 70%; background: #bb00ff; box-shadow: 0 0 8px #bb00ff; }
-        .orn6 { bottom: 70px; left: 50%; background: #55ff55; box-shadow: 0 0 8px #55ff55; }
-        
+        .orn1 { bottom: 200px; left: 50%; } .orn2 { bottom: 150px; left: 40%; background: #ff3366; box-shadow: 0 0 8px #ff3366; } .orn3 { bottom: 140px; left: 60%; background: #ffaa00; box-shadow: 0 0 8px #ffaa00; } .orn4 { bottom: 100px; left: 30%; background: #00e5ff; box-shadow: 0 0 8px #00e5ff; } .orn5 { bottom: 90px; left: 70%; background: #bb00ff; box-shadow: 0 0 8px #bb00ff; } .orn6 { bottom: 70px; left: 50%; background: #55ff55; box-shadow: 0 0 8px #55ff55; }
         .tree-star { position: absolute; bottom: 250px; left: 50%; transform: translateX(-50%); font-size: 30px; color: #ffaa00; text-shadow: 0 0 15px #ffaa00; animation: starPulse 1.5s infinite alternate; }
         @keyframes starPulse { 0% { transform: translateX(-50%) scale(1); opacity: 0.8; } 100% { transform: translateX(-50%) scale(1.2); opacity: 1; } }
 
-        /* --- ЛЕЙАУТ --- */
         .forum-container { width: 100%; max-width: 1200px; display: flex; gap: 30px; padding: 0 50px; }
         .forum-main { flex-grow: 1; display: flex; flex-direction: column; gap: 20px; }
-        
         .forum-header { background: #1a0b2e; border: 1px solid #bb00ff; border-radius: 8px; padding: 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 0 15px rgba(187, 0, 255, 0.3); }
         .forum-header h1 { font-size: 24px; color: #fff; text-shadow: 0 0 10px #bb00ff; }
         .forum-header a { color: #00e5ff; text-decoration: none; font-weight: 700; transition: 0.3s; }
@@ -67,20 +36,16 @@
 
         .category { background: rgba(30, 30, 50, 0.5); border: 1px solid #333; border-radius: 8px; overflow: hidden; margin-bottom: 20px; }
         .category-header { background: #151525; padding: 15px 20px; font-weight: 900; font-size: 16px; color: #aaa; text-transform: uppercase; border-bottom: 1px solid #333; }
-        
         .forum-item { display: flex; align-items: center; padding: 20px; border-bottom: 1px solid #222; transition: 0.3s; cursor: pointer; }
         .forum-item:hover { background: rgba(187, 0, 255, 0.05); }
         .forum-item:last-child { border-bottom: none; }
-        
         .item-icon { width: 50px; height: 50px; background: #2a2a3e; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 20px; flex-shrink: 0; color: #bb00ff; font-size: 20px; transition: transform 0.3s; }
         .item-icon.rotated { transform: rotate(90deg); background: #bb00ff; color: #fff; }
         .item-info { flex-grow: 1; }
         .item-info h3 { font-size: 16px; color: #00e5ff; margin-bottom: 5px; }
         .item-info p { font-size: 12px; color: #888; }
-        
         .item-stats { text-align: right; font-size: 12px; color: #888; min-width: 150px; }
 
-        /* --- САЙДБАР --- */
         .sidebar { width: 300px; flex-shrink: 0; display: flex; flex-direction: column; gap: 20px; }
         .widget { background: #151525; border: 1px solid #333; border-radius: 8px; padding: 20px; }
         .widget h3 { font-size: 14px; color: #aaa; text-transform: uppercase; margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px; text-align: center; }
@@ -88,35 +53,28 @@
         .online-group { margin-bottom: 15px; }
         .online-group-title { font-size: 11px; color: #888; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 1px; }
         .online-list { font-size: 13px; color: #bbb; line-height: 1.8; word-break: break-all; }
-        .online-list span { cursor: default; }
+        .online-list span { cursor: default; display: block; margin-bottom: 5px; }
         .online-list span.me { color: #00e5ff; font-weight: bold; text-shadow: 0 0 5px #00e5ff; }
 
-        /* --- АНИМАЦИЯ СПИСКА ПОСТОВ --- */
         .post-list { padding: 0 20px; max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.4s ease-in-out, opacity 0.4s ease-in-out, padding 0.4s ease-in-out; }
         .post-list.active { max-height: 5000px; opacity: 1; padding: 0 20px 20px 20px; }
-
         .post-item { background: #0a0a0f; border: 1px solid #333; border-radius: 6px; padding: 15px; margin-top: 10px; position: relative; }
         .post-item.closed { opacity: 0.7; border-color: #d32f2f; }
         .post-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
         .post-title { color: #00e5ff; font-size: 16px; font-weight: bold; }
         .post-meta { font-size: 11px; color: #888; margin-bottom: 10px; }
         .post-content { font-size: 14px; line-height: 1.5; color: #ddd; margin-bottom: 15px; background: #14141f; padding: 10px; border-radius: 4px; }
-        
         .post-actions { display: flex; gap: 10px; margin-bottom: 15px; }
         .btn-sm { padding: 5px 10px; border-radius: 4px; border: none; cursor: pointer; font-size: 11px; font-weight: bold; color: white; }
-        .btn-close { background: #f57c00; }
-        .btn-delete { background: #d32f2f; }
-
+        .btn-close { background: #f57c00; } .btn-delete { background: #d32f2f; }
         .replies-section { border-top: 1px solid #333; padding-top: 15px; }
         .reply { background: #151525; padding: 10px; border-radius: 6px; margin-bottom: 10px; font-size: 13px; }
         .reply-meta { font-size: 10px; color: #888; margin-bottom: 5px; }
         .reply-content { color: #ddd; }
-        
         .reply-form { display: flex; gap: 10px; margin-top: 10px; }
         .reply-form input { flex-grow: 1; padding: 8px; border-radius: 4px; border: 1px solid #444; background: #0a0a0f; color: #fff; font-size: 13px; }
         .reply-form button { padding: 8px 15px; background: #bb00ff; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
 
-        /* Модалки */
         .modal { display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); align-items: center; justify-content: center; }
         .modal.show { display: flex; }
         .modal-content { background: #1a0b2e; padding: 30px; border: 2px solid #bb00ff; border-radius: 10px; text-align: center; max-width: 600px; width: 90%; position: relative; box-shadow: 0 0 30px rgba(187, 0, 255, 0.5); }
@@ -124,7 +82,6 @@
         .modal-content input, .modal-content textarea { width: 100%; padding: 12px; margin: 10px 0; border-radius: 4px; border: 1px solid #444; background: #0a0a0f; color: #fff; font-family: inherit; }
         .btn-action { padding: 12px; background: linear-gradient(90deg, #8a2be2, #00e5ff); border: none; color: white; font-weight: 700; cursor: pointer; border-radius: 4px; width: 100%; margin-top: 10px; }
         .btn-close-modal { position: absolute; top: 10px; right: 15px; background: transparent; border: none; color: #bbb; font-size: 24px; cursor: pointer; }
-        
         .btn-create-post { display: inline-block; padding: 10px 20px; background: #bb00ff; color: white; border-radius: 4px; border: none; cursor: pointer; font-weight: bold; margin-top: 10px; transition: 0.3s; }
         .btn-create-post:hover { box-shadow: 0 0 10px #bb00ff; }
 
@@ -134,23 +91,7 @@
 <body>
     <div class="winter-bg"></div>
     <div class="snow-bank"></div>
-
-    <!-- Ёлка слева -->
-    <div class="tree-container" onclick="openNewYearModal()">
-        <div class="tree-star">★</div>
-        <div class="tree-part tree-top"></div>
-        <div class="tree-part tree-mid"></div>
-        <div class="tree-part tree-bot"></div>
-        <div class="tree-trunk"></div>
-        <div class="tree-ornament orn1"></div>
-        <div class="tree-ornament orn2"></div>
-        <div class="tree-ornament orn3"></div>
-        <div class="tree-ornament orn4"></div>
-        <div class="tree-ornament orn5"></div>
-        <div class="tree-ornament orn6"></div>
-    </div>
-
-    <!-- Гирлянда справа -->
+    <div class="tree-container" onclick="openNewYearModal()"><div class="tree-star">★</div><div class="tree-part tree-top"></div><div class="tree-part tree-mid"></div><div class="tree-part tree-bot"></div><div class="tree-trunk"></div><div class="tree-ornament orn1"></div><div class="tree-ornament orn2"></div><div class="tree-ornament orn3"></div><div class="tree-ornament orn4"></div><div class="tree-ornament orn5"></div><div class="tree-ornament orn6"></div></div>
     <div class="garland-right" id="garland"></div>
 
     <div class="forum-container">
@@ -159,42 +100,16 @@
                 <h1>Форум PickmeHub</h1>
                 <a href="index.html">← Вернуться на главную</a>
             </div>
-
             <div class="category">
                 <div class="category-header">Главный раздел</div>
-                
-                <div class="forum-item" onclick="togglePosts('player_reports', this)">
-                    <div class="item-icon">📝</div>
-                    <div class="item-info"><h3>Жалобы на игроков</h3><p>Нарушения правил</p></div>
-                    <div class="item-stats">Тем: <span id="count-player_reports">0</span></div>
-                </div>
-                <div id="posts-player_reports" class="post-list">
-                    <div id="list-player_reports"></div>
-                    <button class="btn-create-post" onclick="openCreateModal('player_report')">Создать жалобу</button>
-                </div>
-
-                <div class="forum-item" onclick="togglePosts('admin_reports', this)">
-                    <div class="item-icon">🛡️</div>
-                    <div class="item-info"><h3>Жалобы на администрацию</h3><p>Злоупотребление правами</p></div>
-                    <div class="item-stats">Тем: <span id="count-admin_reports">0</span></div>
-                </div>
-                <div id="posts-admin_reports" class="post-list">
-                    <div id="list-admin_reports"></div>
-                    <button class="btn-create-post" onclick="openCreateModal('admin_report')">Создать жалобу</button>
-                </div>
-
-                <div class="forum-item" onclick="togglePosts('tutorials', this)">
-                    <div class="item-icon">📖</div>
-                    <div class="item-info"><h3>Туториалы и гайды</h3><p>Только для Админов</p></div>
-                    <div class="item-stats">Тем: <span id="count-tutorials">0</span></div>
-                </div>
-                <div id="posts-tutorials" class="post-list">
-                    <div id="list-tutorials"></div>
-                    <button class="btn-create-post" onclick="openCreateModal('tutorial')" id="btn-tutorial" style="display: none;">Создать туториал</button>
-                </div>
+                <div class="forum-item" onclick="togglePosts('player_reports', this)"><div class="item-icon">📝</div><div class="item-info"><h3>Жалобы на игроков</h3><p>Нарушения правил</p></div><div class="item-stats">Тем: <span id="count-player_reports">0</span></div></div>
+                <div id="posts-player_reports" class="post-list"><div id="list-player_reports"></div><button class="btn-create-post" onclick="openCreateModal('player_report')">Создать жалобу</button></div>
+                <div class="forum-item" onclick="togglePosts('admin_reports', this)"><div class="item-icon">🛡️</div><div class="item-info"><h3>Жалобы на администрацию</h3><p>Злоупотребление правами</p></div><div class="item-stats">Тем: <span id="count-admin_reports">0</span></div></div>
+                <div id="posts-admin_reports" class="post-list"><div id="list-admin_reports"></div><button class="btn-create-post" onclick="openCreateModal('admin_report')">Создать жалобу</button></div>
+                <div class="forum-item" onclick="togglePosts('tutorials', this)"><div class="item-icon">📖</div><div class="item-info"><h3>Туториалы и гайды</h3><p>Только для Админов</p></div><div class="item-stats">Тем: <span id="count-tutorials">0</span></div></div>
+                <div id="posts-tutorials" class="post-list"><div id="list-tutorials"></div><button class="btn-create-post" onclick="openCreateModal('tutorial')" id="btn-tutorial" style="display: none;">Создать туториал</button></div>
             </div>
         </div>
-
         <div class="sidebar">
             <div class="widget">
                 <h3>Участники</h3>
@@ -212,57 +127,34 @@
         </div>
     </div>
 
-    <!-- Модалка создания -->
-    <div id="create-modal" class="modal">
-        <div class="modal-content">
-            <button class="btn-close-modal" onclick="closeModal()">×</button>
-            <h2 id="modal-title">Создание записи</h2>
-            <input type="text" id="post-author" placeholder="Ваш ник" readonly>
-            <input type="text" id="post-target" placeholder="Ник нарушителя (если есть)" style="display: none;">
-            <input type="text" id="post-title" placeholder="Заголовок" style="display: none;">
-            <textarea id="post-content" rows="4" placeholder="Текст..."></textarea>
-            <button class="btn-action" onclick="submitPost()">Опубликовать</button>
-        </div>
-    </div>
-
-    <!-- Модалка Нового Года -->
-    <div id="new-year-modal" class="modal">
-        <div class="modal-content">
-            <button class="btn-close-modal" onclick="closeNewYearModal()">×</button>
-            <h2 style="color: #ffaa00; text-shadow: 0 0 10px #ffaa00;">🎄 Новый год еще не наступил!</h2>
-            <p style="font-size: 18px; margin-bottom: 20px; color: #ddd;">До Нового года осталось:</p>
-            <div id="countdown" style="display: flex; justify-content: center; gap: 15px; font-size: 24px; font-weight: 900; color: #00e5ff;">
-                <!-- Таймер будет тут -->
-            </div>
-        </div>
-    </div>
+    <div id="create-modal" class="modal"><div class="modal-content"><button class="btn-close-modal" onclick="closeModal()">×</button><h2 id="modal-title">Создание записи</h2><input type="text" id="post-author" placeholder="Ваш ник" readonly><input type="text" id="post-target" placeholder="Ник нарушителя (если есть)" style="display: none;"><input type="text" id="post-title" placeholder="Заголовок" style="display: none;"><textarea id="post-content" rows="4" placeholder="Текст..."></textarea><button class="btn-action" onclick="submitPost()">Опубликовать</button></div></div>
+    <div id="new-year-modal" class="modal"><div class="modal-content"><button class="btn-close-modal" onclick="closeNewYearModal()">×</button><h2 style="color: #ffaa00; text-shadow: 0 0 10px #ffaa00;">🎄 Новый год еще не наступил!</h2><p style="font-size: 18px; margin-bottom: 20px; color: #ddd;">До Нового года осталось:</p><div id="countdown" style="display: flex; justify-content: center; gap: 15px; font-size: 24px; font-weight: 900; color: #00e5ff;"></div></div></div>
 
     <script type="module">
         import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
         const SUPABASE_URL = 'https://edculvdkzhjnxqklsuoo.supabase.co';
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVkY3VsdmRremhqbnhxa2xzdW9vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MjA0OTksImV4cCI6MjExMjM5NjQ5OX0.fDwgixHdE7VW2ZBQVLZm6TnPyBeGKJTNxlk7lIPVwB0';
         const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         let users = [], posts = [], currentUser = null, currentPostType = '';
         const ADMIN_ROLES = ["Владелец", "Разработчик", "Админ", "Хелпер"];
-
         const savedNick = localStorage.getItem('pickme_nick');
         
         async function init() {
+            // ОБНОВЛЯЕМ ВРЕМЯ ПОСЛЕДНЕГО ВИЗИТА ДЛЯ ТЕКУЩЕГО ПОЛЬЗОВАТЕЛЯ
+            if (savedNick) {
+                await supabase.from('users').update({ last_seen: new Date().toISOString() }).eq('nick', savedNick);
+            }
+
             await loadData();
             if (savedNick) {
                 currentUser = users.find(u => u.nick === savedNick);
                 if (currentUser) {
                     document.getElementById('post-author').value = currentUser.nick;
-                    if (ADMIN_ROLES.includes(currentUser.role)) {
-                        document.getElementById('btn-tutorial').style.display = 'inline-block';
-                    }
+                    if (ADMIN_ROLES.includes(currentUser.role)) document.getElementById('btn-tutorial').style.display = 'inline-block';
                 }
             }
-            renderForum();
-            renderOnline(); // Отрисовка онлайна
-            startCountdown();
+            renderForum(); renderOnline(); startCountdown();
         }
 
         async function loadData() {
@@ -272,124 +164,68 @@
             posts = forumData || [];
         }
 
-        // --- ИСПРАВЛЕННЫЙ РЕНДЕР ОНЛАЙНА ---
         function renderOnline() {
             const onlineListActive = document.getElementById('online-list-active');
             const onlineListOffline = document.getElementById('online-list-offline');
             if(!onlineListActive || !onlineListOffline) return;
 
-            // Разделяем пользователей: если это currentUser, то он в сети. Остальные - в оффлайне (для этого примера).
-            // Если у вас есть поле "last_seen" в БД, можно сравнивать время. 
-            // Сейчас мы просто ставим currentUser в онлайн, а всех остальных в оффлайн.
-            
-            const activeUsers = users.filter(u => u.nick === currentUser?.nick);
-            const offlineUsers = users.filter(u => u.nick !== currentUser?.nick);
+            const now = new Date().getTime();
+            const activeUsers = [];
+            const offlineUsers = [];
 
-            // Отрисовка активных
-            if (activeUsers.length === 0) {
-                onlineListActive.innerHTML = '<span style="color: #666;">Никого нет</span>';
-            } else {
-                onlineListActive.innerHTML = activeUsers.map(u => 
-                    `<span class="me" style="display: block; margin-bottom: 5px;">🟢 ${u.nick} (Вы)</span>`
-                ).join('');
-            }
+            users.forEach(u => {
+                // Если last_seen был менее 2 минут назад, считаем его в сети
+                const lastSeen = u.last_seen ? new Date(u.last_seen).getTime() : 0;
+                if (now - lastSeen < 120000) { // 2 минуты = 120 000 мс
+                    activeUsers.push(u);
+                } else {
+                    offlineUsers.push(u);
+                }
+            });
 
-            // Отрисовка остальных
-            if (offlineUsers.length === 0) {
-                onlineListOffline.innerHTML = '<span style="color: #666;">Никого нет</span>';
-            } else {
-                // Сортируем по алфавиту для красоты
-                offlineUsers.sort((a, b) => a.nick.localeCompare(b.nick));
-                onlineListOffline.innerHTML = offlineUsers.map(u => 
-                    `<span style="display: block; margin-bottom: 5px;">${u.nick}</span>`
-                ).join('');
-            }
+            // Сортировка: мы сами всегда первые в списке активных
+            activeUsers.sort((a, b) => a.nick === currentUser?.nick ? -1 : 1);
+            offlineUsers.sort((a, b) => a.nick.localeCompare(b.nick));
+
+            if (activeUsers.length === 0) onlineListActive.innerHTML = '<span style="color: #666;">Никого нет</span>';
+            else onlineListActive.innerHTML = activeUsers.map(u => `<span class="${u.nick === currentUser?.nick ? 'me' : ''}">🟢 ${u.nick} ${u.nick === currentUser?.nick ? '(Вы)' : ''}</span>`).join('');
+
+            if (offlineUsers.length === 0) onlineListOffline.innerHTML = '<span style="color: #666;">Никого нет</span>';
+            else onlineListOffline.innerHTML = offlineUsers.map(u => `<span style="color: #888;">${u.nick}</span>`).join('');
         }
 
-        function isAdmin() {
-            return currentUser && ADMIN_ROLES.includes(currentUser.role);
-        }
+        function isAdmin() { return currentUser && ADMIN_ROLES.includes(currentUser.role); }
 
         window.togglePosts = function(type, element) {
-            const el = document.getElementById(`posts-${type}`);
-            const icon = element.querySelector('.item-icon');
-            
-            if (el.classList.contains('active')) {
-                el.classList.remove('active');
-                icon.classList.remove('rotated');
-            } else {
-                document.querySelectorAll('.post-list').forEach(l => l.classList.remove('active'));
-                document.querySelectorAll('.item-icon').forEach(i => i.classList.remove('rotated'));
-                el.classList.add('active');
-                icon.classList.add('rotated');
-            }
+            const el = document.getElementById(`posts-${type}`); const icon = element.querySelector('.item-icon');
+            if (el.classList.contains('active')) { el.classList.remove('active'); icon.classList.remove('rotated'); }
+            else { document.querySelectorAll('.post-list').forEach(l => l.classList.remove('active')); document.querySelectorAll('.item-icon').forEach(i => i.classList.remove('rotated')); el.classList.add('active'); icon.classList.add('rotated'); }
         }
 
         function renderForum() {
             const categories = ['player_reports', 'admin_reports', 'tutorials'];
-            
             categories.forEach(cat => {
-                const listEl = document.getElementById(`list-${cat}`);
-                const countEl = document.getElementById(`count-${cat}`);
+                const listEl = document.getElementById(`list-${cat}`); const countEl = document.getElementById(`count-${cat}`);
                 if (!listEl) return;
-
-                const catPosts = posts.filter(p => {
-                    if (cat === 'player_reports') return p.type === 'player_report';
-                    if (cat === 'admin_reports') return p.type === 'admin_report';
-                    if (cat === 'tutorials') return p.type === 'tutorial';
-                });
-
-                countEl.innerText = catPosts.length;
-                listEl.innerHTML = '';
-
-                if (catPosts.length === 0) {
-                    listEl.innerHTML = '<p style="color: #888; font-size: 13px; padding: 10px;">Пока нет записей.</p>';
-                } else {
+                const catPosts = posts.filter(p => cat === 'player_reports' ? p.type === 'player_report' : cat === 'admin_reports' ? p.type === 'admin_report' : p.type === 'tutorial');
+                countEl.innerText = catPosts.length; listEl.innerHTML = '';
+                if (catPosts.length === 0) listEl.innerHTML = '<p style="color: #888; font-size: 13px; padding: 10px;">Пока нет записей.</p>';
+                else {
                     catPosts.forEach(post => {
-                        const date = new Date(post.created_at).toLocaleString('ru-RU');
-                        const isClosed = post.status === 'closed';
-                        
-                        let html = `<div class="post-item ${isClosed ? 'closed' : ''}">
-                            <div class="post-header">
-                                <span class="post-title">${post.title || 'Жалоба'}</span>
-                                ${isClosed ? '<span style="color: #d32f2f; font-weight: bold;">[ЗАКРЫТО]</span>' : ''}
-                            </div>
-                            <div class="post-meta">Автор: <b>${post.author_nick}</b> | ${date}</div>`;
-                        
+                        const date = new Date(post.created_at).toLocaleString('ru-RU'); const isClosed = post.status === 'closed';
+                        let html = `<div class="post-item ${isClosed ? 'closed' : ''}"><div class="post-header"><span class="post-title">${post.title || 'Жалоба'}</span>${isClosed ? '<span style="color: #d32f2f; font-weight: bold;">[ЗАКРЫТО]</span>' : ''}</div><div class="post-meta">Автор: <b>${post.author_nick}</b> | ${date}</div>`;
                         if (post.target_nick) html += `<div style="font-size: 12px; color: #ff5599; margin-bottom: 5px;">Нарушитель: ${post.target_nick}</div>`;
-                        
                         html += `<div class="post-content">${post.content}</div>`;
-                        
-                        if (isAdmin()) {
-                            html += `<div class="post-actions">
-                                <button class="btn-sm btn-close" onclick="toggleStatus(${post.id}, '${post.status}')">${isClosed ? 'Открыть' : 'Закрыть'}</button>
-                                <button class="btn-sm btn-delete" onclick="deletePost(${post.id})">Удалить</button>
-                            </div>`;
-                        }
-
+                        if (isAdmin()) html += `<div class="post-actions"><button class="btn-sm btn-close" onclick="toggleStatus(${post.id}, '${post.status}')">${isClosed ? 'Открыть' : 'Закрыть'}</button><button class="btn-sm btn-delete" onclick="deletePost(${post.id})">Удалить</button></div>`;
                         const replies = post.replies || [];
                         if (replies.length > 0 || (!isClosed && (post.type !== 'tutorial'))) {
                             html += `<div class="replies-section">`;
-                            replies.forEach(r => {
-                                html += `<div class="reply">
-                                    <div class="reply-meta">${r.author} (${new Date(r.time).toLocaleString('ru-RU')})</div>
-                                    <div class="reply-content">${r.text}</div>
-                                </div>`;
-                            });
-                            
-                            if (isAdmin() && !isClosed) {
-                                html += `<div class="reply-form">
-                                    <input type="text" id="reply-input-${post.id}" placeholder="Ваш ответ...">
-                                    <button onclick="submitReply(${post.id})">Ответить</button>
-                                </div>`;
-                            } else if (!isAdmin() && !isClosed) {
-                                html += `<div style="font-size: 11px; color: #888; margin-top: 5px;">Отвечать могут только администраторы.</div>`;
-                            }
+                            replies.forEach(r => { html += `<div class="reply"><div class="reply-meta">${r.author} (${new Date(r.time).toLocaleString('ru-RU')})</div><div class="reply-content">${r.text}</div></div>`; });
+                            if (isAdmin() && !isClosed) html += `<div class="reply-form"><input type="text" id="reply-input-${post.id}" placeholder="Ваш ответ..."><button onclick="submitReply(${post.id})">Ответить</button></div>`;
+                            else if (!isAdmin() && !isClosed) html += `<div style="font-size: 11px; color: #888; margin-top: 5px;">Отвечать могут только администраторы.</div>`;
                             html += `</div>`;
                         }
-
-                        html += `</div>`;
-                        listEl.innerHTML += html;
+                        html += `</div>`; listEl.innerHTML += html;
                     });
                 }
             });
@@ -398,134 +234,61 @@
         window.openCreateModal = function(type) {
             if (!currentUser) return alert("Вы должны быть авторизованы! Вернитесь на главную и войдите.");
             if (type === 'tutorial' && !isAdmin()) return alert("Создавать туториалы могут только Админы и Хелперы!");
-
-            currentPostType = type;
-            document.getElementById('post-author').value = currentUser.nick;
-            
-            const targetInput = document.getElementById('post-target');
-            const titleInput = document.getElementById('post-title');
-            
-            if (type === 'tutorial') {
-                targetInput.style.display = 'none';
-                titleInput.style.display = 'block';
-            } else {
-                targetInput.style.display = 'block';
-                titleInput.style.display = 'none';
-            }
-            
+            currentPostType = type; document.getElementById('post-author').value = currentUser.nick;
+            const targetInput = document.getElementById('post-target'); const titleInput = document.getElementById('post-title');
+            if (type === 'tutorial') { targetInput.style.display = 'none'; titleInput.style.display = 'block'; }
+            else { targetInput.style.display = 'block'; titleInput.style.display = 'none'; }
             document.getElementById('create-modal').classList.add('show');
         }
 
         window.closeModal = function() { document.getElementById('create-modal').classList.remove('show'); }
 
         window.submitPost = async function() {
-            const target = document.getElementById('post-target').value.trim();
-            const title = document.getElementById('post-title').value.trim();
-            const content = document.getElementById('post-content').value.trim();
+            const target = document.getElementById('post-target').value.trim(); const title = document.getElementById('post-title').value.trim(); const content = document.getElementById('post-content').value.trim();
             if (!content) return alert("Напишите текст!");
-
-            await supabase.from('forum_posts').insert([{ 
-                type: currentPostType, 
-                author_nick: currentUser.nick, 
-                target_nick: currentPostType === 'tutorial' ? null : target, 
-                title: currentPostType === 'tutorial' ? title : `Жалоба на ${target}`,
-                content,
-                replies: [],
-                status: 'open'
-            }]);
-
-            alert("Успешно!"); closeModal(); 
-            document.getElementById('post-target').value = ''; document.getElementById('post-title').value = ''; document.getElementById('post-content').value = '';
+            await supabase.from('forum_posts').insert([{ type: currentPostType, author_nick: currentUser.nick, target_nick: currentPostType === 'tutorial' ? null : target, title: currentPostType === 'tutorial' ? title : `Жалоба на ${target}`, content, replies: [], status: 'open' }]);
+            alert("Успешно!"); closeModal(); document.getElementById('post-target').value = ''; document.getElementById('post-title').value = ''; document.getElementById('post-content').value = '';
             await loadData(); renderForum();
         }
 
         window.submitReply = async function(postId) {
-            const input = document.getElementById(`reply-input-${postId}`);
-            const text = input.value.trim();
+            const input = document.getElementById(`reply-input-${postId}`); const text = input.value.trim();
             if (!text) return alert("Введите текст ответа!");
-
-            const post = posts.find(p => p.id === postId);
-            if (!post) return alert("Ошибка: Пост не найден. Обновите страницу.");
-
-            const newReplies = post.replies || [];
-            newReplies.push({ author: currentUser.nick, text, time: new Date().toISOString() });
-
+            const post = posts.find(p => p.id === postId); if (!post) return alert("Ошибка: Пост не найден. Обновите страницу.");
+            const newReplies = post.replies || []; newReplies.push({ author: currentUser.nick, text, time: new Date().toISOString() });
             const { error } = await supabase.from('forum_posts').update({ replies: newReplies }).eq('id', postId);
-            
-            if (error) {
-                console.error(error);
-                return alert("Ошибка при отправке ответа: " + error.message);
-            }
-
+            if (error) { console.error(error); return alert("Ошибка при отправке ответа: " + error.message); }
             const time = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-            const notifText = `Администратор ${currentUser.nick} ответил на вашу жалобу: "${text.substring(0, 30)}..."`;
-            await supabase.from('notifications').insert([{ nick: post.author_nick, text: notifText, time }]);
-
-            if (post.target_nick && post.target_nick !== post.author_nick) {
-                await supabase.from('notifications').insert([{ nick: post.target_nick, text: `В жалобе на вас был дан ответ администратором ${currentUser.nick}`, time }]);
-            }
-
-            input.value = ''; 
-            await loadData(); 
-            renderForum();
+            await supabase.from('notifications').insert([{ nick: post.author_nick, text: `Администратор ${currentUser.nick} ответил на вашу жалобу: "${text.substring(0, 30)}..."`, time }]);
+            if (post.target_nick && post.target_nick !== post.author_nick) await supabase.from('notifications').insert([{ nick: post.target_nick, text: `В жалобе на вас был дан ответ администратором ${currentUser.nick}`, time }]);
+            input.value = ''; await loadData(); renderForum();
         }
 
-        window.toggleStatus = async function(postId, currentStatus) {
-            const newStatus = currentStatus === 'closed' ? 'open' : 'closed';
-            await supabase.from('forum_posts').update({ status: newStatus }).eq('id', postId);
-            await loadData(); renderForum();
-        }
+        window.toggleStatus = async function(postId, currentStatus) { const newStatus = currentStatus === 'closed' ? 'open' : 'closed'; await supabase.from('forum_posts').update({ status: newStatus }).eq('id', postId); await loadData(); renderForum(); }
+        window.deletePost = async function(postId) { if (!confirm("Удалить эту тему?")) return; await supabase.from('forum_posts').delete().eq('id', postId); await loadData(); renderForum(); }
 
-        window.deletePost = async function(postId) {
-            if (!confirm("Удалить эту тему?")) return;
-            await supabase.from('forum_posts').delete().eq('id', postId);
-            await loadData(); renderForum();
-        }
-
-        // --- НОВЫЙ ГОД (Таймер) ---
         window.openNewYearModal = function() { document.getElementById('new-year-modal').classList.add('show'); }
         window.closeNewYearModal = function() { document.getElementById('new-year-modal').classList.remove('show'); }
 
         function startCountdown() {
             function updateTimer() {
-                const now = new Date();
-                let nextYear = now.getFullYear();
-                let newYearDate = new Date(`January 1, ${nextYear} 00:00:00`);
-
-                if (now > newYearDate) {
-                    nextYear++;
-                    newYearDate = new Date(`January 1, ${nextYear} 00:00:00`);
-                }
-
-                const diff = newYearDate - now;
-                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-                document.getElementById('countdown').innerHTML = `
-                    <div>${days}<br><span style="font-size: 12px; color: #888;">Дней</span></div>
-                    <div>${hours}<br><span style="font-size: 12px; color: #888;">Часов</span></div>
-                    <div>${minutes}<br><span style="font-size: 12px; color: #888;">Минут</span></div>
-                    <div>${seconds}<br><span style="font-size: 12px; color: #888;">Секунд</span></div>
-                `;
+                const now = new Date(); let nextYear = now.getFullYear(); let newYearDate = new Date(`January 1, ${nextYear} 00:00:00`);
+                if (now > newYearDate) { nextYear++; newYearDate = new Date(`January 1, ${nextYear} 00:00:00`); }
+                const diff = newYearDate - now; const days = Math.floor(diff / (1000 * 60 * 60 * 24)); const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)); const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)); const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                document.getElementById('countdown').innerHTML = `<div>${days}<br><span style="font-size: 12px; color: #888;">Дней</span></div><div>${hours}<br><span style="font-size: 12px; color: #888;">Часов</span></div><div>${minutes}<br><span style="font-size: 12px; color: #888;">Минут</span></div><div>${seconds}<br><span style="font-size: 12px; color: #888;">Секунд</span></div>`;
             }
-            updateTimer();
-            setInterval(updateTimer, 1000);
+            updateTimer(); setInterval(updateTimer, 1000);
         }
 
         init();
         setInterval(async () => {
+            // Обновляем наш last_seen каждые 30 секунд, пока мы на странице
+            if (savedNick) await supabase.from('users').update({ last_seen: new Date().toISOString() }).eq('nick', savedNick);
             await loadData(); renderForum(); renderOnline();
-        }, 3000);
+        }, 30000); // Изменил интервал на 30 секунд, чтобы не спамить базу
 
-        // Генерация гирлянды справа
         const garland = document.getElementById('garland');
-        for (let i = 0; i < 20; i++) {
-            const bulb = document.createElement('div');
-            bulb.className = 'bulb';
-            garland.appendChild(bulb);
-        }
+        for (let i = 0; i < 20; i++) { const bulb = document.createElement('div'); bulb.className = 'bulb'; garland.appendChild(bulb); }
     </script>
 </body>
 </html>
