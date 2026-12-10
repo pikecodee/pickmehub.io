@@ -80,6 +80,17 @@
         
         .item-stats { text-align: right; font-size: 12px; color: #888; min-width: 150px; }
 
+        /* --- САЙДБАР --- */
+        .sidebar { width: 300px; flex-shrink: 0; display: flex; flex-direction: column; gap: 20px; }
+        .widget { background: #151525; border: 1px solid #333; border-radius: 8px; padding: 20px; }
+        .widget h3 { font-size: 14px; color: #aaa; text-transform: uppercase; margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px; text-align: center; }
+        
+        .online-group { margin-bottom: 15px; }
+        .online-group-title { font-size: 11px; color: #888; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 1px; }
+        .online-list { font-size: 13px; color: #bbb; line-height: 1.8; word-break: break-all; }
+        .online-list span { cursor: default; }
+        .online-list span.me { color: #00e5ff; font-weight: bold; text-shadow: 0 0 5px #00e5ff; }
+
         /* --- АНИМАЦИЯ СПИСКА ПОСТОВ --- */
         .post-list { padding: 0 20px; max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.4s ease-in-out, opacity 0.4s ease-in-out, padding 0.4s ease-in-out; }
         .post-list.active { max-height: 5000px; opacity: 1; padding: 0 20px 20px 20px; }
@@ -186,8 +197,17 @@
 
         <div class="sidebar">
             <div class="widget">
-                <h3>Участники онлайн</h3>
-                <div class="online-list" id="online-list">Загрузка...</div>
+                <h3>Участники</h3>
+                <div id="online-container">
+                    <div class="online-group">
+                        <div class="online-group-title">🟢 В сети</div>
+                        <div class="online-list" id="online-list-active">Загрузка...</div>
+                    </div>
+                    <div class="online-group" style="margin-top: 15px;">
+                        <div class="online-group-title">⚪ Не в сети</div>
+                        <div class="online-list" id="online-list-offline">Загрузка...</div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -241,8 +261,8 @@
                 }
             }
             renderForum();
-            renderOnline();
-            startCountdown(); // Запуск таймера
+            renderOnline(); // Отрисовка онлайна
+            startCountdown();
         }
 
         async function loadData() {
@@ -252,10 +272,37 @@
             posts = forumData || [];
         }
 
+        // --- ИСПРАВЛЕННЫЙ РЕНДЕР ОНЛАЙНА ---
         function renderOnline() {
-            const onlineList = document.getElementById('online-list');
-            if(onlineList) {
-                onlineList.innerHTML = users.map(u => `<span style="color: ${u.nick === currentUser?.nick ? '#00e5ff' : '#bbb'}">${u.nick}</span>`).join(', ');
+            const onlineListActive = document.getElementById('online-list-active');
+            const onlineListOffline = document.getElementById('online-list-offline');
+            if(!onlineListActive || !onlineListOffline) return;
+
+            // Разделяем пользователей: если это currentUser, то он в сети. Остальные - в оффлайне (для этого примера).
+            // Если у вас есть поле "last_seen" в БД, можно сравнивать время. 
+            // Сейчас мы просто ставим currentUser в онлайн, а всех остальных в оффлайн.
+            
+            const activeUsers = users.filter(u => u.nick === currentUser?.nick);
+            const offlineUsers = users.filter(u => u.nick !== currentUser?.nick);
+
+            // Отрисовка активных
+            if (activeUsers.length === 0) {
+                onlineListActive.innerHTML = '<span style="color: #666;">Никого нет</span>';
+            } else {
+                onlineListActive.innerHTML = activeUsers.map(u => 
+                    `<span class="me" style="display: block; margin-bottom: 5px;">🟢 ${u.nick} (Вы)</span>`
+                ).join('');
+            }
+
+            // Отрисовка остальных
+            if (offlineUsers.length === 0) {
+                onlineListOffline.innerHTML = '<span style="color: #666;">Никого нет</span>';
+            } else {
+                // Сортируем по алфавиту для красоты
+                offlineUsers.sort((a, b) => a.nick.localeCompare(b.nick));
+                onlineListOffline.innerHTML = offlineUsers.map(u => 
+                    `<span style="display: block; margin-bottom: 5px;">${u.nick}</span>`
+                ).join('');
             }
         }
 
