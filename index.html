@@ -102,7 +102,7 @@
         .modal { display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
         .modal.show { display: flex; opacity: 1; visibility: visible; }
         
-        .modal-content { background: #1a0b2e; padding: 30px; border: 2px solid #bb00ff; border-radius: 10px; text-align: center; max-width: 600px; width: 90%; box-shadow: 0 0 30px rgba(187, 0, 255, 0.5); position: relative; transform: scale(0.8); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .modal-content { background: #1a0b2e; padding: 30px; border: 2px solid #bb00ff; border-radius: 10px; text-align: center; max-width: 800px; width: 90%; box-shadow: 0 0 30px rgba(187, 0, 255, 0.5); position: relative; transform: scale(0.8); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); max-height: 90vh; overflow-y: auto; }
         .modal.show .modal-content { transform: scale(1); }
         
         .modal-content h2 { color: #bb00ff; font-size: 26px; margin-bottom: 20px; text-shadow: 0 0 10px #bb00ff; }
@@ -164,6 +164,22 @@
             .main-wrapper { flex-direction: column; }
             .sidebar-users { width: 100%; max-height: 300px; }
         }
+
+        /* --- ФОРУМ --- */
+        .forum-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; justify-content: center; }
+        .forum-tab { padding: 8px 16px; background: #2a2a3e; border: 1px solid #444; color: #aaa; border-radius: 4px; cursor: pointer; transition: 0.3s; font-weight: 700; }
+        .forum-tab.active { background: #bb00ff; color: #fff; border-color: #bb00ff; box-shadow: 0 0 10px rgba(187, 0, 255, 0.5); }
+        .forum-content { display: none; text-align: left; }
+        .forum-content.active { display: block; }
+        .forum-post { background: #0a0a0f; border: 1px solid #333; border-radius: 6px; padding: 15px; margin-bottom: 10px; }
+        .forum-post h4 { color: #00e5ff; margin-bottom: 5px; }
+        .forum-post .meta { font-size: 11px; color: #888; margin-bottom: 10px; }
+        .forum-post .content { font-size: 14px; line-height: 1.5; }
+
+        /* --- МТА --- */
+        .mta-buttons { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+        .mta-buttons a { display: block; padding: 12px; background: #2a2a3e; color: #fff; text-decoration: none; border-radius: 4px; border: 1px solid #444; transition: 0.3s; font-weight: 700; }
+        .mta-buttons a:hover { background: #bb00ff; border-color: #bb00ff; transform: scale(1.02); }
     </style>
 </head>
 <body>
@@ -281,11 +297,72 @@
         </div>
     </div>
 
+    <!-- Модалка MTA -->
+    <div id="mta-modal" class="modal">
+        <div class="modal-content">
+            <button class="btn-close" onclick="closeModal('mta-modal')">×</button>
+            <h2>Pickme MTA</h2>
+            <p style="margin-bottom: 20px; color: #bbb;">Скачайте клиент или ознакомьтесь с инструкциями для игры на нашем сервере.</p>
+            <div class="mta-buttons">
+                <a href="#" target="_blank">Скачать MTA (Windows)</a>
+                <a href="#" target="_blank">Скачать MTA (Linux)</a>
+                <a href="#" target="_blank">Как подключиться к серверу</a>
+                <a href="#" target="_blank">Правила сервера</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модалка Форум -->
+    <div id="forum-modal" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <button class="btn-close" onclick="closeModal('forum-modal')">×</button>
+            <h2>Форум PickmeHub</h2>
+            
+            <div class="forum-tabs">
+                <button class="forum-tab active" onclick="switchForumTab('player_reports')">Жалобы на игроков</button>
+                <button class="forum-tab" onclick="switchForumTab('admin_reports')">Жалобы на админов</button>
+                <button class="forum-tab" onclick="switchForumTab('tutorials')">Туториалы</button>
+            </div>
+
+            <!-- Жалобы на игроков -->
+            <div id="forum-player_reports" class="forum-content active">
+                <input type="text" id="player-reporter" placeholder="Ваш ник" style="margin-bottom: 5px;">
+                <input type="text" id="player-target" placeholder="Ник нарушителя" style="margin-bottom: 5px;">
+                <textarea id="player-text" rows="3" placeholder="Опишите ситуацию..."></textarea>
+                <button class="btn-action" onclick="submitForumPost('player_report')">Отправить жалобу</button>
+                <hr style="border-color: #333; margin: 20px 0;">
+                <div id="player_reports-list"></div>
+            </div>
+
+            <!-- Жалобы на админов -->
+            <div id="forum-admin_reports" class="forum-content">
+                <input type="text" id="admin-reporter" placeholder="Ваш ник" style="margin-bottom: 5px;">
+                <input type="text" id="admin-target" placeholder="Ник админа" style="margin-bottom: 5px;">
+                <textarea id="admin-text" rows="3" placeholder="Опишите ситуацию..."></textarea>
+                <button class="btn-action" onclick="submitForumPost('admin_report')">Отправить жалобу</button>
+                <hr style="border-color: #333; margin: 20px 0;">
+                <div id="admin_reports-list"></div>
+            </div>
+
+            <!-- Туториалы -->
+            <div id="forum-tutorials" class="forum-content">
+                <input type="text" id="tutor-author" placeholder="Ваш ник" style="margin-bottom: 5px;">
+                <input type="text" id="tutor-title" placeholder="Заголовок туториала" style="margin-bottom: 5px;">
+                <textarea id="tutor-text" rows="4" placeholder="Текст туториала..."></textarea>
+                <button class="btn-action" onclick="submitForumPost('tutorial')">Опубликовать</button>
+                <hr style="border-color: #333; margin: 20px 0;">
+                <div id="tutorials-list"></div>
+            </div>
+        </div>
+    </div>
+
     <div class="bg-glow"></div>
 
     <header>
         <div class="logo">PICKME<span>HUB</span></div>
         <div class="header-right">
+            <button class="btn-nav" onclick="openModal('mta-modal')">Pickme MTA</button>
+            <button class="btn-nav" onclick="openModal('forum-modal')">Форум</button>
             <button class="btn-nav" onclick="openModal('register-modal')">Регистрация</button>
             <button class="btn-nav" onclick="openWhitelistModal()">Белый список</button>
             <button class="btn-nav" onclick="openModal('admin-modal')">Админ</button>
@@ -330,12 +407,18 @@
                 Снежинок собрано: <span id="snow-count">0</span> / 30
             </div>
 
-            <div>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
                 <a href="https://github.com/pikecodee/ickmehub-site/releases/latest/download/PickmeHub.exe" class="btn-main" download>
                     СКАЧАТЬ ЛАУНЧЕР
                 </a>
                 <button class="btn-main" onclick="openWhitelistModal()">
                     ПОПАСТЬ В БЕЛЫЙ СПИСОК
+                </button>
+                <button class="btn-main" onclick="openModal('mta-modal')" style="background: linear-gradient(90deg, #ff3366, #ffaa00);">
+                    PICKME MTA
+                </button>
+                <button class="btn-main" onclick="openModal('forum-modal')" style="background: linear-gradient(90deg, #00e5ff, #388e3c);">
+                    ФОРУМ
                 </button>
             </div>
 
@@ -365,6 +448,7 @@
         let whitelist = [];
         let notifications = [];
         let chats = [];
+        let forumPosts = [];
         let currentUser = null;
         let currentChatWith = null;
         let banTargetNick = null;
@@ -387,13 +471,16 @@
             const { data: wlData } = await supabase.from('whitelist').select('*');
             const { data: notifData } = await supabase.from('notifications').select('*');
             const { data: chatsData } = await supabase.from('chats').select('*');
+            const { data: forumData } = await supabase.from('forum_posts').select('*').order('created_at', { ascending: false });
 
             users = usersData || [];
             whitelist = wlData || [];
             notifications = notifData || [];
             chats = chatsData || [];
+            forumPosts = forumData || [];
 
             renderSidebarUsers();
+            renderForum();
             if (currentUser) {
                 const updatedUser = users.find(u => u.nick === currentUser.nick);
                 if (updatedUser) {
@@ -406,10 +493,7 @@
             }
         }
 
-        // Запускаем загрузку данных
         loadData();
-
-        // Подписка на изменения в реальном времени (простой опрос каждые 2 секунды)
         setInterval(loadData, 2000);
 
         // --- ФУНКЦИИ МОДАЛОК ---
@@ -490,6 +574,98 @@
                     ${msgBtn}
                 `;
                 container.appendChild(card);
+            });
+        }
+
+        // --- ФОРУМ ---
+        window.switchForumTab = function(tab) {
+            document.querySelectorAll('.forum-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.forum-content').forEach(c => c.classList.remove('active'));
+            document.querySelector(`.forum-tab[onclick="switchForumTab('${tab}')"]`).classList.add('active');
+            document.getElementById(`forum-${tab}`).classList.add('active');
+        }
+
+        window.submitForumPost = async function(type) {
+            let author, target, title, content;
+
+            if (type === 'player_report') {
+                author = document.getElementById('player-reporter').value.trim();
+                target = document.getElementById('player-target').value.trim();
+                content = document.getElementById('player-text').value.trim();
+                if (!author || !target || !content) return alert("Заполните все поля!");
+            } else if (type === 'admin_report') {
+                author = document.getElementById('admin-reporter').value.trim();
+                target = document.getElementById('admin-target').value.trim();
+                content = document.getElementById('admin-text').value.trim();
+                if (!author || !target || !content) return alert("Заполните все поля!");
+            } else if (type === 'tutorial') {
+                author = document.getElementById('tutor-author').value.trim();
+                title = document.getElementById('tutor-title').value.trim();
+                content = document.getElementById('tutor-text').value.trim();
+                if (!author || !title || !content) return alert("Заполните все поля!");
+            }
+
+            await supabase.from('forum_posts').insert([{ type, author_nick: author, target_nick: target, title, content }]);
+            alert("Успешно опубликовано!");
+            
+            if (type === 'player_report') {
+                document.getElementById('player-reporter').value = '';
+                document.getElementById('player-target').value = '';
+                document.getElementById('player-text').value = '';
+            } else if (type === 'admin_report') {
+                document.getElementById('admin-reporter').value = '';
+                document.getElementById('admin-target').value = '';
+                document.getElementById('admin-text').value = '';
+            } else if (type === 'tutorial') {
+                document.getElementById('tutor-author').value = '';
+                document.getElementById('tutor-title').value = '';
+                document.getElementById('tutor-text').value = '';
+            }
+            loadData();
+        }
+
+        function renderForum() {
+            const playerList = document.getElementById('player_reports-list');
+            const adminList = document.getElementById('admin_reports-list');
+            const tutorList = document.getElementById('tutorials-list');
+            if (!playerList || !adminList || !tutorList) return;
+
+            playerList.innerHTML = '';
+            adminList.innerHTML = '';
+            tutorList.innerHTML = '';
+
+            forumPosts.forEach(post => {
+                const date = new Date(post.created_at).toLocaleString('ru-RU');
+                let html = '';
+                
+                if (post.type === 'player_report') {
+                    html = `
+                        <div class="forum-post">
+                            <h4>Жалоба на игрока: ${post.target_nick}</h4>
+                            <div class="meta">От: ${post.author_nick} | ${date}</div>
+                            <div class="content">${post.content}</div>
+                        </div>
+                    `;
+                    playerList.innerHTML += html;
+                } else if (post.type === 'admin_report') {
+                    html = `
+                        <div class="forum-post">
+                            <h4>Жалоба на админа: ${post.target_nick}</h4>
+                            <div class="meta">От: ${post.author_nick} | ${date}</div>
+                            <div class="content">${post.content}</div>
+                        </div>
+                    `;
+                    adminList.innerHTML += html;
+                } else if (post.type === 'tutorial') {
+                    html = `
+                        <div class="forum-post">
+                            <h4>${post.title}</h4>
+                            <div class="meta">Автор: ${post.author_nick} | ${date}</div>
+                            <div class="content">${post.content}</div>
+                        </div>
+                    `;
+                    tutorList.innerHTML += html;
+                }
             });
         }
 
