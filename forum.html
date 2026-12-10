@@ -26,7 +26,8 @@
         .forum-item:hover { background: rgba(187, 0, 255, 0.05); }
         .forum-item:last-child { border-bottom: none; }
         
-        .item-icon { width: 50px; height: 50px; background: #2a2a3e; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 20px; flex-shrink: 0; color: #bb00ff; font-size: 20px; }
+        .item-icon { width: 50px; height: 50px; background: #2a2a3e; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 20px; flex-shrink: 0; color: #bb00ff; font-size: 20px; transition: transform 0.3s; }
+        .item-icon.rotated { transform: rotate(90deg); background: #bb00ff; color: #fff; }
         .item-info { flex-grow: 1; }
         .item-info h3 { font-size: 16px; color: #00e5ff; margin-bottom: 5px; }
         .item-info p { font-size: 12px; color: #888; }
@@ -38,9 +39,20 @@
         .widget h3 { font-size: 14px; color: #aaa; text-transform: uppercase; margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px; text-align: center; }
         .online-list { font-size: 13px; color: #bbb; line-height: 1.6; word-break: break-all; }
 
-        /* Стили для постов */
-        .post-list { padding: 0 20px 20px 20px; display: none; }
-        .post-list.active { display: block; }
+        /* --- АНИМАЦИЯ СПИСКА ПОСТОВ --- */
+        .post-list { 
+            padding: 0 20px; 
+            max-height: 0; 
+            overflow: hidden; 
+            opacity: 0; 
+            transition: max-height 0.4s ease-in-out, opacity 0.4s ease-in-out, padding 0.4s ease-in-out;
+        }
+        .post-list.active { 
+            max-height: 5000px; /* Достаточно большое значение для всех постов */
+            opacity: 1; 
+            padding: 0 20px 20px 20px;
+        }
+
         .post-item { background: #0a0a0f; border: 1px solid #333; border-radius: 6px; padding: 15px; margin-top: 10px; position: relative; }
         .post-item.closed { opacity: 0.7; border-color: #d32f2f; }
         .post-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
@@ -90,7 +102,7 @@
             <div class="category">
                 <div class="category-header">Главный раздел</div>
                 
-                <div class="forum-item" onclick="togglePosts('player_reports')">
+                <div class="forum-item" onclick="togglePosts('player_reports', this)">
                     <div class="item-icon">📝</div>
                     <div class="item-info"><h3>Жалобы на игроков</h3><p>Нарушения правил</p></div>
                     <div class="item-stats">Тем: <span id="count-player_reports">0</span></div>
@@ -100,7 +112,7 @@
                     <button class="btn-create-post" onclick="openCreateModal('player_report')">Создать жалобу</button>
                 </div>
 
-                <div class="forum-item" onclick="togglePosts('admin_reports')">
+                <div class="forum-item" onclick="togglePosts('admin_reports', this)">
                     <div class="item-icon">🛡️</div>
                     <div class="item-info"><h3>Жалобы на администрацию</h3><p>Злоупотребление правами</p></div>
                     <div class="item-stats">Тем: <span id="count-admin_reports">0</span></div>
@@ -110,7 +122,7 @@
                     <button class="btn-create-post" onclick="openCreateModal('admin_report')">Создать жалобу</button>
                 </div>
 
-                <div class="forum-item" onclick="togglePosts('tutorials')">
+                <div class="forum-item" onclick="togglePosts('tutorials', this)">
                     <div class="item-icon">📖</div>
                     <div class="item-info"><h3>Туториалы и гайды</h3><p>Только для Админов</p></div>
                     <div class="item-stats">Тем: <span id="count-tutorials">0</span></div>
@@ -188,12 +200,22 @@
             return currentUser && ADMIN_ROLES.includes(currentUser.role);
         }
 
-        window.togglePosts = function(type) {
+        // ИЗМЕНЕНА ФУНКЦИЯ ДЛЯ АНИМАЦИИ И ПОВОРОТА ИКОНКИ
+        window.togglePosts = function(type, element) {
             const el = document.getElementById(`posts-${type}`);
-            if (el.classList.contains('active')) el.classList.remove('active');
-            else {
+            const icon = element.querySelector('.item-icon');
+            
+            if (el.classList.contains('active')) {
+                el.classList.remove('active');
+                icon.classList.remove('rotated');
+            } else {
+                // Закрываем все остальные списки
                 document.querySelectorAll('.post-list').forEach(l => l.classList.remove('active'));
+                document.querySelectorAll('.item-icon').forEach(i => i.classList.remove('rotated'));
+                
+                // Открываем текущий
                 el.classList.add('active');
+                icon.classList.add('rotated');
             }
         }
 
@@ -232,7 +254,6 @@
                         
                         html += `<div class="post-content">${post.content}</div>`;
                         
-                        // Кнопки управления (только для админов)
                         if (isAdmin()) {
                             html += `<div class="post-actions">
                                 <button class="btn-sm btn-close" onclick="toggleStatus(${post.id}, '${post.status}')">${isClosed ? 'Открыть' : 'Закрыть'}</button>
@@ -240,7 +261,6 @@
                             </div>`;
                         }
 
-                        // Ответы
                         const replies = post.replies || [];
                         if (replies.length > 0 || (!isClosed && (post.type !== 'tutorial'))) {
                             html += `<div class="replies-section">`;
@@ -251,7 +271,6 @@
                                 </div>`;
                             });
                             
-                            // Форма ответа (только админы и только если не закрыто)
                             if (isAdmin() && !isClosed) {
                                 html += `<div class="reply-form">
                                     <input type="text" id="reply-input-${post.id}" placeholder="Ваш ответ...">
@@ -319,15 +338,12 @@
             const text = input.value.trim();
             if (!text) return alert("Введите текст ответа!");
 
-            // Находим пост в локальном массиве
             const post = posts.find(p => p.id === postId);
             if (!post) return alert("Ошибка: Пост не найден. Обновите страницу.");
 
-            // Добавляем ответ в массив
             const newReplies = post.replies || [];
             newReplies.push({ author: currentUser.nick, text, time: new Date().toISOString() });
 
-            // 1. Обновляем пост (добавляем ответ)
             const { error } = await supabase.from('forum_posts').update({ replies: newReplies }).eq('id', postId);
             
             if (error) {
@@ -335,17 +351,15 @@
                 return alert("Ошибка при отправке ответа: " + error.message);
             }
 
-            // 2. Отправляем уведомление автору жалобы
             const time = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
             const notifText = `Администратор ${currentUser.nick} ответил на вашу жалобу: "${text.substring(0, 30)}..."`;
             await supabase.from('notifications').insert([{ nick: post.author_nick, text: notifText, time }]);
 
-            // 3. Если в жалобе указан нарушитель — уведомляем и его
             if (post.target_nick && post.target_nick !== post.author_nick) {
                 await supabase.from('notifications').insert([{ nick: post.target_nick, text: `В жалобе на вас был дан ответ администратором ${currentUser.nick}`, time }]);
             }
 
-            input.value = ''; // Очищаем поле ввода
+            input.value = ''; 
             await loadData(); 
             renderForum();
         }
@@ -365,7 +379,7 @@
         init();
         setInterval(async () => {
             await loadData(); renderForum(); renderOnline();
-        }, 3000); // Обновление раз в 3 сек
+        }, 3000); 
     </script>
 </body>
 </html>
