@@ -50,7 +50,6 @@
         
         .post-actions { display: flex; gap: 10px; margin-bottom: 15px; }
         .btn-sm { padding: 5px 10px; border-radius: 4px; border: none; cursor: pointer; font-size: 11px; font-weight: bold; color: white; }
-        .btn-reply { background: #388e3c; }
         .btn-close { background: #f57c00; }
         .btn-delete { background: #d32f2f; }
 
@@ -168,6 +167,7 @@
                 }
             }
             renderForum();
+            renderOnline();
         }
 
         async function loadData() {
@@ -175,6 +175,13 @@
             const { data: forumData } = await supabase.from('forum_posts').select('*').order('created_at', { ascending: false });
             users = usersData || [];
             posts = forumData || [];
+        }
+
+        function renderOnline() {
+            const onlineList = document.getElementById('online-list');
+            if(onlineList) {
+                onlineList.innerHTML = users.map(u => `<span style="color: ${u.nick === currentUser?.nick ? '#00e5ff' : '#bbb'}">${u.nick}</span>`).join(', ');
+            }
         }
 
         function isAdmin() {
@@ -225,7 +232,7 @@
                         
                         html += `<div class="post-content">${post.content}</div>`;
                         
-                        // Кнопки управления (для админов)
+                        // Кнопки управления (только для админов)
                         if (isAdmin()) {
                             html += `<div class="post-actions">
                                 <button class="btn-sm btn-close" onclick="toggleStatus(${post.id}, '${post.status}')">${isClosed ? 'Открыть' : 'Закрыть'}</button>
@@ -312,14 +319,35 @@
             const text = input.value.trim();
             if (!text) return alert("Введите текст ответа!");
 
+            // Находим пост в локальном массиве
             const post = posts.find(p => p.id === postId);
-            if (!post) return;
+            if (!post) return alert("Ошибка: Пост не найден. Обновите страницу.");
 
+            // Добавляем ответ в массив
             const newReplies = post.replies || [];
             newReplies.push({ author: currentUser.nick, text, time: new Date().toISOString() });
 
-            await supabase.from('forum_posts').update({ replies: newReplies }).eq('id', postId);
-            await loadData(); renderForum();
+            // 1. Обновляем пост (добавляем ответ)
+            const { error } = await supabase.from('forum_posts').update({ replies: newReplies }).eq('id', postId);
+            
+            if (error) {
+                console.error(error);
+                return alert("Ошибка при отправке ответа: " + error.message);
+            }
+
+            // 2. Отправляем уведомление автору жалобы
+            const time = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+            const notifText = `Администратор ${currentUser.nick} ответил на вашу жалобу: "${text.substring(0, 30)}..."`;
+            await supabase.from('notifications').insert([{ nick: post.author_nick, text: notifText, time }]);
+
+            // 3. Если в жалобе указан нарушитель — уведомляем и его
+            if (post.target_nick && post.target_nick !== post.author_nick) {
+                await supabase.from('notifications').insert([{ nick: post.target_nick, text: `В жалобе на вас был дан ответ администратором ${currentUser.nick}`, time }]);
+            }
+
+            input.value = ''; // Очищаем поле ввода
+            await loadData(); 
+            renderForum();
         }
 
         window.toggleStatus = async function(postId, currentStatus) {
@@ -336,9 +364,8 @@
 
         init();
         setInterval(async () => {
-            await loadData(); renderForum();
-            document.getElementById('online-list').innerHTML = users.map(u => `<span style="color: ${u.nick === currentUser?.nick ? '#00e5ff' : '#bbb'}">${u.nick}</span>`).join(', ');
-        }, 3000);
+            await loadData(); renderForum(); renderOnline();
+        }, 3000); // Обновление раз в 3 сек
     </script>
 </body>
 </html>
