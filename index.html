@@ -3,18 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PickmeHub — Лаунчер Minecraft</title>
+    <title>PickmeHub — Форум</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
-        /* --- БАЗА --- */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
-        body { 
-            background-color: #060913; /* Более глубокий зимний фон */
-            color: #ffffff; 
-            overflow-x: hidden; 
-            position: relative; 
-            min-height: 100vh; 
-        }
+        body { background-color: #060913; color: #ffffff; overflow-x: hidden; min-height: 100vh; padding: 40px 20px; display: flex; justify-content: center; }
         
         /* --- ЗИМНИЙ ФОН --- */
         .winter-bg {
@@ -29,14 +22,9 @@
             background-size: cover; background-position: bottom;
         }
 
-        /* --- ГИРЛЯНДА --- */
-        .garland { position: fixed; top: 0; left: 0; width: 100%; height: 50px; z-index: 101; pointer-events: none; overflow: hidden; }
-        .bulb {
-            position: absolute; top: 15px; width: 12px; height: 16px; border-radius: 50%;
-            background: #fff; box-shadow: 0 0 10px #fff;
-            animation: flash 2s infinite alternate;
-        }
-        /* Задержки для плавного переливания */
+        /* --- ГИРЛЯНДА СПРАВА --- */
+        .garland-right { position: fixed; top: 0; right: 0; width: 50px; height: 100vh; z-index: 100; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 20px; padding-top: 20px; }
+        .bulb { width: 15px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px #fff; animation: flash 2s infinite alternate; }
         .bulb:nth-child(odd) { animation-duration: 2.5s; }
         .bulb:nth-child(3n) { animation-duration: 3s; animation-delay: 0.5s; }
         .bulb:nth-child(5n) { animation-duration: 1.8s; animation-delay: 1s; }
@@ -47,853 +35,450 @@
             75% { background: #55ff55; box-shadow: 0 0 10px #55ff55, 0 0 20px #55ff55; }
             100% { background: #ffaa00; box-shadow: 0 0 10px #ffaa00, 0 0 20px #ffaa00; }
         }
-        .wire {
-            position: absolute; top: 0; left: 0; width: 100%; height: 15px;
-            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="20"><path d="M0,0 Q25,15 50,0 T100,0" fill="none" stroke="%23333" stroke-width="2"/></svg>');
-            background-size: 100px 20px; background-repeat: repeat-x;
-        }
 
-        /* --- СНЕЖИНКИ --- */
-        #snow-container { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9998; overflow: hidden; }
-        .snowflake { position: absolute; color: #fff; text-shadow: 0 0 10px #fff, 0 0 20px #00e5ff; cursor: pointer; pointer-events: auto; user-select: none; z-index: 9999; }
-        @keyframes fall { 0% { transform: translateY(-10vh) rotate(0deg); } 100% { transform: translateY(110vh) rotate(360deg); } }
-
-        /* --- ХЕДЕР --- */
-        header { padding: 20px 50px; margin-top: 10px; position: fixed; width: 100%; top: 0; z-index: 100; backdrop-filter: blur(10px); border-bottom: 1px solid rgba(138, 43, 226, 0.2); display: flex; justify-content: space-between; align-items: center; background: rgba(6, 9, 19, 0.8); }
-        .logo { font-size: 28px; font-weight: 900; letter-spacing: 2px; color: #fff; text-shadow: 0 0 10px rgba(0, 229, 255, 0.8); text-decoration: none; }
-        .logo span { color: #00e5ff; text-shadow: 0 0 10px rgba(0, 229, 255, 0.8); }
-        .header-right { display: flex; gap: 15px; align-items: center; }
+        /* --- ЁЛКА СЛЕВА --- */
+        .tree-container { position: fixed; left: 20px; bottom: 0; width: 150px; height: 300px; z-index: 100; cursor: pointer; transition: transform 0.3s; }
+        .tree-container:hover { transform: scale(1.05); }
+        .tree-part { position: absolute; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 60px solid transparent; border-right: 60px solid transparent; border-bottom: 80px solid #1b5e20; }
+        .tree-top { bottom: 180px; border-left-width: 40px; border-right-width: 40px; border-bottom-width: 60px; }
+        .tree-mid { bottom: 120px; border-left-width: 60px; border-right-width: 60px; border-bottom-width: 80px; }
+        .tree-bot { bottom: 60px; border-left-width: 80px; border-right-width: 80px; border-bottom-width: 90px; }
+        .tree-trunk { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 20px; height: 60px; background: #5d4037; border-radius: 4px; }
         
-        .btn-nav { background: transparent; border: none; color: #b0a0c0; font-weight: 700; cursor: pointer; font-size: 14px; text-transform: uppercase; transition: all 0.3s ease; padding: 8px 16px; border-radius: 4px; text-decoration: none; display: inline-block; }
-        .btn-nav:hover { color: #fff; text-shadow: 0 0 8px #bb00ff; background: rgba(187, 0, 255, 0.1); transform: translateY(-2px); }
-
-        /* --- ИКОНКИ --- */
-        .icon-btn { position: relative; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: rgba(30, 30, 50, 0.8); border-radius: 50%; border: 1px solid #444; transition: 0.3s; }
-        .icon-btn:hover { border-color: #bb00ff; box-shadow: 0 0 10px rgba(187, 0, 255, 0.3); transform: scale(1.05); }
-        .icon-symbol { font-size: 18px; font-weight: 900; color: #b0a0c0; }
-        .badge { position: absolute; top: -5px; right: -5px; background: #ff3366; color: white; font-size: 10px; font-weight: bold; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid #0a0a0f; animation: pulse 1.5s infinite; }
-        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
-
-        .profile-widget { display: flex; align-items: center; gap: 10px; cursor: pointer; background: rgba(30, 30, 50, 0.8); padding: 5px 15px; border-radius: 20px; border: 1px solid #444; transition: 0.3s; }
-        .profile-widget:hover { border-color: #bb00ff; box-shadow: 0 0 10px rgba(187, 0, 255, 0.3); transform: scale(1.02); }
-        .avatar { width: 32px; height: 32px; border-radius: 50%; background: #333; object-fit: cover; border: 1px solid #bb00ff; }
-        .profile-name { font-weight: 700; font-size: 14px; }
-
-        /* --- РОЛИ И СТАТУСЫ --- */
-        .role-badge { font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: 900; text-transform: uppercase; border: 1px solid transparent; }
-        .role-owner { background: rgba(255, 0, 0, 0.2); color: #ff5555; border-color: #ff5555; text-shadow: 0 0 5px #ff5555; }
-        .role-dev { background: rgba(0, 150, 255, 0.2); color: #55aaff; border-color: #55aaff; text-shadow: 0 0 5px #55aaff; }
-        .role-admin { background: rgba(255, 0, 100, 0.2); color: #ff5599; border-color: #ff5599; text-shadow: 0 0 5px #ff5599; }
-        .role-helper { background: rgba(0, 200, 0, 0.2); color: #55ff55; border-color: #55ff55; text-shadow: 0 0 5px #55ff55; }
-        .role-premium { background: rgba(255, 170, 0, 0.2); color: #ffaa00; border-color: #ffaa00; text-shadow: 0 0 5px #ffaa00; }
-        .role-vip { background: rgba(255, 255, 0, 0.2); color: #ffff55; border-color: #ffff55; text-shadow: 0 0 5px #ffff55; }
-        .role-default { background: rgba(170, 170, 170, 0.2); color: #aaaaaa; border-color: #aaaaaa; }
-        .role-legendary { background: linear-gradient(45deg, #ff00ff, #00ffff); color: #fff; border-color: #fff; box-shadow: 0 0 10px rgba(255, 0, 255, 0.5); animation: legendaryPulse 2s infinite; }
-        @keyframes legendaryPulse { 0% { box-shadow: 0 0 10px rgba(255, 0, 255, 0.5); } 50% { box-shadow: 0 0 20px rgba(0, 255, 255, 0.8); } 100% { box-shadow: 0 0 10px rgba(255, 0, 255, 0.5); } }
-
-        .ban-badge { position: relative; font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: 900; background: #d32f2f; color: #fff; text-transform: uppercase; margin-left: 5px; box-shadow: 0 0 8px rgba(211, 47, 47, 0.6); cursor: help; display: inline-block; }
-        .ban-badge .tooltip { visibility: hidden; width: 220px; background-color: #1a0b2e; color: #fff; text-align: center; border-radius: 6px; padding: 8px; border: 1px solid #d32f2f; position: absolute; z-index: 1000; bottom: 125%; left: 50%; margin-left: -110px; opacity: 0; transition: opacity 0.3s; font-size: 11px; text-transform: none; box-shadow: 0 0 15px rgba(211, 47, 47, 0.5); }
-        .ban-badge .tooltip::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border-width: 5px; border-style: solid; border-color: #d32f2f transparent transparent transparent; }
-        .ban-badge:hover .tooltip { visibility: visible; opacity: 1; }
-
-        /* --- МАКЕТ --- */
-        .main-wrapper { display: flex; padding-top: 120px; max-width: 1400px; margin: 0 auto; gap: 30px; padding-left: 20px; padding-right: 20px; position: relative; z-index: 1; }
-        .sidebar-users { width: 300px; flex-shrink: 0; background: rgba(30, 30, 50, 0.5); border: 1px solid rgba(138, 43, 226, 0.3); border-radius: 8px; padding: 20px; backdrop-filter: blur(10px); max-height: 80vh; overflow-y: auto; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
-        .sidebar-users h3 { color: #bb00ff; margin-bottom: 15px; text-align: center; text-shadow: 0 0 10px rgba(187, 0, 255, 0.5); }
+        .tree-ornament { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px #fff; animation: pulse 2s infinite alternate; }
+        .orn1 { bottom: 200px; left: 50%; }
+        .orn2 { bottom: 150px; left: 40%; background: #ff3366; box-shadow: 0 0 8px #ff3366; }
+        .orn3 { bottom: 140px; left: 60%; background: #ffaa00; box-shadow: 0 0 8px #ffaa00; }
+        .orn4 { bottom: 100px; left: 30%; background: #00e5ff; box-shadow: 0 0 8px #00e5ff; }
+        .orn5 { bottom: 90px; left: 70%; background: #bb00ff; box-shadow: 0 0 8px #bb00ff; }
+        .orn6 { bottom: 70px; left: 50%; background: #55ff55; box-shadow: 0 0 8px #55ff55; }
         
-        .user-card { display: flex; align-items: center; justify-content: space-between; background: #0a0a0f; padding: 10px; border-radius: 4px; border: 1px solid #333; margin-bottom: 10px; transition: 0.3s; }
-        .user-card:hover { border-color: #00e5ff; box-shadow: 0 0 10px rgba(0, 229, 255, 0.2); }
-        .user-card-left { display: flex; align-items: center; gap: 10px; overflow: hidden; }
-        .user-card img { width: 40px; height: 40px; border-radius: 4px; border: 1px solid #bb00ff; flex-shrink: 0; }
-        .user-card-info { display: flex; flex-direction: column; }
-        .user-card-name { font-weight: 700; font-size: 14px; display: flex; align-items: center; }
-        .btn-msg { background: #bb00ff; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: 700; transition: 0.3s; }
+        .tree-star { position: absolute; bottom: 250px; left: 50%; transform: translateX(-50%); font-size: 30px; color: #ffaa00; text-shadow: 0 0 15px #ffaa00; animation: starPulse 1.5s infinite alternate; }
+        @keyframes starPulse { 0% { transform: translateX(-50%) scale(1); opacity: 0.8; } 100% { transform: translateX(-50%) scale(1.2); opacity: 1; } }
 
-        .hero { text-align: center; padding: 40px 0; display: flex; flex-direction: column; align-items: center; flex-grow: 1; }
-        h1 { font-size: 50px; font-weight: 900; line-height: 1.2; margin-bottom: 20px; text-transform: uppercase; }
-        .neon-text { color: #fff; text-shadow: 0 0 20px rgba(0, 229, 255, 0.4); }
-        .neon-text span { color: #8a2be2; text-shadow: 0 0 20px rgba(138, 43, 226, 0.8); }
-        .subtitle { font-size: 16px; color: #b0a0c0; margin-bottom: 40px; max-width: 600px; }
+        /* --- ЛЕЙАУТ --- */
+        .forum-container { width: 100%; max-width: 1200px; display: flex; gap: 30px; padding: 0 50px; }
+        .forum-main { flex-grow: 1; display: flex; flex-direction: column; gap: 20px; }
         
-        .snow-counter { font-size: 18px; color: #bb00ff; margin-bottom: 20px; font-weight: 700; }
-        .btn-main { padding: 15px 40px; font-size: 16px; font-weight: 900; letter-spacing: 1px; color: #fff; background: linear-gradient(90deg, #8a2be2, #00e5ff); border: none; border-radius: 4px; cursor: pointer; margin: 10px; text-decoration: none; display: inline-block; transition: 0.3s; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); }
-        .btn-main:hover { box-shadow: 0 0 30px rgba(0, 229, 255, 0.8); transform: scale(1.05); }
-        .screenshot-container { position: relative; width: 100%; max-width: 800px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(138, 43, 226, 0.5); margin-top: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        .screenshot { width: 100%; display: block; opacity: 0.9; }
+        .forum-header { background: #1a0b2e; border: 1px solid #bb00ff; border-radius: 8px; padding: 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 0 15px rgba(187, 0, 255, 0.3); }
+        .forum-header h1 { font-size: 24px; color: #fff; text-shadow: 0 0 10px #bb00ff; }
+        .forum-header a { color: #00e5ff; text-decoration: none; font-weight: 700; transition: 0.3s; }
+        .forum-header a:hover { text-shadow: 0 0 10px #00e5ff; }
 
-        /* --- МОДАЛКИ --- */
-        .modal { display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
-        .modal.show { display: flex; opacity: 1; visibility: visible; }
+        .category { background: rgba(30, 30, 50, 0.5); border: 1px solid #333; border-radius: 8px; overflow: hidden; margin-bottom: 20px; }
+        .category-header { background: #151525; padding: 15px 20px; font-weight: 900; font-size: 16px; color: #aaa; text-transform: uppercase; border-bottom: 1px solid #333; }
         
-        .modal-content { background: #1a0b2e; padding: 30px; border: 2px solid #bb00ff; border-radius: 10px; text-align: center; max-width: 600px; width: 90%; box-shadow: 0 0 30px rgba(187, 0, 255, 0.5); position: relative; transform: scale(0.8); transition: transform 0.3s; max-height: 90vh; overflow-y: auto; }
-        .modal.show .modal-content { transform: scale(1); }
+        .forum-item { display: flex; align-items: center; padding: 20px; border-bottom: 1px solid #222; transition: 0.3s; cursor: pointer; }
+        .forum-item:hover { background: rgba(187, 0, 255, 0.05); }
+        .forum-item:last-child { border-bottom: none; }
         
-        .modal-content h2 { color: #bb00ff; font-size: 26px; margin-bottom: 20px; text-shadow: 0 0 10px #bb00ff; }
-        .modal-content input, .modal-content textarea { width: 100%; padding: 12px; margin: 10px 0; border-radius: 4px; border: 1px solid #444; background: #0a0a0f; color: #fff; font-size: 14px; font-family: inherit; transition: 0.3s; }
-        .modal-content input:focus, .modal-content textarea:focus { outline: none; border-color: #bb00ff; box-shadow: 0 0 10px #bb00ff; }
+        .item-icon { width: 50px; height: 50px; background: #2a2a3e; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 20px; flex-shrink: 0; color: #bb00ff; font-size: 20px; transition: transform 0.3s; }
+        .item-icon.rotated { transform: rotate(90deg); background: #bb00ff; color: #fff; }
+        .item-info { flex-grow: 1; }
+        .item-info h3 { font-size: 16px; color: #00e5ff; margin-bottom: 5px; }
+        .item-info p { font-size: 12px; color: #888; }
         
-        .btn-action { padding: 10px 20px; background: linear-gradient(90deg, #8a2be2, #00e5ff); border: none; color: white; font-weight: 700; cursor: pointer; border-radius: 4px; width: 100%; margin-top: 10px; transition: 0.3s; }
-        .btn-action:hover { box-shadow: 0 0 15px rgba(0, 229, 255, 0.8); transform: translateY(-2px); }
-        .btn-close { position: absolute; top: 10px; right: 15px; background: transparent; border: none; color: #bbb; font-size: 24px; cursor: pointer; transition: 0.3s; }
-        .btn-close:hover { color: #ff3366; transform: rotate(90deg); }
+        .item-stats { text-align: right; font-size: 12px; color: #888; min-width: 150px; }
 
-        /* --- ЧАТ --- */
-        #chat-messages { background: #0a0a0f; border: 1px solid #333; border-radius: 4px; height: 300px; overflow-y: auto; padding: 10px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 10px; }
-        .msg-bubble { max-width: 80%; padding: 8px 12px; border-radius: 8px; font-size: 13px; line-height: 1.4; }
-        .msg-mine { align-self: flex-end; background: #bb00ff; color: white; }
-        .msg-their { align-self: flex-start; background: #2a2a3e; color: #ddd; }
-        .msg-sender { font-size: 10px; color: #888; margin-bottom: 2px; }
+        /* --- АНИМАЦИЯ СПИСКА ПОСТОВ --- */
+        .post-list { padding: 0 20px; max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.4s ease-in-out, opacity 0.4s ease-in-out, padding 0.4s ease-in-out; }
+        .post-list.active { max-height: 5000px; opacity: 1; padding: 0 20px 20px 20px; }
 
-        /* --- УВЕДОМЛЕНИЯ --- */
-        #notif-menu { display: none; position: absolute; top: 50px; right: 0; width: 300px; background: #1a0b2e; border: 1px solid #bb00ff; border-radius: 8px; box-shadow: 0 0 20px rgba(187, 0, 255, 0.4); z-index: 9999; max-height: 400px; overflow-y: auto; padding: 10px; }
-        #notif-menu.show { display: block; }
-        .notif-item { padding: 10px; border-bottom: 1px solid #333; font-size: 13px; color: #ddd; }
-        .notif-item:last-child { border-bottom: none; }
+        .post-item { background: #0a0a0f; border: 1px solid #333; border-radius: 6px; padding: 15px; margin-top: 10px; position: relative; }
+        .post-item.closed { opacity: 0.7; border-color: #d32f2f; }
+        .post-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+        .post-title { color: #00e5ff; font-size: 16px; font-weight: bold; }
+        .post-meta { font-size: 11px; color: #888; margin-bottom: 10px; }
+        .post-content { font-size: 14px; line-height: 1.5; color: #ddd; margin-bottom: 15px; background: #14141f; padding: 10px; border-radius: 4px; }
+        
+        .post-actions { display: flex; gap: 10px; margin-bottom: 15px; }
+        .btn-sm { padding: 5px 10px; border-radius: 4px; border: none; cursor: pointer; font-size: 11px; font-weight: bold; color: white; }
+        .btn-close { background: #f57c00; }
+        .btn-delete { background: #d32f2f; }
 
-        /* --- АДМИНКА --- */
-        #admin-panel { display: none; width: 100%; text-align: left; margin-top: 20px; }
-        .admin-tabs { display: flex; gap: 10px; border-bottom: 1px solid #333; margin-bottom: 20px; flex-wrap: wrap; }
-        .admin-tab { padding: 10px 20px; cursor: pointer; background: transparent; border: none; color: #888; font-weight: 700; border-bottom: 2px solid transparent; transition: all 0.3s ease; }
-        .admin-tab:hover { color: #bbb; }
-        .admin-tab.active { color: #bb00ff; border-bottom: 2px solid #bb00ff; }
+        .replies-section { border-top: 1px solid #333; padding-top: 15px; }
+        .reply { background: #151525; padding: 10px; border-radius: 6px; margin-bottom: 10px; font-size: 13px; }
+        .reply-meta { font-size: 10px; color: #888; margin-bottom: 5px; }
+        .reply-content { color: #ddd; }
         
-        .admin-content { display: none; max-height: 400px; overflow-y: auto; }
-        .admin-content.active { display: block; }
-        
-        .user-item { display: flex; justify-content: space-between; align-items: center; background: #0a0a0f; padding: 10px; margin-bottom: 10px; border-radius: 4px; border: 1px solid #333; flex-wrap: wrap; gap: 10px; transition: 0.3s; }
-        .user-item:hover { border-color: #bb00ff; }
-        .user-info { display: flex; flex-direction: column; gap: 5px; flex-grow: 1; }
-        .user-actions { display: flex; gap: 5px; flex-wrap: wrap;}
-        
-        .btn-action-sm { padding: 5px 10px; font-size: 12px; border: none; border-radius: 3px; cursor: pointer; font-weight: 700; color: white; transition: all 0.2s ease; }
-        .btn-action-sm:hover { filter: brightness(1.2); transform: scale(1.05); }
-        .bg-red { background: #d32f2f; }
-        .bg-green { background: #388e3c; }
-        .bg-orange { background: #f57c00; }
-        select { padding: 5px; border-radius: 3px; background: #222; color: white; border: 1px solid #444; font-size: 12px; }
-        select:focus { outline: none; border-color: #bb00ff; }
+        .reply-form { display: flex; gap: 10px; margin-top: 10px; }
+        .reply-form input { flex-grow: 1; padding: 8px; border-radius: 4px; border: 1px solid #444; background: #0a0a0f; color: #fff; font-size: 13px; }
+        .reply-form button { padding: 8px 15px; background: #bb00ff; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
 
-        /* --- ФУТЕР --- */
-        footer { text-align: center; padding: 40px; border-top: 1px solid rgba(138, 43, 226, 0.2); color: #6a5a7a; font-size: 14px; margin-top: 50px; position: relative; z-index: 1; }
+        /* Модалки */
+        .modal { display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); align-items: center; justify-content: center; }
+        .modal.show { display: flex; }
+        .modal-content { background: #1a0b2e; padding: 30px; border: 2px solid #bb00ff; border-radius: 10px; text-align: center; max-width: 600px; width: 90%; position: relative; box-shadow: 0 0 30px rgba(187, 0, 255, 0.5); }
+        .modal-content h2 { color: #bb00ff; font-size: 22px; margin-bottom: 20px; }
+        .modal-content input, .modal-content textarea { width: 100%; padding: 12px; margin: 10px 0; border-radius: 4px; border: 1px solid #444; background: #0a0a0f; color: #fff; font-family: inherit; }
+        .btn-action { padding: 12px; background: linear-gradient(90deg, #8a2be2, #00e5ff); border: none; color: white; font-weight: 700; cursor: pointer; border-radius: 4px; width: 100%; margin-top: 10px; }
+        .btn-close-modal { position: absolute; top: 10px; right: 15px; background: transparent; border: none; color: #bbb; font-size: 24px; cursor: pointer; }
         
-        @media (max-width: 900px) { .main-wrapper { flex-direction: column; } .sidebar-users { width: 100%; max-height: 300px; } }
+        .btn-create-post { display: inline-block; padding: 10px 20px; background: #bb00ff; color: white; border-radius: 4px; border: none; cursor: pointer; font-weight: bold; margin-top: 10px; transition: 0.3s; }
+        .btn-create-post:hover { box-shadow: 0 0 10px #bb00ff; }
 
-        /* --- MTA --- */
-        .mta-buttons { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
-        .mta-buttons a { display: block; padding: 12px; background: #2a2a3e; color: #fff; text-decoration: none; border-radius: 4px; border: 1px solid #444; transition: 0.3s; font-weight: 700; }
-        .mta-buttons a:hover { background: #bb00ff; border-color: #bb00ff; transform: scale(1.02); }
+        @media (max-width: 900px) { .forum-container { flex-direction: column; padding: 0 20px; } .tree-container { display: none; } .garland-right { display: none; } }
     </style>
 </head>
 <body>
-    <!-- Зимний фон -->
     <div class="winter-bg"></div>
     <div class="snow-bank"></div>
 
-    <!-- Гирлянда -->
-    <div class="garland" id="garland">
-        <div class="wire"></div>
-        <!-- Лампочки будут добавлены через JS -->
+    <!-- Ёлка слева -->
+    <div class="tree-container" onclick="openNewYearModal()">
+        <div class="tree-star">★</div>
+        <div class="tree-part tree-top"></div>
+        <div class="tree-part tree-mid"></div>
+        <div class="tree-part tree-bot"></div>
+        <div class="tree-trunk"></div>
+        <div class="tree-ornament orn1"></div>
+        <div class="tree-ornament orn2"></div>
+        <div class="tree-ornament orn3"></div>
+        <div class="tree-ornament orn4"></div>
+        <div class="tree-ornament orn5"></div>
+        <div class="tree-ornament orn6"></div>
     </div>
 
-    <div id="snow-container"></div>
+    <!-- Гирлянда справа -->
+    <div class="garland-right" id="garland"></div>
 
-    <!-- Модалка подарка -->
-    <div id="gift-modal" class="modal">
-        <div class="modal-content">
-            <button class="btn-close" onclick="closeModal('gift-modal')">×</button>
-            <h2>Поздравляем!</h2>
-            <p>Вы собрали <strong>30 снежинок</strong>!</p>
-            <p>Сделайте скриншот и отправьте Деду-Морозу или Снегурочке.</p>
-            <p>Дед Мороз: <strong>pikecode</strong> | Снегурочка: <strong>krstghd</strong></p>
-        </div>
-    </div>
-
-    <!-- Модалка регистрации -->
-    <div id="register-modal" class="modal">
-        <div class="modal-content">
-            <button class="btn-close" onclick="closeModal('register-modal')">×</button>
-            <h2>Регистрация</h2>
-            <input type="text" id="reg-nick" placeholder="Ник на сервере">
-            <input type="password" id="reg-pass" placeholder="Пароль">
-            <button class="btn-action" onclick="registerUser()">Создать аккаунт</button>
-        </div>
-    </div>
-
-    <!-- Модалка входа -->
-    <div id="login-modal" class="modal">
-        <div class="modal-content">
-            <button class="btn-close" onclick="closeModal('login-modal')">×</button>
-            <h2>Вход</h2>
-            <input type="text" id="login-nick" placeholder="Ник">
-            <input type="password" id="login-pass" placeholder="Пароль">
-            <button class="btn-action" onclick="loginUser()">Войти</button>
-        </div>
-    </div>
-
-    <!-- Модалка белого списка -->
-    <div id="whitelist-modal" class="modal">
-        <div class="modal-content">
-            <button class="btn-close" onclick="closeModal('whitelist-modal')">×</button>
-            <h2>Заявка в Белый список</h2>
-            <p style="color: #bbb; font-size: 14px; margin-bottom: 10px;">Только для авторизованных игроков</p>
-            <input type="text" id="wl-nick" placeholder="Ваш игровой ник" readonly>
-            <button class="btn-action" onclick="submitWhitelist()">Отправить заявку</button>
-        </div>
-    </div>
-
-    <!-- Модалка профиля -->
-    <div id="profile-modal" class="modal">
-        <div class="modal-content">
-            <button class="btn-close" onclick="closeModal('profile-modal')">×</button>
-            <h2>Ваш профиль</h2>
-            <img id="profile-avatar" src="" style="width: 100px; height: 100px; border-radius: 10px; border: 2px solid #bb00ff; margin-bottom: 15px;">
-            <p>Ник: <strong id="profile-nick"></strong></p>
-            <p>Роль: <span id="profile-role"></span></p>
-            <input type="text" id="avatar-nick" placeholder="Ник для аватарки" style="margin-top: 15px;">
-            <button class="btn-action" onclick="updateAvatar()">Обновить аватарку</button>
-            <button class="btn-action" style="background: #333;" onclick="logout()">Выйти</button>
-        </div>
-    </div>
-
-    <!-- Модалка отклонения заявки -->
-    <div id="reason-modal" class="modal">
-        <div class="modal-content">
-            <button class="btn-close" onclick="closeModal('reason-modal')">×</button>
-            <h2>Причина отклонения</h2>
-            <textarea id="reject-reason" rows="3" placeholder="Введите причину..."></textarea>
-            <button class="btn-action" onclick="confirmReject()">Подтвердить</button>
-        </div>
-    </div>
-
-    <!-- Модалка бана -->
-    <div id="ban-reason-modal" class="modal">
-        <div class="modal-content">
-            <button class="btn-close" onclick="closeModal('ban-reason-modal')">×</button>
-            <h2 style="color: #ff3366;">Причина бана</h2>
-            <textarea id="ban-reason-input" rows="3" placeholder="Введите причину блокировки..."></textarea>
-            <button class="btn-action" style="background: linear-gradient(90deg, #d32f2f, #ff3366);" onclick="confirmBan()">Забанить</button>
-        </div>
-    </div>
-
-    <!-- Модалка ЛС -->
-    <div id="chat-modal" class="modal">
-        <div class="modal-content">
-            <button class="btn-close" onclick="closeModal('chat-modal')">×</button>
-            <h2>Чат с <span id="chat-with-name"></span></h2>
-            <div id="chat-messages"></div>
-            <input type="text" id="chat-input" placeholder="Введите сообщение..." onkeypress="if(event.key === 'Enter') sendMessage()">
-            <button class="btn-action" onclick="sendMessage()">Отправить</button>
-        </div>
-    </div>
-
-    <!-- Модалка админа -->
-    <div id="admin-modal" class="modal">
-        <div class="modal-content" style="max-width: 800px;">
-            <button class="btn-close" onclick="closeModal('admin-modal')">×</button>
-            <h2>Админ-Панель</h2>
-            <div id="admin-login">
-                <input type="password" id="admin-pass" placeholder="Пароль">
-                <button class="btn-action" onclick="checkAdmin()">Войти</button>
+    <div class="forum-container">
+        <div class="forum-main">
+            <div class="forum-header">
+                <h1>Форум PickmeHub</h1>
+                <a href="index.html">← Вернуться на главную</a>
             </div>
-            <div id="admin-panel">
-                <div class="admin-tabs">
-                    <button class="admin-tab active" onclick="switchAdminTab('users')">Пользователи</button>
-                    <button class="admin-tab" onclick="switchAdminTab('whitelist')">Заявки</button>
-                </div>
-                <div id="tab-users" class="admin-content active"></div>
-                <div id="tab-whitelist" class="admin-content"></div>
-            </div>
-        </div>
-    </div>
 
-    <!-- Модалка MTA -->
-    <div id="mta-modal" class="modal">
-        <div class="modal-content">
-            <button class="btn-close" onclick="closeModal('mta-modal')">×</button>
-            <h2>Pickme MTA</h2>
-            <p style="margin-bottom: 20px; color: #bbb;">Скачайте клиент или ознакомьтесь с инструкциями для игры на нашем сервере.</p>
-            <div class="mta-buttons">
-                <a href="#" target="_blank">Скачать MTA (Windows)</a>
-                <a href="#" target="_blank">Скачать MTA (Linux)</a>
-                <a href="#" target="_blank">Как подключиться к серверу</a>
-                <a href="#" target="_blank">Правила сервера</a>
-            </div>
-        </div>
-    </div>
-
-    <header>
-        <a href="index.html" class="logo">PICKME<span>HUB</span></a>
-        <div class="header-right">
-            <button class="btn-nav" onclick="openModal('mta-modal')" style="color: #ffaa00;">Pickme MTA</button>
-            <a href="forum.html" target="_blank" class="btn-nav" style="color: #00e5ff;">Форум</a>
-            <button class="btn-nav" onclick="openModal('register-modal')">Регистрация</button>
-            <button class="btn-nav" onclick="openWhitelistModal()">Белый список</button>
-            <button class="btn-nav" onclick="openModal('admin-modal')">Админ</button>
-            <a href="https://discord.gg/UQNV9pZqfy" target="_blank" class="btn-nav" style="background: rgba(88, 101, 242, 0.2);">Discord</a>
-            
-            <div id="user-header-widget" style="display: flex; align-items: center; gap: 15px;">
-                <button class="btn-nav" onclick="openModal('login-modal')" id="btn-login">Войти</button>
+            <div class="category">
+                <div class="category-header">Главный раздел</div>
                 
-                <div id="ls-icon" class="icon-btn" style="display: none;" onclick="openChatList()">
-                    <span class="icon-symbol">@</span>
-                    <span id="ls-badge" class="badge" style="display: none;">0</span>
+                <div class="forum-item" onclick="togglePosts('player_reports', this)">
+                    <div class="item-icon">📝</div>
+                    <div class="item-info"><h3>Жалобы на игроков</h3><p>Нарушения правил</p></div>
+                    <div class="item-stats">Тем: <span id="count-player_reports">0</span></div>
+                </div>
+                <div id="posts-player_reports" class="post-list">
+                    <div id="list-player_reports"></div>
+                    <button class="btn-create-post" onclick="openCreateModal('player_report')">Создать жалобу</button>
                 </div>
 
-                <div id="notif-bell" class="icon-btn" style="display: none;" onclick="toggleNotifMenu()">
-                    <span class="icon-symbol">!</span>
-                    <span id="notif-badge" class="badge" style="display: none;">0</span>
-                    <div id="notif-menu">
-                        <div id="notif-list"></div>
-                    </div>
+                <div class="forum-item" onclick="togglePosts('admin_reports', this)">
+                    <div class="item-icon">🛡️</div>
+                    <div class="item-info"><h3>Жалобы на администрацию</h3><p>Злоупотребление правами</p></div>
+                    <div class="item-stats">Тем: <span id="count-admin_reports">0</span></div>
+                </div>
+                <div id="posts-admin_reports" class="post-list">
+                    <div id="list-admin_reports"></div>
+                    <button class="btn-create-post" onclick="openCreateModal('admin_report')">Создать жалобу</button>
                 </div>
 
-                <div class="profile-widget" id="profile-widget" style="display: none;">
-                    <img id="header-avatar" class="avatar" src="">
-                    <span id="header-name" class="profile-name"></span>
-                    <span id="header-role" class="role-badge"></span>
+                <div class="forum-item" onclick="togglePosts('tutorials', this)">
+                    <div class="item-icon">📖</div>
+                    <div class="item-info"><h3>Туториалы и гайды</h3><p>Только для Админов</p></div>
+                    <div class="item-stats">Тем: <span id="count-tutorials">0</span></div>
+                </div>
+                <div id="posts-tutorials" class="post-list">
+                    <div id="list-tutorials"></div>
+                    <button class="btn-create-post" onclick="openCreateModal('tutorial')" id="btn-tutorial" style="display: none;">Создать туториал</button>
                 </div>
             </div>
         </div>
-    </header>
 
-    <div class="main-wrapper">
-        <aside class="sidebar-users" id="sidebar-users">
-            <h3>Игроки</h3>
-            <div id="user-list-sidebar"></div>
-        </aside>
-
-        <main class="hero">
-            <h1 class="neon-text">ДОБРО ПОЖАЛОВАТЬ В <br><span>PICKMEHUB</span></h1>
-            <p class="subtitle">Лучший лаунчер для Minecraft с поддержкой Fabric, модов и Discord RPC.</p>
-            
-            <div class="snow-counter">
-                Снежинок собрано: <span id="snow-count">0</span> / 30
+        <div class="sidebar">
+            <div class="widget">
+                <h3>Участники онлайн</h3>
+                <div class="online-list" id="online-list">Загрузка...</div>
             </div>
-
-            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
-                <a href="https://github.com/pikecodee/ickmehub-site/releases/latest/download/PickmeHub.exe" class="btn-main" download>
-                    СКАЧАТЬ ЛАУНЧЕР
-                </a>
-                <button class="btn-main" onclick="openWhitelistModal()">
-                    ПОПАСТЬ В БЕЛЫЙ СПИСОК
-                </button>
-                <button class="btn-main" onclick="openModal('mta-modal')" style="background: linear-gradient(90deg, #ff3366, #ffaa00);">
-                    PICKME MTA
-                </button>
-                <a href="forum.html" target="_blank" class="btn-main" style="background: linear-gradient(90deg, #00e5ff, #388e3c);">
-                    ФОРУМ
-                </a>
-            </div>
-
-            <div class="screenshot-container">
-                <img src="banner.png" alt="PickmeHub Screenshot" class="screenshot" onerror="this.style.display='none'">
-                <div class="screenshot-glow"></div>
-            </div>
-        </main>
+        </div>
     </div>
 
-    <footer>
-        <p>&copy; 2026 PickmeHub. Все права защищены.</p>
-    </footer>
+    <!-- Модалка создания -->
+    <div id="create-modal" class="modal">
+        <div class="modal-content">
+            <button class="btn-close-modal" onclick="closeModal()">×</button>
+            <h2 id="modal-title">Создание записи</h2>
+            <input type="text" id="post-author" placeholder="Ваш ник" readonly>
+            <input type="text" id="post-target" placeholder="Ник нарушителя (если есть)" style="display: none;">
+            <input type="text" id="post-title" placeholder="Заголовок" style="display: none;">
+            <textarea id="post-content" rows="4" placeholder="Текст..."></textarea>
+            <button class="btn-action" onclick="submitPost()">Опубликовать</button>
+        </div>
+    </div>
+
+    <!-- Модалка Нового Года -->
+    <div id="new-year-modal" class="modal">
+        <div class="modal-content">
+            <button class="btn-close-modal" onclick="closeNewYearModal()">×</button>
+            <h2 style="color: #ffaa00; text-shadow: 0 0 10px #ffaa00;">🎄 Новый год еще не наступил!</h2>
+            <p style="font-size: 18px; margin-bottom: 20px; color: #ddd;">До Нового года осталось:</p>
+            <div id="countdown" style="display: flex; justify-content: center; gap: 15px; font-size: 24px; font-weight: 900; color: #00e5ff;">
+                <!-- Таймер будет тут -->
+            </div>
+        </div>
+    </div>
 
     <script type="module">
         import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
         const SUPABASE_URL = 'https://edculvdkzhjnxqklsuoo.supabase.co';
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVkY3VsdmRremhqbnhxa2xzdW9vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MjA0OTksImV4cCI6MjExMjM5NjQ5OX0.fDwgixHdE7VW2ZBQVLZm6TnPyBeGKJTNxlk7lIPVwB0';
-        
         const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-        let users = [];
-        let whitelist = [];
-        let notifications = [];
-        let chats = [];
-        let currentUser = null;
-        let currentChatWith = null;
-        let banTargetNick = null;
-        let rejectIndex = -1;
+        let users = [], posts = [], currentUser = null, currentPostType = '';
+        const ADMIN_ROLES = ["Владелец", "Разработчик", "Админ", "Хелпер"];
 
-        const ROLES = ["Владелец", "Разработчик", "Админ", "Хелпер", "Премиум", "Вип", "Легендарный", "Пикмуша"];
-        const DEFAULT_ROLE = "Пикмуша";
-
-        const ROLE_CLASSES = {
-            "Владелец": "role-owner", "Разработчик": "role-dev", "Админ": "role-admin",
-            "Хелпер": "role-helper", "Премиум": "role-premium", "Вип": "role-vip",
-            "Легендарный": "role-legendary", "Пикмуша": "role-default"
-        };
-
-        function getRoleClass(role) { return ROLE_CLASSES[role] || "role-default"; }
+        const savedNick = localStorage.getItem('pickme_nick');
+        
+        async function init() {
+            await loadData();
+            if (savedNick) {
+                currentUser = users.find(u => u.nick === savedNick);
+                if (currentUser) {
+                    document.getElementById('post-author').value = currentUser.nick;
+                    if (ADMIN_ROLES.includes(currentUser.role)) {
+                        document.getElementById('btn-tutorial').style.display = 'inline-block';
+                    }
+                }
+            }
+            renderForum();
+            renderOnline();
+            startCountdown(); // Запуск таймера
+        }
 
         async function loadData() {
             const { data: usersData } = await supabase.from('users').select('*');
-            const { data: wlData } = await supabase.from('whitelist').select('*');
-            const { data: notifData } = await supabase.from('notifications').select('*');
-            const { data: chatsData } = await supabase.from('chats').select('*');
-
+            const { data: forumData } = await supabase.from('forum_posts').select('*').order('created_at', { ascending: false });
             users = usersData || [];
-            whitelist = wlData || [];
-            notifications = notifData || [];
-            chats = chatsData || [];
+            posts = forumData || [];
+        }
 
-            renderSidebarUsers();
-            if (currentUser) {
-                const updatedUser = users.find(u => u.nick === currentUser.nick);
-                if (updatedUser) {
-                    currentUser = updatedUser;
-                    updateHeader();
-                    if (document.getElementById('admin-panel').style.display === 'block') {
-                        renderAdmin();
-                    }
-                }
+        function renderOnline() {
+            const onlineList = document.getElementById('online-list');
+            if(onlineList) {
+                onlineList.innerHTML = users.map(u => `<span style="color: ${u.nick === currentUser?.nick ? '#00e5ff' : '#bbb'}">${u.nick}</span>`).join(', ');
             }
         }
 
-        loadData();
-        setInterval(loadData, 2000);
-
-        window.openModal = function(id) { 
-            const m = document.getElementById(id);
-            m.style.display = 'flex';
-            setTimeout(() => { m.classList.add('show'); }, 10);
-        }
-        window.closeModal = function(id) { 
-            const m = document.getElementById(id);
-            m.classList.remove('show');
-            setTimeout(() => { m.style.display = 'none'; }, 300);
+        function isAdmin() {
+            return currentUser && ADMIN_ROLES.includes(currentUser.role);
         }
 
-        // --- ГИРЛЯНДА ---
+        window.togglePosts = function(type, element) {
+            const el = document.getElementById(`posts-${type}`);
+            const icon = element.querySelector('.item-icon');
+            
+            if (el.classList.contains('active')) {
+                el.classList.remove('active');
+                icon.classList.remove('rotated');
+            } else {
+                document.querySelectorAll('.post-list').forEach(l => l.classList.remove('active'));
+                document.querySelectorAll('.item-icon').forEach(i => i.classList.remove('rotated'));
+                el.classList.add('active');
+                icon.classList.add('rotated');
+            }
+        }
+
+        function renderForum() {
+            const categories = ['player_reports', 'admin_reports', 'tutorials'];
+            
+            categories.forEach(cat => {
+                const listEl = document.getElementById(`list-${cat}`);
+                const countEl = document.getElementById(`count-${cat}`);
+                if (!listEl) return;
+
+                const catPosts = posts.filter(p => {
+                    if (cat === 'player_reports') return p.type === 'player_report';
+                    if (cat === 'admin_reports') return p.type === 'admin_report';
+                    if (cat === 'tutorials') return p.type === 'tutorial';
+                });
+
+                countEl.innerText = catPosts.length;
+                listEl.innerHTML = '';
+
+                if (catPosts.length === 0) {
+                    listEl.innerHTML = '<p style="color: #888; font-size: 13px; padding: 10px;">Пока нет записей.</p>';
+                } else {
+                    catPosts.forEach(post => {
+                        const date = new Date(post.created_at).toLocaleString('ru-RU');
+                        const isClosed = post.status === 'closed';
+                        
+                        let html = `<div class="post-item ${isClosed ? 'closed' : ''}">
+                            <div class="post-header">
+                                <span class="post-title">${post.title || 'Жалоба'}</span>
+                                ${isClosed ? '<span style="color: #d32f2f; font-weight: bold;">[ЗАКРЫТО]</span>' : ''}
+                            </div>
+                            <div class="post-meta">Автор: <b>${post.author_nick}</b> | ${date}</div>`;
+                        
+                        if (post.target_nick) html += `<div style="font-size: 12px; color: #ff5599; margin-bottom: 5px;">Нарушитель: ${post.target_nick}</div>`;
+                        
+                        html += `<div class="post-content">${post.content}</div>`;
+                        
+                        if (isAdmin()) {
+                            html += `<div class="post-actions">
+                                <button class="btn-sm btn-close" onclick="toggleStatus(${post.id}, '${post.status}')">${isClosed ? 'Открыть' : 'Закрыть'}</button>
+                                <button class="btn-sm btn-delete" onclick="deletePost(${post.id})">Удалить</button>
+                            </div>`;
+                        }
+
+                        const replies = post.replies || [];
+                        if (replies.length > 0 || (!isClosed && (post.type !== 'tutorial'))) {
+                            html += `<div class="replies-section">`;
+                            replies.forEach(r => {
+                                html += `<div class="reply">
+                                    <div class="reply-meta">${r.author} (${new Date(r.time).toLocaleString('ru-RU')})</div>
+                                    <div class="reply-content">${r.text}</div>
+                                </div>`;
+                            });
+                            
+                            if (isAdmin() && !isClosed) {
+                                html += `<div class="reply-form">
+                                    <input type="text" id="reply-input-${post.id}" placeholder="Ваш ответ...">
+                                    <button onclick="submitReply(${post.id})">Ответить</button>
+                                </div>`;
+                            } else if (!isAdmin() && !isClosed) {
+                                html += `<div style="font-size: 11px; color: #888; margin-top: 5px;">Отвечать могут только администраторы.</div>`;
+                            }
+                            html += `</div>`;
+                        }
+
+                        html += `</div>`;
+                        listEl.innerHTML += html;
+                    });
+                }
+            });
+        }
+
+        window.openCreateModal = function(type) {
+            if (!currentUser) return alert("Вы должны быть авторизованы! Вернитесь на главную и войдите.");
+            if (type === 'tutorial' && !isAdmin()) return alert("Создавать туториалы могут только Админы и Хелперы!");
+
+            currentPostType = type;
+            document.getElementById('post-author').value = currentUser.nick;
+            
+            const targetInput = document.getElementById('post-target');
+            const titleInput = document.getElementById('post-title');
+            
+            if (type === 'tutorial') {
+                targetInput.style.display = 'none';
+                titleInput.style.display = 'block';
+            } else {
+                targetInput.style.display = 'block';
+                titleInput.style.display = 'none';
+            }
+            
+            document.getElementById('create-modal').classList.add('show');
+        }
+
+        window.closeModal = function() { document.getElementById('create-modal').classList.remove('show'); }
+
+        window.submitPost = async function() {
+            const target = document.getElementById('post-target').value.trim();
+            const title = document.getElementById('post-title').value.trim();
+            const content = document.getElementById('post-content').value.trim();
+            if (!content) return alert("Напишите текст!");
+
+            await supabase.from('forum_posts').insert([{ 
+                type: currentPostType, 
+                author_nick: currentUser.nick, 
+                target_nick: currentPostType === 'tutorial' ? null : target, 
+                title: currentPostType === 'tutorial' ? title : `Жалоба на ${target}`,
+                content,
+                replies: [],
+                status: 'open'
+            }]);
+
+            alert("Успешно!"); closeModal(); 
+            document.getElementById('post-target').value = ''; document.getElementById('post-title').value = ''; document.getElementById('post-content').value = '';
+            await loadData(); renderForum();
+        }
+
+        window.submitReply = async function(postId) {
+            const input = document.getElementById(`reply-input-${postId}`);
+            const text = input.value.trim();
+            if (!text) return alert("Введите текст ответа!");
+
+            const post = posts.find(p => p.id === postId);
+            if (!post) return alert("Ошибка: Пост не найден. Обновите страницу.");
+
+            const newReplies = post.replies || [];
+            newReplies.push({ author: currentUser.nick, text, time: new Date().toISOString() });
+
+            const { error } = await supabase.from('forum_posts').update({ replies: newReplies }).eq('id', postId);
+            
+            if (error) {
+                console.error(error);
+                return alert("Ошибка при отправке ответа: " + error.message);
+            }
+
+            const time = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+            const notifText = `Администратор ${currentUser.nick} ответил на вашу жалобу: "${text.substring(0, 30)}..."`;
+            await supabase.from('notifications').insert([{ nick: post.author_nick, text: notifText, time }]);
+
+            if (post.target_nick && post.target_nick !== post.author_nick) {
+                await supabase.from('notifications').insert([{ nick: post.target_nick, text: `В жалобе на вас был дан ответ администратором ${currentUser.nick}`, time }]);
+            }
+
+            input.value = ''; 
+            await loadData(); 
+            renderForum();
+        }
+
+        window.toggleStatus = async function(postId, currentStatus) {
+            const newStatus = currentStatus === 'closed' ? 'open' : 'closed';
+            await supabase.from('forum_posts').update({ status: newStatus }).eq('id', postId);
+            await loadData(); renderForum();
+        }
+
+        window.deletePost = async function(postId) {
+            if (!confirm("Удалить эту тему?")) return;
+            await supabase.from('forum_posts').delete().eq('id', postId);
+            await loadData(); renderForum();
+        }
+
+        // --- НОВЫЙ ГОД (Таймер) ---
+        window.openNewYearModal = function() { document.getElementById('new-year-modal').classList.add('show'); }
+        window.closeNewYearModal = function() { document.getElementById('new-year-modal').classList.remove('show'); }
+
+        function startCountdown() {
+            function updateTimer() {
+                const now = new Date();
+                let nextYear = now.getFullYear();
+                let newYearDate = new Date(`January 1, ${nextYear} 00:00:00`);
+
+                if (now > newYearDate) {
+                    nextYear++;
+                    newYearDate = new Date(`January 1, ${nextYear} 00:00:00`);
+                }
+
+                const diff = newYearDate - now;
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('countdown').innerHTML = `
+                    <div>${days}<br><span style="font-size: 12px; color: #888;">Дней</span></div>
+                    <div>${hours}<br><span style="font-size: 12px; color: #888;">Часов</span></div>
+                    <div>${minutes}<br><span style="font-size: 12px; color: #888;">Минут</span></div>
+                    <div>${seconds}<br><span style="font-size: 12px; color: #888;">Секунд</span></div>
+                `;
+            }
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        }
+
+        init();
+        setInterval(async () => {
+            await loadData(); renderForum(); renderOnline();
+        }, 3000);
+
+        // Генерация гирлянды справа
         const garland = document.getElementById('garland');
-        for (let i = 0; i < 50; i++) {
+        for (let i = 0; i < 20; i++) {
             const bulb = document.createElement('div');
             bulb.className = 'bulb';
-            bulb.style.left = (i * 2) + '%';
             garland.appendChild(bulb);
         }
-
-        // --- СНЕЖИНКИ ---
-        const snowContainer = document.getElementById('snow-container');
-        const snowCountEl = document.getElementById('snow-count');
-        let collected = 0;
-        const MAX_SNOW = 30;
-
-        function createSnowflake() {
-            if (collected >= MAX_SNOW) return;
-            const flake = document.createElement('div');
-            flake.className = 'snowflake';
-            flake.innerText = '❄';
-            flake.style.left = Math.random() * 100 + 'vw';
-            flake.style.top = '-50px';
-            flake.style.fontSize = (Math.random() * 20 + 10) + 'px';
-            const duration = Math.random() * 8 + 8;
-            flake.style.animation = `fall ${duration}s linear forwards`;
-            flake.onclick = () => {
-                if (collected >= MAX_SNOW) return;
-                collected++;
-                snowCountEl.innerText = collected;
-                flake.style.display = 'none';
-                if (collected >= MAX_SNOW) openModal('gift-modal');
-            };
-            snowContainer.appendChild(flake);
-            setTimeout(() => { if (flake.parentNode) flake.remove(); }, duration * 1000 + 1000);
-        }
-        setInterval(createSnowflake, 400);
-
-        // --- РЕНДЕР ПОЛЬЗОВАТЕЛЕЙ ---
-        function renderSidebarUsers() {
-            const container = document.getElementById('user-list-sidebar');
-            container.innerHTML = '';
-            if (users.length === 0) {
-                container.innerHTML = '<p style="text-align:center; color:#888; font-size:12px;">Нет игроков</p>';
-                return;
-            }
-            users.forEach(user => {
-                const card = document.createElement('div');
-                card.className = 'user-card';
-                
-                let msgBtn = '';
-                if (currentUser && currentUser.nick !== user.nick) {
-                    msgBtn = `<button class="btn-msg" onclick="openChat('${user.nick}')">Написать</button>`;
-                }
-
-                let banLabel = '';
-                if (user.banned) {
-                    const reason = user.ban_reason || 'Причина не указана';
-                    banLabel = `
-                        <span class="ban-badge">ЧС
-                            <span class="tooltip">Игрок заблокирован или занесен в ЧС.<br>Причина: ${reason}</span>
-                        </span>
-                    `;
-                }
-
-                card.innerHTML = `
-                    <div class="user-card-left">
-                        <img src="${user.avatar || 'https://mc-heads.net/avatar/Steve/40'}" onerror="this.src='https://mc-heads.net/avatar/Steve/40'">
-                        <div class="user-card-info">
-                            <span class="user-card-name">${user.nick} ${banLabel}</span>
-                            <span class="role-badge ${getRoleClass(user.role)}">${user.role}</span>
-                        </div>
-                    </div>
-                    ${msgBtn}
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        // --- РЕГИСТРАЦИЯ И ВХОД ---
-        window.registerUser = async function() {
-            const nick = document.getElementById('reg-nick').value.trim();
-            const pass = document.getElementById('reg-pass').value.trim();
-            if (!nick || !pass) return alert("Заполните все поля!");
-            if (users.find(u => u.nick === nick)) return alert("Ник занят!");
-
-            await supabase.from('users').insert([{ nick, pass, role: DEFAULT_ROLE, avatar: `https://mc-heads.net/avatar/${nick}/100` }]);
-            alert("Успешно! Теперь войдите.");
-            closeModal('register-modal');
-            loadData();
-        }
-
-        window.loginUser = function() {
-            const nick = document.getElementById('login-nick').value.trim();
-            const pass = document.getElementById('login-pass').value.trim();
-            const user = users.find(u => u.nick === nick && u.pass === pass);
-            if (!user) return alert("Неверный ник или пароль!");
-            if (user.banned) return alert(`Вы забанены! Причина: ${user.ban_reason}`);
-            currentUser = user;
-            localStorage.setItem('pickme_nick', currentUser.nick);
-            updateHeader();
-            closeModal('login-modal');
-        }
-
-        window.logout = function() {
-            currentUser = null;
-            localStorage.removeItem('pickme_nick');
-            updateHeader();
-            closeModal('profile-modal');
-        }
-
-        function updateHeader() {
-            const btnLogin = document.getElementById('btn-login');
-            const widget = document.getElementById('profile-widget');
-            const lsIcon = document.getElementById('ls-icon');
-            const notifBell = document.getElementById('notif-bell');
-            
-            if (currentUser) {
-                btnLogin.style.display = 'none';
-                widget.style.display = 'flex';
-                lsIcon.style.display = 'flex';
-                notifBell.style.display = 'flex';
-                document.getElementById('header-name').innerText = currentUser.nick;
-                document.getElementById('header-role').innerText = currentUser.role;
-                document.getElementById('header-role').className = `role-badge ${getRoleClass(currentUser.role)}`;
-                document.getElementById('header-avatar').src = currentUser.avatar;
-                updateNotifications();
-                updateChatBadge();
-            } else {
-                btnLogin.style.display = 'block';
-                widget.style.display = 'none';
-                lsIcon.style.display = 'none';
-                notifBell.style.display = 'none';
-                document.getElementById('notif-menu').classList.remove('show');
-            }
-        }
-
-        // --- ЧАТ ---
-        function getChatKey(u1, u2) { return [u1, u2].sort().join('|'); }
-
-        window.openChatList = function() {
-            if (!currentUser) return;
-            const myChats = chats.filter(c => c.chat_key.includes(currentUser.nick));
-            if (myChats.length > 0) {
-                const partner = myChats[0].chat_key.split('|').find(n => n !== currentUser.nick);
-                openChat(partner);
-            } else {
-                alert("У вас пока нет сообщений.");
-            }
-        }
-
-        window.openChat = function(partner) {
-            if (!currentUser) return;
-            currentChatWith = partner;
-            document.getElementById('chat-with-name').innerText = partner;
-            renderChatMessages();
-            openModal('chat-modal');
-            
-            const key = getChatKey(currentUser.nick, partner);
-            supabase.from('chats').update({ is_read: true }).eq('chat_key', key).eq('receiver', currentUser.nick).then(() => loadData());
-        }
-
-        function renderChatMessages() {
-            const container = document.getElementById('chat-messages');
-            container.innerHTML = '';
-            const key = getChatKey(currentUser.nick, currentChatWith);
-            const msgs = chats.filter(c => c.chat_key === key);
-            msgs.forEach(m => {
-                const div = document.createElement('div');
-                div.className = m.sender === currentUser.nick ? 'msg-bubble msg-mine' : 'msg-bubble msg-their';
-                div.innerHTML = `<div class="msg-sender">${m.sender} (${m.time})</div>${m.text}`;
-                container.appendChild(div);
-            });
-            container.scrollTop = container.scrollHeight;
-        }
-
-        window.sendMessage = async function() {
-            const input = document.getElementById('chat-input');
-            const text = input.value.trim();
-            if (!text || !currentChatWith) return;
-            const key = getChatKey(currentUser.nick, currentChatWith);
-            const time = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-            
-            await supabase.from('chats').insert([{ chat_key: key, sender: currentUser.nick, receiver: currentChatWith, text, time }]);
-            input.value = '';
-            loadData();
-            renderChatMessages();
-        }
-
-        function updateChatBadge() {
-            if (!currentUser) return;
-            const unread = chats.filter(c => c.receiver === currentUser.nick && !c.is_read).length;
-            const badge = document.getElementById('ls-badge');
-            if (unread > 0) { badge.style.display = 'flex'; badge.innerText = unread; }
-            else { badge.style.display = 'none'; }
-        }
-
-        // --- УВЕДОМЛЕНИЯ ---
-        function updateNotifications() {
-            if (!currentUser) return;
-            const myNotifs = notifications.filter(n => n.nick === currentUser.nick);
-            const badge = document.getElementById('notif-badge');
-            if (myNotifs.length > 0) { badge.style.display = 'flex'; badge.innerText = myNotifs.length; }
-            else { badge.style.display = 'none'; }
-            const list = document.getElementById('notif-list');
-            list.innerHTML = '';
-            myNotifs.forEach(n => {
-                list.innerHTML += `<div class="notif-item">${n.text}<span class="notif-time">${n.time}</span></div>`;
-            });
-        }
-
-        window.toggleNotifMenu = function() {
-            const menu = document.getElementById('notif-menu');
-            if (menu.classList.contains('show')) menu.classList.remove('show');
-            else {
-                menu.classList.add('show');
-                document.getElementById('notif-badge').style.display = 'none';
-            }
-        }
-
-        // --- ПРОФИЛЬ ---
-        window.updateAvatar = async function() {
-            if (!currentUser) return;
-            const newNick = document.getElementById('avatar-nick').value.trim();
-            if (!newNick) return alert("Введите ник!");
-            const newAvatar = `https://mc-heads.net/avatar/${newNick}/100`;
-            
-            await supabase.from('users').update({ avatar: newAvatar }).eq('nick', currentUser.nick);
-            currentUser.avatar = newAvatar;
-            document.getElementById('profile-avatar').src = currentUser.avatar;
-            updateHeader();
-            alert("Аватарка обновлена!");
-            loadData();
-        }
-
-        window.openProfile = function() {
-            if (!currentUser) return;
-            document.getElementById('profile-nick').innerText = currentUser.nick;
-            document.getElementById('profile-role').innerText = currentUser.role;
-            document.getElementById('profile-role').className = `role-badge ${getRoleClass(currentUser.role)}`;
-            document.getElementById('profile-avatar').src = currentUser.avatar;
-            openModal('profile-modal');
-        }
-        document.getElementById('profile-widget').onclick = openProfile;
-
-        // --- БЕЛЫЙ СПИСОК ---
-        window.openWhitelistModal = function() {
-            if (!currentUser) {
-                alert("Подать заявку могут только зарегистрированные пользователи!");
-                openModal('login-modal');
-                return;
-            }
-            document.getElementById('wl-nick').value = currentUser.nick;
-            openModal('whitelist-modal');
-        }
-
-        window.submitWhitelist = async function() {
-            if (!currentUser) return;
-            const nick = currentUser.nick;
-            if (whitelist.some(w => w.nick === nick)) return alert("Вы уже подали заявку!");
-            
-            await supabase.from('whitelist').insert([{ nick, status: 'pending' }]);
-            alert("Заявка отправлена!");
-            closeModal('whitelist-modal');
-            loadData();
-        }
-
-        // --- АДМИНКА ---
-        window.checkAdmin = function() {
-            const pass = document.getElementById('admin-pass').value;
-            if (pass === '132333') {
-                document.getElementById('admin-login').style.display = 'none';
-                document.getElementById('admin-panel').style.display = 'block';
-                renderAdmin();
-            } else {
-                alert("Неверный пароль!");
-            }
-        }
-
-        window.switchAdminTab = function(tab) {
-            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('.admin-content').forEach(c => c.classList.remove('active'));
-            if (tab === 'users') {
-                document.querySelector('.admin-tab:nth-child(1)').classList.add('active');
-                document.getElementById('tab-users').classList.add('active');
-            } else if (tab === 'whitelist') {
-                document.querySelector('.admin-tab:nth-child(2)').classList.add('active');
-                document.getElementById('tab-whitelist').classList.add('active');
-            }
-        }
-
-        function renderAdmin() {
-            const usersDiv = document.getElementById('tab-users');
-            const wlDiv = document.getElementById('tab-whitelist');
-            usersDiv.innerHTML = '';
-            wlDiv.innerHTML = '';
-
-            users.forEach((u) => {
-                const roleOptions = ROLES.map(r => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${r}</option>`).join('');
-                let banLabel = u.banned ? `<span class="ban-badge">ЧС <span class="tooltip">Причина: ${u.ban_reason || 'Не указана'}</span></span>` : '';
-
-                usersDiv.innerHTML += `
-                    <div class="user-item">
-                        <div class="user-info">
-                            <strong>${u.nick} ${banLabel}</strong>
-                            <span style="font-size: 12px; color: #888;">Пароль: ${u.pass}</span>
-                        </div>
-                        <div class="user-actions">
-                            <select onchange="changeRole('${u.nick}', this.value)">${roleOptions}</select>
-                            <button class="btn-action-sm bg-orange" onclick="openBanModal('${u.nick}')">${u.banned ? 'Разбанить' : 'Забанить'}</button>
-                            <button class="btn-action-sm bg-red" onclick="deleteUser('${u.nick}')">Удалить</button>
-                        </div>
-                    </div>
-                `;
-            });
-
-            if (whitelist.length === 0) {
-                wlDiv.innerHTML = '<p>Заявок нет.</p>';
-            } else {
-                whitelist.forEach((w, i) => {
-                    let statusHtml = '';
-                    if (w.status === 'pending') {
-                        statusHtml = `
-                            <button class="btn-action-sm bg-green" onclick="approveWhitelist(${i})">Одобрить</button>
-                            <button class="btn-action-sm bg-red" onclick="openRejectModal(${i})">Отклонить</button>
-                        `;
-                    } else if (w.status === 'approved') {
-                        statusHtml = `<span style="color: #388e3c; font-weight: bold;">Одобрено</span>`;
-                    } else if (w.status === 'rejected') {
-                        statusHtml = `<span style="color: #d32f2f; font-weight: bold;">Отклонено</span>`;
-                    }
-                    wlDiv.innerHTML += `
-                        <div class="user-item">
-                            <div class="user-info">
-                                <strong>${w.nick}</strong>
-                                <span style="font-size: 12px; color: #888;">Статус: ${w.status}</span>
-                            </div>
-                            <div class="user-actions">
-                                ${statusHtml}
-                                <button class="btn-action-sm bg-red" onclick="deleteWhitelist(${i})">Удалить</button>
-                            </div>
-                        </div>
-                    `;
-                });
-            }
-        }
-
-        window.openBanModal = async function(nick) {
-            const user = users.find(u => u.nick === nick);
-            if (user.banned) {
-                await supabase.from('users').update({ banned: false, ban_reason: "" }).eq('nick', nick);
-                if (document.getElementById('admin-panel').style.display === 'block') renderAdmin();
-                alert("Игрок разбанен.");
-                loadData();
-            } else {
-                banTargetNick = nick;
-                document.getElementById('ban-reason-input').value = '';
-                openModal('ban-reason-modal');
-            }
-        }
-
-        window.confirmBan = async function() {
-            if (!banTargetNick) return;
-            const reason = document.getElementById('ban-reason-input').value.trim();
-            if (!reason) return alert("Введите причину бана!");
-
-            await supabase.from('users').update({ banned: true, ban_reason: reason }).eq('nick', banTargetNick);
-            if (document.getElementById('admin-panel').style.display === 'block') renderAdmin();
-            alert("Игрок забанен.");
-            closeModal('ban-reason-modal');
-            banTargetNick = null;
-            loadData();
-        }
-
-        window.openRejectModal = function(index) {
-            rejectIndex = index;
-            document.getElementById('reject-reason').value = '';
-            openModal('reason-modal');
-        }
-
-        window.confirmReject = async function() {
-            if (rejectIndex === -1) return;
-            const reason = document.getElementById('reject-reason').value.trim();
-            if (!reason) return alert("Введите причину!");
-            
-            const w = whitelist[rejectIndex];
-            await supabase.from('whitelist').update({ status: 'rejected', reason }).eq('id', w.id);
-            
-            const adminNick = currentUser ? currentUser.nick : 'Админ';
-            const time = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-            await supabase.from('notifications').insert([{ nick: w.nick, text: `Администратор ${adminNick} отклонил вашу заявку в Белый список. Причина: ${reason}`, time }]);
-            
-            if (document.getElementById('admin-panel').style.display === 'block') renderAdmin();
-            closeModal('reason-modal');
-            alert("Заявка отклонена.");
-            loadData();
-        }
-
-        window.approveWhitelist = async function(index) {
-            const w = whitelist[index];
-            await supabase.from('whitelist').update({ status: 'approved' }).eq('id', w.id);
-            
-            const adminNick = currentUser ? currentUser.nick : 'Админ';
-            const time = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-            await supabase.from('notifications').insert([{ nick: w.nick, text: `Администратор ${adminNick} одобрил вашу заявку в Белый список!`, time }]);
-            
-            if (document.getElementById('admin-panel').style.display === 'block') renderAdmin();
-            loadData();
-        }
-
-        window.changeRole = async function(nick, newRole) {
-            await supabase.from('users').update({ role: newRole }).eq('nick', nick);
-            if (document.getElementById('admin-panel').style.display === 'block') renderAdmin();
-            loadData();
-        }
-
-        window.deleteUser = async function(nick) {
-            if (!confirm(`Удалить ${nick}?`)) return;
-            await supabase.from('users').delete().eq('nick', nick);
-            await supabase.from('notifications').delete().eq('nick', nick);
-            if (document.getElementById('admin-panel').style.display === 'block') renderAdmin();
-            if (currentUser && currentUser.nick === nick) logout();
-            loadData();
-        }
-
-        window.deleteWhitelist = async function(index) {
-            const w = whitelist[index];
-            await supabase.from('whitelist').delete().eq('id', w.id);
-            if (document.getElementById('admin-panel').style.display === 'block') renderAdmin();
-            loadData();
-        }
-
-        renderSidebarUsers();
     </script>
 </body>
 </html>
