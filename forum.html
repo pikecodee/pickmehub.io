@@ -7,47 +7,103 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
-        body { background-color: #060913; color: #ffffff; overflow-x: hidden; min-height: 100vh; padding: 40px 20px; display: flex; justify-content: center; }
+        body { background-color: #04060e; color: #ffffff; overflow-x: hidden; min-height: 100vh; padding: 40px 20px; display: flex; justify-content: center; }
         
-        .winter-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; background: radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.15) 0%, transparent 60%), radial-gradient(circle at 10% 80%, rgba(138, 43, 226, 0.15) 0%, transparent 50%), radial-gradient(circle at 90% 80%, rgba(0, 150, 255, 0.15) 0%, transparent 50%); }
-        .snow-bank { position: fixed; bottom: 0; left: 0; width: 100%; height: 150px; z-index: -1; pointer-events: none; background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.05" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,224C672,245,768,267,864,250.7C960,235,1056,181,1152,165.3C1248,149,1344,171,1392,181.3L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>'); background-size: cover; background-position: bottom; }
+        /* --- АНИМИРОВАННЫЙ ФОН --- */
+        .aurora-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none;
+            background: linear-gradient(45deg, #04060e, #0a1128, #04060e);
+            background-size: 400% 400%;
+            animation: auroraAnimation 15s ease infinite;
+        }
+        @keyframes auroraAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .aurora-glow {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
+            background: radial-gradient(circle at 20% 20%, rgba(0, 229, 255, 0.15) 0%, transparent 40%),
+                        radial-gradient(circle at 80% 80%, rgba(187, 0, 255, 0.15) 0%, transparent 40%);
+            animation: glowPulse 8s ease-in-out infinite alternate;
+        }
+        @keyframes glowPulse {
+            0% { opacity: 0.5; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
 
-        .garland-right { position: fixed; top: 0; right: 0; width: 50px; height: 100vh; z-index: 100; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 20px; padding-top: 20px; }
-        .bulb { width: 15px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px #fff; animation: flash 2s infinite alternate; }
-        .bulb:nth-child(odd) { animation-duration: 2.5s; } .bulb:nth-child(3n) { animation-duration: 3s; animation-delay: 0.5s; } .bulb:nth-child(5n) { animation-duration: 1.8s; animation-delay: 1s; }
-        @keyframes flash { 0% { background: #ff3366; box-shadow: 0 0 10px #ff3366, 0 0 20px #ff3366; } 25% { background: #00e5ff; box-shadow: 0 0 10px #00e5ff, 0 0 20px #00e5ff; } 50% { background: #bb00ff; box-shadow: 0 0 10px #bb00ff, 0 0 20px #bb00ff; } 75% { background: #55ff55; box-shadow: 0 0 10px #55ff55, 0 0 20px #55ff55; } 100% { background: #ffaa00; box-shadow: 0 0 10px #ffaa00, 0 0 20px #ffaa00; } }
+        .snow-bank {
+            position: fixed; bottom: 0; left: 0; width: 100%; height: 150px; z-index: -1; pointer-events: none;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.05" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,224C672,245,768,267,864,250.7C960,235,1056,181,1152,165.3C1248,149,1344,171,1392,181.3L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover; background-position: bottom;
+        }
 
-        .tree-container { position: fixed; left: 20px; bottom: 0; width: 150px; height: 300px; z-index: 100; cursor: pointer; transition: transform 0.3s; }
-        .tree-container:hover { transform: scale(1.05); }
-        .tree-part { position: absolute; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 60px solid transparent; border-right: 60px solid transparent; border-bottom: 80px solid #1b5e20; }
-        .tree-top { bottom: 180px; border-left-width: 40px; border-right-width: 40px; border-bottom-width: 60px; } .tree-mid { bottom: 120px; border-left-width: 60px; border-right-width: 60px; border-bottom-width: 80px; } .tree-bot { bottom: 60px; border-left-width: 80px; border-right-width: 80px; border-bottom-width: 90px; }
-        .tree-trunk { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 20px; height: 60px; background: #5d4037; border-radius: 4px; }
-        .tree-ornament { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px #fff; animation: pulse 2s infinite alternate; }
-        .orn1 { bottom: 200px; left: 50%; } .orn2 { bottom: 150px; left: 40%; background: #ff3366; box-shadow: 0 0 8px #ff3366; } .orn3 { bottom: 140px; left: 60%; background: #ffaa00; box-shadow: 0 0 8px #ffaa00; } .orn4 { bottom: 100px; left: 30%; background: #00e5ff; box-shadow: 0 0 8px #00e5ff; } .orn5 { bottom: 90px; left: 70%; background: #bb00ff; box-shadow: 0 0 8px #bb00ff; } .orn6 { bottom: 70px; left: 50%; background: #55ff55; box-shadow: 0 0 8px #55ff55; }
-        .tree-star { position: absolute; bottom: 250px; left: 50%; transform: translateX(-50%); font-size: 30px; color: #ffaa00; text-shadow: 0 0 15px #ffaa00; animation: starPulse 1.5s infinite alternate; }
+        /* --- ГИРЛЯНДА СПРАВА --- */
+        .garland-right { position: fixed; top: 0; right: 0; width: 60px; height: 100vh; z-index: 100; pointer-events: none; display: flex; flex-direction: column; align-items: center; padding-top: 20px; overflow: hidden; }
+        .wire-line { position: absolute; top: 0; right: 25px; width: 4px; height: 100%; background: #2a2a3e; box-shadow: 0 0 5px rgba(0,0,0,0.5); }
+        .bulb { position: relative; width: 15px; height: 22px; border-radius: 50% 50% 40% 40%; background: #fff; margin-bottom: 25px; margin-right: 25px; box-shadow: 0 0 10px #fff; animation: flash 2s infinite alternate; }
+        .bulb::after { content: ''; position: absolute; top: -4px; left: 50%; transform: translateX(-50%); width: 4px; height: 4px; background: #555; border-radius: 50%; }
+        .bulb:nth-child(odd) { animation-duration: 2.5s; }
+        .bulb:nth-child(3n) { animation-duration: 3s; animation-delay: 0.5s; }
+        .bulb:nth-child(5n) { animation-duration: 1.8s; animation-delay: 1s; }
+        @keyframes flash {
+            0% { background: #ff3366; box-shadow: 0 0 10px #ff3366, 0 0 20px #ff3366; }
+            25% { background: #00e5ff; box-shadow: 0 0 10px #00e5ff, 0 0 20px #00e5ff; }
+            50% { background: #bb00ff; box-shadow: 0 0 10px #bb00ff, 0 0 20px #bb00ff; }
+            75% { background: #55ff55; box-shadow: 0 0 10px #55ff55, 0 0 20px #55ff55; }
+            100% { background: #ffaa00; box-shadow: 0 0 10px #ffaa00, 0 0 20px #ffaa00; }
+        }
+
+        /* --- НАТУРАЛЬНАЯ ЁЛКА СЛЕВА --- */
+        .tree-container { position: fixed; left: 20px; bottom: 0; width: 180px; height: 350px; z-index: 100; cursor: pointer; transition: transform 0.3s; }
+        .tree-container:hover { transform: scale(1.03); }
+        .tree-trunk { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 24px; height: 70px; background: linear-gradient(to right, #3e2723, #5d4037, #3e2723); border-radius: 4px; z-index: 1; }
+        
+        .tree-layer { position: absolute; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 90px solid transparent; border-right: 90px solid transparent; border-bottom: 100px solid #1b5e20; z-index: 2; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5)); }
+        .tree-layer::after { content: ''; position: absolute; left: -90px; bottom: -100px; width: 0; height: 0; border-left: 90px solid transparent; border-right: 90px solid transparent; border-bottom: 100px solid #2e7d32; clip-path: polygon(0 0, 50% 0, 100% 0, 100% 100%, 0 100%); opacity: 0.5; }
+        
+        .layer-top { bottom: 240px; border-left-width: 50px; border-right-width: 50px; border-bottom-width: 70px; }
+        .layer-mid { bottom: 170px; border-left-width: 70px; border-right-width: 70px; border-bottom-width: 90px; }
+        .layer-bot { bottom: 90px; border-left-width: 90px; border-right-width: 90px; border-bottom-width: 110px; }
+
+        .tree-star { position: absolute; bottom: 310px; left: 50%; transform: translateX(-50%); font-size: 35px; color: #ffaa00; text-shadow: 0 0 20px #ffaa00, 0 0 40px #ffaa00; animation: starPulse 1.5s infinite alternate; z-index: 3; }
         @keyframes starPulse { 0% { transform: translateX(-50%) scale(1); opacity: 0.8; } 100% { transform: translateX(-50%) scale(1.2); opacity: 1; } }
 
-        .forum-container { width: 100%; max-width: 1200px; display: flex; gap: 30px; padding: 0 50px; }
+        .tree-ornament { position: absolute; width: 14px; height: 14px; border-radius: 50%; z-index: 4; box-shadow: inset -2px -2px 5px rgba(0,0,0,0.5), 0 0 10px currentColor; animation: pulse 2s infinite alternate; }
+        .orn1 { bottom: 260px; left: 50%; background: radial-gradient(circle at 30% 30%, #ff5252, #b71c1c); color: #ff5252; }
+        .orn2 { bottom: 200px; left: 35%; background: radial-gradient(circle at 30% 30%, #448aff, #1565c0); color: #448aff; }
+        .orn3 { bottom: 210px; left: 65%; background: radial-gradient(circle at 30% 30%, #ffd740, #f57f17); color: #ffd740; }
+        .orn4 { bottom: 130px; left: 25%; background: radial-gradient(circle at 30% 30%, #69f0ae, #2e7d32); color: #69f0ae; }
+        .orn5 { bottom: 140px; left: 75%; background: radial-gradient(circle at 30% 30%, #e040fb, #7b1fa2); color: #e040fb; }
+        .orn6 { bottom: 100px; left: 50%; background: radial-gradient(circle at 30% 30%, #ff4081, #c2185b); color: #ff4081; }
+
+        /* --- ЛЕЙАУТ --- */
+        .forum-container { width: 100%; max-width: 1200px; display: flex; gap: 30px; padding: 0 50px; position: relative; z-index: 10; }
         .forum-main { flex-grow: 1; display: flex; flex-direction: column; gap: 20px; }
-        .forum-header { background: #1a0b2e; border: 1px solid #bb00ff; border-radius: 8px; padding: 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 0 15px rgba(187, 0, 255, 0.3); }
+        
+        .forum-header { background: rgba(26, 11, 46, 0.8); backdrop-filter: blur(10px); border: 1px solid #bb00ff; border-radius: 8px; padding: 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 0 15px rgba(187, 0, 255, 0.3); }
         .forum-header h1 { font-size: 24px; color: #fff; text-shadow: 0 0 10px #bb00ff; }
         .forum-header a { color: #00e5ff; text-decoration: none; font-weight: 700; transition: 0.3s; }
         .forum-header a:hover { text-shadow: 0 0 10px #00e5ff; }
 
-        .category { background: rgba(30, 30, 50, 0.5); border: 1px solid #333; border-radius: 8px; overflow: hidden; margin-bottom: 20px; }
+        .category { background: rgba(30, 30, 50, 0.6); backdrop-filter: blur(5px); border: 1px solid #333; border-radius: 8px; overflow: hidden; margin-bottom: 20px; }
         .category-header { background: #151525; padding: 15px 20px; font-weight: 900; font-size: 16px; color: #aaa; text-transform: uppercase; border-bottom: 1px solid #333; }
+        
         .forum-item { display: flex; align-items: center; padding: 20px; border-bottom: 1px solid #222; transition: 0.3s; cursor: pointer; }
         .forum-item:hover { background: rgba(187, 0, 255, 0.05); }
         .forum-item:last-child { border-bottom: none; }
+        
         .item-icon { width: 50px; height: 50px; background: #2a2a3e; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 20px; flex-shrink: 0; color: #bb00ff; font-size: 20px; transition: transform 0.3s; }
         .item-icon.rotated { transform: rotate(90deg); background: #bb00ff; color: #fff; }
         .item-info { flex-grow: 1; }
         .item-info h3 { font-size: 16px; color: #00e5ff; margin-bottom: 5px; }
         .item-info p { font-size: 12px; color: #888; }
+        
         .item-stats { text-align: right; font-size: 12px; color: #888; min-width: 150px; }
 
         .sidebar { width: 300px; flex-shrink: 0; display: flex; flex-direction: column; gap: 20px; }
-        .widget { background: #151525; border: 1px solid #333; border-radius: 8px; padding: 20px; }
+        .widget { background: rgba(21, 21, 37, 0.8); backdrop-filter: blur(5px); border: 1px solid #333; border-radius: 8px; padding: 20px; }
         .widget h3 { font-size: 14px; color: #aaa; text-transform: uppercase; margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 10px; text-align: center; }
         
         .online-group { margin-bottom: 15px; }
@@ -58,41 +114,67 @@
 
         .post-list { padding: 0 20px; max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.4s ease-in-out, opacity 0.4s ease-in-out, padding 0.4s ease-in-out; }
         .post-list.active { max-height: 5000px; opacity: 1; padding: 0 20px 20px 20px; }
+
         .post-item { background: #0a0a0f; border: 1px solid #333; border-radius: 6px; padding: 15px; margin-top: 10px; position: relative; }
         .post-item.closed { opacity: 0.7; border-color: #d32f2f; }
         .post-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
         .post-title { color: #00e5ff; font-size: 16px; font-weight: bold; }
         .post-meta { font-size: 11px; color: #888; margin-bottom: 10px; }
         .post-content { font-size: 14px; line-height: 1.5; color: #ddd; margin-bottom: 15px; background: #14141f; padding: 10px; border-radius: 4px; }
+        
         .post-actions { display: flex; gap: 10px; margin-bottom: 15px; }
         .btn-sm { padding: 5px 10px; border-radius: 4px; border: none; cursor: pointer; font-size: 11px; font-weight: bold; color: white; }
-        .btn-close { background: #f57c00; } .btn-delete { background: #d32f2f; }
+        .btn-close { background: #f57c00; }
+        .btn-delete { background: #d32f2f; }
+
         .replies-section { border-top: 1px solid #333; padding-top: 15px; }
         .reply { background: #151525; padding: 10px; border-radius: 6px; margin-bottom: 10px; font-size: 13px; }
         .reply-meta { font-size: 10px; color: #888; margin-bottom: 5px; }
         .reply-content { color: #ddd; }
+        
         .reply-form { display: flex; gap: 10px; margin-top: 10px; }
         .reply-form input { flex-grow: 1; padding: 8px; border-radius: 4px; border: 1px solid #444; background: #0a0a0f; color: #fff; font-size: 13px; }
         .reply-form button { padding: 8px 15px; background: #bb00ff; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
 
         .modal { display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); align-items: center; justify-content: center; }
         .modal.show { display: flex; }
-        .modal-content { background: #1a0b2e; padding: 30px; border: 2px solid #bb00ff; border-radius: 10px; text-align: center; max-width: 600px; width: 90%; position: relative; box-shadow: 0 0 30px rgba(187, 0, 255, 0.5); }
+        .modal-content { background: rgba(26, 11, 46, 0.95); backdrop-filter: blur(10px); padding: 30px; border: 2px solid #bb00ff; border-radius: 10px; text-align: center; max-width: 600px; width: 90%; position: relative; box-shadow: 0 0 30px rgba(187, 0, 255, 0.5); }
         .modal-content h2 { color: #bb00ff; font-size: 22px; margin-bottom: 20px; }
         .modal-content input, .modal-content textarea { width: 100%; padding: 12px; margin: 10px 0; border-radius: 4px; border: 1px solid #444; background: #0a0a0f; color: #fff; font-family: inherit; }
         .btn-action { padding: 12px; background: linear-gradient(90deg, #8a2be2, #00e5ff); border: none; color: white; font-weight: 700; cursor: pointer; border-radius: 4px; width: 100%; margin-top: 10px; }
         .btn-close-modal { position: absolute; top: 10px; right: 15px; background: transparent; border: none; color: #bbb; font-size: 24px; cursor: pointer; }
+        
         .btn-create-post { display: inline-block; padding: 10px 20px; background: #bb00ff; color: white; border-radius: 4px; border: none; cursor: pointer; font-weight: bold; margin-top: 10px; transition: 0.3s; }
         .btn-create-post:hover { box-shadow: 0 0 10px #bb00ff; }
 
-        @media (max-width: 900px) { .forum-container { flex-direction: column; padding: 0 20px; } .tree-container { display: none; } .garland-right { display: none; } }
+        @media (max-width: 900px) { .forum-container { flex-direction: column; padding: 0 20px; } .tree-container, .garland-right { display: none; } }
     </style>
 </head>
 <body>
-    <div class="winter-bg"></div>
+    <!-- Анимированный зимний фон -->
+    <div class="aurora-bg"></div>
+    <div class="aurora-glow"></div>
     <div class="snow-bank"></div>
-    <div class="tree-container" onclick="openNewYearModal()"><div class="tree-star">★</div><div class="tree-part tree-top"></div><div class="tree-part tree-mid"></div><div class="tree-part tree-bot"></div><div class="tree-trunk"></div><div class="tree-ornament orn1"></div><div class="tree-ornament orn2"></div><div class="tree-ornament orn3"></div><div class="tree-ornament orn4"></div><div class="tree-ornament orn5"></div><div class="tree-ornament orn6"></div></div>
-    <div class="garland-right" id="garland"></div>
+
+    <!-- Ёлка слева -->
+    <div class="tree-container" onclick="openNewYearModal()">
+        <div class="tree-star">★</div>
+        <div class="tree-layer layer-top"></div>
+        <div class="tree-layer layer-mid"></div>
+        <div class="tree-layer layer-bot"></div>
+        <div class="tree-trunk"></div>
+        <div class="tree-ornament orn1"></div>
+        <div class="tree-ornament orn2"></div>
+        <div class="tree-ornament orn3"></div>
+        <div class="tree-ornament orn4"></div>
+        <div class="tree-ornament orn5"></div>
+        <div class="tree-ornament orn6"></div>
+    </div>
+
+    <!-- Гирлянда справа -->
+    <div class="garland-right" id="garland">
+        <div class="wire-line"></div>
+    </div>
 
     <div class="forum-container">
         <div class="forum-main">
@@ -100,16 +182,42 @@
                 <h1>Форум PickmeHub</h1>
                 <a href="index.html">← Вернуться на главную</a>
             </div>
+
             <div class="category">
                 <div class="category-header">Главный раздел</div>
-                <div class="forum-item" onclick="togglePosts('player_reports', this)"><div class="item-icon">📝</div><div class="item-info"><h3>Жалобы на игроков</h3><p>Нарушения правил</p></div><div class="item-stats">Тем: <span id="count-player_reports">0</span></div></div>
-                <div id="posts-player_reports" class="post-list"><div id="list-player_reports"></div><button class="btn-create-post" onclick="openCreateModal('player_report')">Создать жалобу</button></div>
-                <div class="forum-item" onclick="togglePosts('admin_reports', this)"><div class="item-icon">🛡️</div><div class="item-info"><h3>Жалобы на администрацию</h3><p>Злоупотребление правами</p></div><div class="item-stats">Тем: <span id="count-admin_reports">0</span></div></div>
-                <div id="posts-admin_reports" class="post-list"><div id="list-admin_reports"></div><button class="btn-create-post" onclick="openCreateModal('admin_report')">Создать жалобу</button></div>
-                <div class="forum-item" onclick="togglePosts('tutorials', this)"><div class="item-icon">📖</div><div class="item-info"><h3>Туториалы и гайды</h3><p>Только для Админов</p></div><div class="item-stats">Тем: <span id="count-tutorials">0</span></div></div>
-                <div id="posts-tutorials" class="post-list"><div id="list-tutorials"></div><button class="btn-create-post" onclick="openCreateModal('tutorial')" id="btn-tutorial" style="display: none;">Создать туториал</button></div>
+                
+                <div class="forum-item" onclick="togglePosts('player_reports', this)">
+                    <div class="item-icon">📝</div>
+                    <div class="item-info"><h3>Жалобы на игроков</h3><p>Нарушения правил</p></div>
+                    <div class="item-stats">Тем: <span id="count-player_reports">0</span></div>
+                </div>
+                <div id="posts-player_reports" class="post-list">
+                    <div id="list-player_reports"></div>
+                    <button class="btn-create-post" onclick="openCreateModal('player_report')">Создать жалобу</button>
+                </div>
+
+                <div class="forum-item" onclick="togglePosts('admin_reports', this)">
+                    <div class="item-icon">🛡️</div>
+                    <div class="item-info"><h3>Жалобы на администрацию</h3><p>Злоупотребление правами</p></div>
+                    <div class="item-stats">Тем: <span id="count-admin_reports">0</span></div>
+                </div>
+                <div id="posts-admin_reports" class="post-list">
+                    <div id="list-admin_reports"></div>
+                    <button class="btn-create-post" onclick="openCreateModal('admin_report')">Создать жалобу</button>
+                </div>
+
+                <div class="forum-item" onclick="togglePosts('tutorials', this)">
+                    <div class="item-icon">📖</div>
+                    <div class="item-info"><h3>Туториалы и гайды</h3><p>Только для Админов</p></div>
+                    <div class="item-stats">Тем: <span id="count-tutorials">0</span></div>
+                </div>
+                <div id="posts-tutorials" class="post-list">
+                    <div id="list-tutorials"></div>
+                    <button class="btn-create-post" onclick="openCreateModal('tutorial')" id="btn-tutorial" style="display: none;">Создать туториал</button>
+                </div>
             </div>
         </div>
+
         <div class="sidebar">
             <div class="widget">
                 <h3>Участники</h3>
@@ -127,8 +235,30 @@
         </div>
     </div>
 
-    <div id="create-modal" class="modal"><div class="modal-content"><button class="btn-close-modal" onclick="closeModal()">×</button><h2 id="modal-title">Создание записи</h2><input type="text" id="post-author" placeholder="Ваш ник" readonly><input type="text" id="post-target" placeholder="Ник нарушителя (если есть)" style="display: none;"><input type="text" id="post-title" placeholder="Заголовок" style="display: none;"><textarea id="post-content" rows="4" placeholder="Текст..."></textarea><button class="btn-action" onclick="submitPost()">Опубликовать</button></div></div>
-    <div id="new-year-modal" class="modal"><div class="modal-content"><button class="btn-close-modal" onclick="closeNewYearModal()">×</button><h2 style="color: #ffaa00; text-shadow: 0 0 10px #ffaa00;">🎄 Новый год еще не наступил!</h2><p style="font-size: 18px; margin-bottom: 20px; color: #ddd;">До Нового года осталось:</p><div id="countdown" style="display: flex; justify-content: center; gap: 15px; font-size: 24px; font-weight: 900; color: #00e5ff;"></div></div></div>
+    <!-- Модалка создания -->
+    <div id="create-modal" class="modal">
+        <div class="modal-content">
+            <button class="btn-close-modal" onclick="closeModal()">×</button>
+            <h2 id="modal-title">Создание записи</h2>
+            <input type="text" id="post-author" placeholder="Ваш ник" readonly>
+            <input type="text" id="post-target" placeholder="Ник нарушителя (если есть)" style="display: none;">
+            <input type="text" id="post-title" placeholder="Заголовок" style="display: none;">
+            <textarea id="post-content" rows="4" placeholder="Текст..."></textarea>
+            <button class="btn-action" onclick="submitPost()">Опубликовать</button>
+        </div>
+    </div>
+
+    <!-- Модалка Нового Года -->
+    <div id="new-year-modal" class="modal">
+        <div class="modal-content">
+            <button class="btn-close-modal" onclick="closeNewYearModal()">×</button>
+            <h2 style="color: #ffaa00; text-shadow: 0 0 10px #ffaa00;">🎄 Новый год еще не наступил!</h2>
+            <p style="font-size: 18px; margin-bottom: 20px; color: #ddd;">До Нового года осталось:</p>
+            <div id="countdown" style="display: flex; justify-content: center; gap: 15px; font-size: 24px; font-weight: 900; color: #00e5ff;">
+                <!-- Таймер будет тут -->
+            </div>
+        </div>
+    </div>
 
     <script type="module">
         import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
@@ -141,11 +271,7 @@
         const savedNick = localStorage.getItem('pickme_nick');
         
         async function init() {
-            // ОБНОВЛЯЕМ ВРЕМЯ ПОСЛЕДНЕГО ВИЗИТА ДЛЯ ТЕКУЩЕГО ПОЛЬЗОВАТЕЛЯ
-            if (savedNick) {
-                await supabase.from('users').update({ last_seen: new Date().toISOString() }).eq('nick', savedNick);
-            }
-
+            if (savedNick) await supabase.from('users').update({ last_seen: new Date().toISOString() }).eq('nick', savedNick);
             await loadData();
             if (savedNick) {
                 currentUser = users.find(u => u.nick === savedNick);
@@ -174,16 +300,11 @@
             const offlineUsers = [];
 
             users.forEach(u => {
-                // Если last_seen был менее 2 минут назад, считаем его в сети
                 const lastSeen = u.last_seen ? new Date(u.last_seen).getTime() : 0;
-                if (now - lastSeen < 120000) { // 2 минуты = 120 000 мс
-                    activeUsers.push(u);
-                } else {
-                    offlineUsers.push(u);
-                }
+                if (now - lastSeen < 120000) activeUsers.push(u);
+                else offlineUsers.push(u);
             });
 
-            // Сортировка: мы сами всегда первые в списке активных
             activeUsers.sort((a, b) => a.nick === currentUser?.nick ? -1 : 1);
             offlineUsers.sort((a, b) => a.nick.localeCompare(b.nick));
 
@@ -282,13 +403,20 @@
 
         init();
         setInterval(async () => {
-            // Обновляем наш last_seen каждые 30 секунд, пока мы на странице
             if (savedNick) await supabase.from('users').update({ last_seen: new Date().toISOString() }).eq('nick', savedNick);
             await loadData(); renderForum(); renderOnline();
-        }, 30000); // Изменил интервал на 30 секунд, чтобы не спамить базу
+        }, 30000);
 
+        // Генерация гирлянды
         const garland = document.getElementById('garland');
-        for (let i = 0; i < 20; i++) { const bulb = document.createElement('div'); bulb.className = 'bulb'; garland.appendChild(bulb); }
+        for (let i = 0; i < 18; i++) {
+            const bulb = document.createElement('div');
+            bulb.className = 'bulb';
+            // Небольшое смещение для эффекта провисания
+            if (i % 2 === 0) bulb.style.marginRight = '35px'; 
+            else bulb.style.marginRight = '15px';
+            garland.appendChild(bulb);
+        }
     </script>
 </body>
 </html>
